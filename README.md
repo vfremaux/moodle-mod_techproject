@@ -47,3 +47,8 @@ Using groups
 
 The Techproject uses the Moodle course groups to separate a course audience in several project teams, each one
 evoluating at his own speed in the same techproject instance. Data can be easily copied from a tree to another, or a from a gorup to another group.
+
+2025011400 (X.X.0004)
+==================
+
+Search documents : aligned with the local_search document wrapper model (<component>\local\search\document_wrapper). Fixes document class names and namespaces, undefined variables, get_content_for_index() signature, db_names() format, document types constants (now plain literals) and access checks.

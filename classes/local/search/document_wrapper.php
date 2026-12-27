@@ -18,72 +18,36 @@
  * Global Search Engine for Moodle
  *
  * @package search
- * @category mod
- * @subpackage document_wrappers
  * @author Valery Fremaux [valery.fremaux@gmail.com] > 1.8
  * @date 2008/03/31
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  *
  * document handling for techproject activity module
  */
-namespace local_search;
+namespace mod_techproject\local\search;
 
-use \StdClass;
-use \context_module;
-use \context_course;
-use \moodle_url;
+use StdClass;
+use context_module;
+use context_course;
+use moodle_url;
+use core_text;
+use local_search\document_wrapper as document_wrapper_base;
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot.'/local/search/documents/document.php');
-require_once($CFG->dirroot.'/local/search/documents/document_wrapper.class.php');
 require_once($CFG->dirroot.'/mod/techproject/lib.php');
 
 /**
- * constants for document definition
+ * Document wrapper class
  */
-define('X_SEARCH_TYPE_TECHPROJECT', 'techproject');
-
-/**
- * a class for representing searchable information
- *
- */
-class TechprojectEntrySearchDocument extends SearchDocument {
-
-    /**
-     * constructor
-     *
-     */
-    public function __construct(&$entry, $courseid, $contextid) {
-
-        // Generic information.
-        $doc = new StdClass;
-        $doc->docid     = $entry['id'];
-        $doc->documenttype  = X_SEARCH_TYPE_TECHPROJECT;
-        $doc->itemtype      = $entry['entry_type'];
-        $doc->contextid     = $contextid;
-
-        $doc->title     = $entry['abstract'];
-        $doc->author    = ($entry['userid']) ? @$entry['author'] : '';
-        $doc->contents  = strip_tags($entry['description']);
-        $doc->date      = '';
-        $doc->url       = techproject_document_wrapper::make_link($entry['projectid'], $entry['id'], $entry['entry_type'], $entry['groupid']);
-
-        // Module specific information.
-        $data = new StdClass;
-        $data->techproject = $entry['projectid'];
-        parent::__construct($doc, $data, $courseid, $entry['groupid'], $entry['userid'], "mod/".X_SEARCH_TYPE_TECHPROJECT);
-    }
-}
-
-class techproject_document_wrapper extends document_wrapper {
+class document_wrapper extends document_wrapper_base {
 
     /**
      * constructs a valid link to a description detail
-     *
+     * @param int $instanceid
+     * @param int $contextid
      */
     public static function make_link($instanceid, $contextid = null) {
-
         // Get an additional subentity id dynamically.
         $extravars = func_get_args();
         array_shift($extravars);
@@ -91,17 +55,18 @@ class techproject_document_wrapper extends document_wrapper {
         $entrytype = array_shift($extravars);
         $groupid = array_shift($extravars);
 
-        $params = array('view' => 'view_detail',
-                        'id' => $instanceid,
-                        'objectId' => $entryid,
-                        'objectClass' => $entrytype,
-                        'group' => $groupid);
+        $params = [
+            'view' => 'view_detail',
+            'id' => $instanceid,
+            'objectId' => $entryid,
+            'objectClass' => $entrytype,
+            'group' => $groupid
+        ];
         return new moodle_url('/mod/techproject/view.php', $params);
     }
 
     /**
      * search standard API
-     *
      */
     public static function get_iterator() {
         global $DB;
@@ -112,20 +77,24 @@ class techproject_document_wrapper extends document_wrapper {
 
     /**
      * search standard API
-     * @param techproject a techproject instance
+     * @param objectref $instance a techproject instance
      * @return an array of collected searchable documents
      */
     public static function get_content_for_index(&$instance) {
         global $DB;
 
-        $documents = array();
+        $documents = [];
         if (!$instance) {
             // Empty set.
             return $documents;
         }
 
-        $coursemodule = $DB->get_field('modules', 'id', array('name' => 'techproject'));
-        $params = array('course' => $instance->course, 'module' => $coursemodule, 'instance' => $instance->id);
+        $coursemodule = $DB->get_field('modules', 'id', ['name' => 'techproject']);
+        $params = [
+            'course' => $instance->course,
+            'module' => $coursemodule,
+            'instance' => $instance->id,
+        ];
         if (!$cm = $DB->get_record('course_modules', $params)) {
             // Empty set.
             return $documents;
@@ -143,11 +112,11 @@ class techproject_document_wrapper extends document_wrapper {
         if ($entries) {
             foreach ($entries as $anentry) {
                 if ($anentry) {
-                    if (strlen($anentry->description) > 0) {
+                    if (core_text::strlen($anentry->description) > 0) {
                         $anentry->author = '';
                         $vars = get_object_vars($anentry);
-                        $documents[] = new TechprojectEntrySearchDocument($vars, $instance->course, $context->id);
-                        mtrace('Finished techproject '.$anentry->entry_type.': '.\format_string($anentry->abstract));
+                        $documents[] = new techproject_entry_document($vars, $instance->course, $context->id);
+                        mtrace('Finished techproject '.$anentry->entry_type.': '.format_string($anentry->abstract));
                     }
                 }
             }
@@ -157,14 +126,14 @@ class techproject_document_wrapper extends document_wrapper {
         if ($tasks) {
             foreach ($tasks as $atask) {
                 if ($atask) {
-                    if (strlen($atask->description) > 0) {
+                    if (core_text::strlen($atask->description) > 0) {
                         if ($atask->assignee) {
                             $user = $DB->get_record('user', array('id' => $atask->assignee));
                             $atask->author = $user->firstname.' '.$user->lastname;
                         }
                         $vars = get_object_vars($atask);
-                        mtrace('Finished techproject task: '.\format_string($anentry->abstract));
-                        $documents[] = new TechprojectEntrySearchDocument($vars, $instance->course, $context->id);
+                        mtrace('Finished techproject task: '.format_string($atask->abstract));
+                        $documents[] = new techproject_entry_document($vars, $instance->course, $context->id);
                     }
                 }
             }
@@ -215,12 +184,17 @@ class techproject_document_wrapper extends document_wrapper {
         }
         $techprojectcourse = $DB->get_field('techproject', 'course', array('id' => $entry->projectid));
         $coursemodule = $DB->get_field('modules', 'id', array('name' => 'techproject'));
-        $params = array('course' => $techprojectcourse, 'module' => $coursemodule, 'instance' => $entry->projectid);
+        $params = [
+            'course' => $techprojectcourse,
+            'module' => $coursemodule,
+            'instance' => $entry->projectid,
+        ];
         $cm = $DB->get_record('course_modules', $params);
         $context = context_module::instance($cm->id);
         $entry->type = $itemtype;
-        $techproject = $DB->get_record('techproject', array('id' => $requirement->projectid));
-        return new TechprojectEntrySearchDocument(get_object_vars($anentry), $instance->course, $context->id);
+        $entry->entry_type = $itemtype;
+        $entryarr = get_object_vars($entry);
+        return new techproject_entry_document($entryarr, $techprojectcourse, $context->id);
     }
 
     /**
@@ -313,6 +287,7 @@ class techproject_document_wrapper extends document_wrapper {
         }
         $techproject->entry = $entry;
 
+        $info = new \StdClass();
         if ($contextid) {
             $info->context = $DB->get_record('context', array('id' => $contextid));
             $info->cm = $DB->get_record('course_modules', array('id' => $info->context->instanceid));
@@ -355,7 +330,7 @@ class techproject_document_wrapper extends document_wrapper {
         }
         $cm = $info->cm;
         $context = $info->context;
-        $intance = $info->instance;
+        $instance = $info->instance;
 
         $course = $DB->get_record('course', array('id' => $instance->course));
         if (!$cm->visible and !has_capability('moodle/course:viewhiddenactivities', $context)) {
@@ -376,15 +351,17 @@ class techproject_document_wrapper extends document_wrapper {
             return true;
         }
         // Trap if user is not same group and groups are separated.
-        $currentgroup = get_current_group($course->id);
+        $currentgroup = groups_get_activity_group($cm);
         if (($groupmode == SEPARATEGROUPS) && $groupid != $currentgroup && $groupid) {
             return false;
         }
         // Trap if ungroupedsees is off in strict access mode and user is not teacher.
-        if (($groupmode($cm, $course) == SEPARATEGROUPS) &&
-                !$instance->ungroupedsees &&
-                        !$groupid &&
-                                has_capability('mod/techproject:manage', $context)) {
+        if (
+            ($groupmode == SEPARATEGROUPS) &&
+            !$instance->ungroupedsees &&
+            !$groupid &&
+            has_capability('mod/techproject:manage', $context)
+        ) {
             return false;
         }
         return true;
