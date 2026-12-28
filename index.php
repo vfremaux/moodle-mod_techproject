@@ -28,6 +28,10 @@
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 require('../../config.php');
 require_once($CFG->dirroot.'/mod/techproject/locallib.php');
 

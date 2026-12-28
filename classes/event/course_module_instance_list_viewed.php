@@ -24,7 +24,10 @@
  */
 
 namespace mod_techproject\event;
-defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 /**
  * mod_techproject course module instance list event class.

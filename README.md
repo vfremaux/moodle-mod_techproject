@@ -47,3 +47,15 @@ Using groups
 
 The Techproject uses the Moodle course groups to separate a course audience in several project teams, each one
 evoluating at his own speed in the same techproject instance. Data can be easily copied from a tree to another, or a from a gorup to another group.
+
+2025011400 (X.X.0004)
+==================
+
+Search documents : aligned with the local_search document wrapper model (<component>\local\search\document_wrapper). Fixes document class names and namespaces, undefined variables, get_content_for_index() signature, db_names() format, document types constants (now plain literals) and access checks.
+
+2025011400 (X.X.0005)
+Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces. No functional change.
+Coding style: the header docblock of the PHP files is now followed by a single blank line.
+Coding style: useless MOODLE_INTERNAL checks are removed from the PHP files that only declare a class.
+Coding style: MOODLE_INTERNAL checks are added or moved before the first instruction of the included PHP files.
