@@ -20,7 +20,12 @@
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 namespace mod_techproject\output;
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 defined('MOODLE_INTERNAL') || die();
 

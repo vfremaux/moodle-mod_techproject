@@ -23,7 +23,12 @@
  * @date 2012/09/01
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require_once($CFG->dirroot.'/mod/techproject/importlib.php');
 require_once($CFG->dirroot.'/mod/techproject/forms/form_import.class.php');

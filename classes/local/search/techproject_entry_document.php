@@ -24,7 +24,12 @@
  *
  * document handling for techproject activity module
  */
+
 namespace mod_techproject\local\search;
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 use StdClass;
 use local_search\document;

@@ -26,6 +26,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $label = get_string('configpreserveglobalqualifiers', 'techproject');
 $desc = get_string('configpreserveglobalqualifiers_desc', 'techproject');
 $settings->add(new admin_setting_configcheckbox('techproject/preserveglobalqualifiers', $label, $desc, 1));

@@ -14,6 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 // This generator may be included directly by an include call, or invoked
 // through an HTTP request.
 
@@ -21,6 +25,9 @@ define('GRAPHWIDTH', 250);
 define('GRAPHEIGHT', 250);
 define('XOFFSET', 47);
 define('YOFFSET', 8);
+
+// This file is either included or called directly : config.php is loaded when needed.
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
 
 if (!defined('MOODLE_INTERNAL')) {
     require('../../../config.php');

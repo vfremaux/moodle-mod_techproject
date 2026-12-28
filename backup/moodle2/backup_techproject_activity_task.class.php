@@ -20,7 +20,12 @@
  * @copyright  2010 onwards Valery Fremaux {@link }
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die;
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require_once($CFG->dirroot.'/mod/techproject/backup/moodle2/backup_techproject_settingslib.php'); // Because it exists (must).
 require_once($CFG->dirroot.'/mod/techproject/backup/moodle2/backup_techproject_stepslib.php'); // Because it exists (must).
