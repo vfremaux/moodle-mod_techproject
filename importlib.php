@@ -15,21 +15,34 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Importlib of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors So Gerard
- * @date 2008/03/03
- * @version phase 1
+ * Contributors: So Gerard
+ * Date 2008/03/03
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
+/**
+ * Techproject import entity.
+ * @param int $techprojectid
+ * @param int $cmid
+ * @param object $data
+ * @param string $type
+ * @param int $groupid
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ * @SuppressWarnings(PHPMD.NPathComplexity)
+ * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+ */
 function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid) {
-    global $USER, $CFG, $DB, $OUTPUT;
+    global $USER, $DB, $OUTPUT;
 
     // Normalise to unix.
     $data = str_replace("\r\n", "\n", $data);
@@ -66,7 +79,7 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
         }
 
         default:
-            print_error('errorunknownimporttype', 'techproject');
+            throw new moodle_exception('errorunknownimporttype', 'techproject');
     }
 
     if (!empty($data)) {
@@ -74,11 +87,11 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
         $columnnames = explode(';', $columns);
 
         if (!in_array('id', $columnnames)) {
-             print_error('errorbadformatmissingid', 'techproject');
+             throw new moodle_exception('errorbadformatmissingid', 'techproject');
         }
 
         if (!in_array('parent', $columnnames)) {
-             print_error('errorbadformatmissingparent', 'techproject');
+             throw new moodle_exception('errorbadformatmissingparent', 'techproject');
         }
 
         // Removing title column.
@@ -107,7 +120,7 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
         }
         echo '</pre>';
     } else {
-        print_error('errornorecords', 'techproject');
+        throw new moodle_exception('errornorecords', 'techproject');
     }
 
     if (!empty($checkedrecords)) {
@@ -125,34 +138,34 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
         $recobject->abstract = '';
 
         if ($DB->insert_record($tablename, $recobject)) {
-            $DB->delete_records($tablename, array('projectid' => $techprojectid));
+            $DB->delete_records($tablename, ['projectid' => $techprojectid]);
             // Purge crossmappings.
             switch ($type) {
                 case 'requs': {
-                    $DB->delete_records('techproject_spec_to_req', array('projectid' => $techprojectid));
+                    $DB->delete_records('techproject_spec_to_req', ['projectid' => $techprojectid]);
                     break;
                 }
 
                 case 'specs': {
-                    $DB->delete_records('techproject_spec_to_req', array('projectid' => $techprojectid));
-                    $DB->delete_records('techproject_task_to_spec', array('projectid' => $techprojectid));
+                    $DB->delete_records('techproject_spec_to_req', ['projectid' => $techprojectid]);
+                    $DB->delete_records('techproject_task_to_spec', ['projectid' => $techprojectid]);
                     break;
                 }
 
                 case 'tasks': {
-                    $DB->delete_records('techproject_task_to_spec', array('projectid' => $techprojectid));
-                    $DB->delete_records('techproject_task_to_deliv', array('projectid' => $techprojectid));
-                    $DB->delete_records('techproject_task_dependency', array('projectid' => $techprojectid));
+                    $DB->delete_records('techproject_task_to_spec', ['projectid' => $techprojectid]);
+                    $DB->delete_records('techproject_task_to_deliv', ['projectid' => $techprojectid]);
+                    $DB->delete_records('techproject_task_dependency', ['projectid' => $techprojectid]);
                     break;
                 }
 
                 case 'deliv': {
-                    $DB->delete_records('techproject_task_to_deliv', array('projectid' => $techprojectid));
+                    $DB->delete_records('techproject_task_to_deliv', ['projectid' => $techprojectid]);
                     break;
                 }
             }
-            $idmap = array();
-            $parentordering = array();
+            $idmap = [];
+            $parentordering = [];
             $ordering = 1;
             foreach ($checkedrecords as $record) {
                 $recobject = (object)array_combine($columnnames, explode(';', $record));
@@ -197,7 +210,7 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
                 }
             }
         } else {
-            echo $OUTPUT->notification("Could not insert records. Maybe file column names are not compatible. ". mysqli_error());
+            echo $OUTPUT->notification("Could not insert records. Maybe file column names are not compatible. ".mysqli_error());
         }
     }
     if ($errors) {
@@ -206,7 +219,7 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
         echo "Insertion Errors : $errorsinsert<br/>";
         echo "Insertion Errors : $errorsbadcounts<br/>";
     }
-    echo $OUTPUT->continue_button(new moodle_url('/mod/techproject/view.php', array('view' => $view, 'id' => $cmid)));
+    echo $OUTPUT->continue_button(new moodle_url('/mod/techproject/view.php', ['view' => $view, 'id' => $cmid]));
     echo $OUTPUT->footer();
     exit();
 }

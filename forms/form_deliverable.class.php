@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Form deliverable of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -27,28 +29,44 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * Deliverable Form class.
+ */
 class Deliverable_Form extends moodleform {
 
+    /** @var mixed Mode. */
     protected $mode;
 
+    /** @var mixed Project. */
     protected $project;
 
+    /** @var mixed Current. */
     protected $current;
 
+    /** @var array Editoroptions. */
     public $editoroptions;
 
+    /** @var array Attachmentoptions. */
     public $attachmentoptions;
 
+    /**
+     * Constructor.
+     * @param mixed $action
+     * @param mixed $mode
+     * @param mixed $project
+     * @param int $delivid
+     */
     public function __construct($action, $mode, &$project, $delivid) {
         global $DB;
 
         $this->mode = $mode;
         $this->project = $project;
         if ($delivid) {
-            $this->current = $DB->get_record('techproject_deliverable', array('id' => $delivid));
+            $this->current = $DB->get_record('techproject_deliverable', ['id' => $delivid]);
         } else {
             $this->current = new StdClass;
             $this->current->id = 0;
@@ -56,6 +74,10 @@ class Deliverable_Form extends moodleform {
         parent::__construct($action);
     }
 
+    /**
+     * Form definition.
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     */
     public function definition() {
         global $COURSE, $DB;
 
@@ -65,12 +87,12 @@ class Deliverable_Form extends moodleform {
 
         $maxfiles = 99;                // TODO: add some setting.
         $maxbytes = $COURSE->maxbytes; // TODO: add some setting.
-        $this->editoroptions = array('trusttext' => true,
+        $this->editoroptions = ['trusttext' => true,
                                           'subdirs' => false,
                                           'maxfiles' => $maxfiles,
                                           'maxbytes' => $maxbytes,
-                                          'context' => $modcontext);
-        $this->attachmentoptions = array('subdirs' => false, 'maxfiles' => $maxfiles, 'maxbytes' => $maxbytes);
+                                          'context' => $modcontext];
+        $this->attachmentoptions = ['subdirs' => false, 'maxfiles' => $maxfiles, 'maxbytes' => $maxbytes];
 
         $currentgroup = 0 + groups_get_course_group($COURSE);
 
@@ -87,13 +109,13 @@ class Deliverable_Form extends moodleform {
         $mform->setType('work', PARAM_TEXT);
         $mform->setDefault('work', $this->mode);
 
-        $mform->addElement('text', 'abstract', get_string('delivtitle', 'techproject'), array('size' => "100%"));
+        $mform->addElement('text', 'abstract', get_string('delivtitle', 'techproject'), ['size' => "100%"]);
         $mform->setType('abstract', PARAM_CLEANHTML);
 
         $statusses = techproject_get_options('delivstatus', $this->project->id);
-        $deliverystatusses = array();
+        $deliverystatusses = [];
         foreach ($statusses as $astatus) {
-            $deliverystatusses[$astatus->code] = '['. $astatus->code . '] ' . $astatus->label;
+            $deliverystatusses[$astatus->code] = '['.$astatus->code.'] '.$astatus->label;
         }
         $mform->addElement('select', 'status', get_string('status', 'techproject'), $deliverystatusses);
         $mform->addHelpButton('status', 'deliv_status', 'techproject');
@@ -114,7 +136,7 @@ class Deliverable_Form extends moodleform {
                   ordering
             ";
             $milestones = $DB->get_records_sql($sql);
-            $milestonesoptions = array();
+            $milestonesoptions = [];
             foreach ($milestones as $amilestone) {
                 $milestonesoptions[$amilestone->id] = format_string($amilestone->abstract);
             }
@@ -133,7 +155,7 @@ class Deliverable_Form extends moodleform {
                 $static = '<a href="'.$deliverable->url.'" target="_blank">'.$deliverable->url.'</a>';
                 $mform->addElement('static', 'uploaded', $label, $static);
             } else if ($this->current->localfile) {
-                // TODO : using file API give access to locally stored file
+                // TODO : using file API give access to locally stored file.
                 assert(1);
             } else {
                 $mform->addElement('static', 'uploaded', get_string('notsubmittedyet', 'techproject'));
@@ -148,36 +170,40 @@ class Deliverable_Form extends moodleform {
 
         $tasks = techproject_get_tree_options('techproject_task', $this->project->id, $currentgroup);
         $select = "delivid = ? ";
-        $params = array($this->current->id);
+        $params = [$this->current->id];
         $selection = $DB->get_records_select_menu('techproject_task_to_deliv', $select, $params, 'taskid, delivid');
-        $tks = array();
+        $tks = [];
         if (!empty($tasks)) {
             foreach ($tasks as $atask) {
                 $tks[$atask->id] = $atask->ordering.' - '.shorten_text(format_string($atask->abstract), 90);
             }
         }
         $label = get_string('tasktodeliv', 'techproject');
-        $select = &$mform->addElement('select', 'tasktodeliv', $label, $tks, array('size' => 8));
+        $select = &$mform->addElement('select', 'tasktodeliv', $label, $tks, ['size' => 8]);
         $select->setMultiple(true);
         $mform->addHelpButton('tasktodeliv', 'task_to_deliv', 'techproject');
 
         $this->add_action_buttons(true);
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     */
     public function set_data($defaults) {
 
         $context = context_module::instance($this->project->cmid);
 
         $draftideditor = file_get_submitted_draft_itemid('description_editor');
         $currenttext = file_prepare_draft_area($draftideditor, $context->id, 'mod_techproject', 'description_editor',
-                                               $defaults->id, array('subdirs' => true), $defaults->description);
+                                               $defaults->id, ['subdirs' => true], $defaults->description);
         $defaults = file_prepare_standard_editor($defaults, 'description', $this->editoroptions, $context, 'mod_techproject',
                                                  'deliverabledescription', $defaults->id);
         $defaults = file_prepare_standard_filemanager($defaults, 'localfile', $this->attachmentoptions, $context,
                                                       'mod_techproject', 'deliverablelocalfile', $defaults->id);
-        $defaults->description = array('text' => $currenttext,
+        $defaults->description = ['text' => $currenttext,
                                        'format' => $defaults->descriptionformat,
-                                       'itemid' => $draftideditor);
+                                       'itemid' => $draftideditor];
 
         parent::set_data($defaults);
     }

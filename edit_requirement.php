@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Edit requirement of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -36,7 +37,7 @@ $requid = optional_param('requid', '', PARAM_INT);
 
 $mode = ($requid) ? 'update' : 'add';
 
-$url = new moodle_url('/mod/techproject/view.php', array('id' => $id)).'#node'.$requid;
+$url = new moodle_url('/mod/techproject/view.php', ['id' => $id]).'#node'.$requid;
 $mform = new Requirement_Form($url, $project, $mode, $requid);
 
 if ($mform->is_cancelled()) {
@@ -55,7 +56,7 @@ if ($data = $mform->get_data()) {
     // Editors pre save processing.
     $draftideditor = file_get_submitted_draft_itemid('description_editor');
     $data->description = file_save_draft_area_files($draftideditor, $context->id, 'mod_techproject', 'requirementdescription',
-                                                    $data->id, array('subdirs' => true), $data->description);
+                                                    $data->id, ['subdirs' => true], $data->description);
     $data = file_postupdate_standard_editor($data, 'description', $mform->editoroptions, $context, 'mod_techproject',
                                             'requirementdescription', $data->id);
 
@@ -67,7 +68,7 @@ if ($data = $mform->get_data()) {
 
         if (!empty($data->spectoreq)) {
             // Removes previous mapping.
-            $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'reqid' => $data->id);
+            $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'reqid' => $data->id];
             $DB->delete_records('techproject_spec_to_req', $params);
             // Stores new mapping.
             foreach ($data->spectoreq as $aspec) {
@@ -111,8 +112,8 @@ if ($mode == 'add') {
 
     echo $OUTPUT->heading(get_string($reqtitle, 'techproject'));
 } else {
-    if (!$requirement = $DB->get_record('techproject_requirement', array('id' => $requid))) {
-        print_error('errorrequirement', 'techproject');
+    if (!$requirement = $DB->get_record('techproject_requirement', ['id' => $requid])) {
+        throw new moodle_exception('errorrequirement', 'techproject');
     }
     $requirement->reqid = $requirement->id;
     $requirement->id = $cm->id;

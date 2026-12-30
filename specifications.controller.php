@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Specifications.controller of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -30,12 +32,17 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($work == 'dodelete') {
     $specid = required_param('specid', PARAM_INT);
-    $oldrecord = $DB->get_record('techproject_specification', array('id' => $specid));
+    $oldrecord = $DB->get_record('techproject_specification', ['id' => $specid]);
     techproject_tree_delete($specid, 'techproject_specification');
 
     // Delete related records.
-    $DB->delete_records('techproject_spec_to_req', array('specid' => $specid));
-    $event = \mod_techproject\event\specification_deleted::create_from_specification($project, $context, $oldrecord, $currentgroupid);
+    $DB->delete_records('techproject_spec_to_req', ['specid' => $specid]);
+    $event = \mod_techproject\event\specification_deleted::create_from_specification(
+        $project,
+        $context,
+        $oldrecord,
+        $currentgroupid
+    );
     $event->trigger();
 
 } else if ($work == 'domove' || $work == 'docopy') {
@@ -88,7 +95,13 @@ if ($work == 'dodelete') {
     }
     $fields = 'description,format,abstract,projectid,groupid,ordering';
     techproject_tree_copy_set($ids, 'techproject_specification', $table2, $fields, $autobind, $bindtable);
-    $event = \mod_techproject\event\specification_mutated::create_from_specification($project, $context, implode(',', $ids), $currentgroupid, $redir);
+    $event = \mod_techproject\event\specification_mutated::create_from_specification(
+        $project,
+        $context,
+        implode(',', $ids),
+        $currentgroupid,
+        $redir
+    );
     $event->trigger();
 
     if ($work == 'domove') {
@@ -96,7 +109,7 @@ if ($work == 'dodelete') {
         $work = 'dodeleteitems';
         $withredirect = 1;
     } else {
-        $redirecturl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'view' => $redir.'s'));
+        $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
 
@@ -121,8 +134,8 @@ if ($work == 'dodeleteitems') {
     $ids = required_param_array('ids', PARAM_INT);
     foreach ($ids as $anitem) {
         // Save record for further cleanups and propagation.
-        $oldrecord = $DB->get_record('techproject_specification', array('id' => $anitem));
-        $childs = $DB->get_records('techproject_specification', array('fatherid' => $anitem));
+        $oldrecord = $DB->get_record('techproject_specification', ['id' => $anitem]);
+        $childs = $DB->get_records('techproject_specification', ['fatherid' => $anitem]);
 
         // Update fatherid in childs.
         $query = "
@@ -135,27 +148,38 @@ if ($work == 'dodeleteitems') {
         ";
         $DB->execute($query);
 
-        $DB->delete_records('techproject_specification', array('id' => $anitem));
+        $DB->delete_records('techproject_specification', ['id' => $anitem]);
 
         // Delete all related records.
-        $DB->delete_records('techproject_spec_to_req', array('projectid' => $project->id, 'groupid' => $currentgroupid, 'specid' => $anitem));
-        $DB->delete_records('techproject_task_to_spec', array('projectid' => $project->id, 'groupid' => $currentgroupid, 'specid' => $anitem));
+        $DB->delete_records(
+            'techproject_spec_to_req',
+            ['projectid' => $project->id, 'groupid' => $currentgroupid, 'specid' => $anitem]
+        );
+        $DB->delete_records(
+            'techproject_task_to_spec',
+            ['projectid' => $project->id, 'groupid' => $currentgroupid, 'specid' => $anitem]
+        );
 
-        $event = \mod_techproject\event\specification_deleted::create_from_specification($project, $context, $oldrecord, $currentgroupid);
+        $event = \mod_techproject\event\specification_deleted::create_from_specification(
+            $project,
+            $context,
+            $oldrecord,
+            $currentgroupid
+        );
         $event->trigger();
     }
 
     if (isset($withredirect) && $withredirect) {
-        $redirecturl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'view' => $redir.'s'));
-        redirect($redirecturl, get_string('redirectingtoview', 'techproject') . ' : ' . get_string($redir, 'techproject'));
+        $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
+        redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
 
 } else if ($work == 'doclearall') {
 
     // Delete all records. POWERFUL AND DANGEROUS COMMAND.
-    $DB->delete_records('techproject_specification', array('projectid' => $project->id));
-    $DB->delete_records('techproject_task_to_spec', array('projectid' => $project->id));
-    $DB->delete_records('techproject_spec_to_req', array('projectid' => $project->id));
+    $DB->delete_records('techproject_specification', ['projectid' => $project->id]);
+    $DB->delete_records('techproject_task_to_spec', ['projectid' => $project->id]);
+    $DB->delete_records('techproject_spec_to_req', ['projectid' => $project->id]);
     $event = \mod_techproject\event\specification_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
 
@@ -167,17 +191,17 @@ if ($work == 'dodeleteitems') {
        id IN ('$idlist')
     ";
     $specifications = $DB->get_records_select('techproject_specification', $select);
-    $priorities = $DB->get_records('techproject_priority', array('projectid' => $project->id));
+    $priorities = $DB->get_records('techproject_priority', ['projectid' => $project->id]);
     if (empty($priorities)) {
-        $priorities = $DB->get_records('techproject_priority', array('projectid' => 0));
+        $priorities = $DB->get_records('techproject_priority', ['projectid' => 0]);
     }
-    $severities = $DB->get_records('techproject_severity', array('projectid' => $project->id));
+    $severities = $DB->get_records('techproject_severity', ['projectid' => $project->id]);
     if (empty($severities)) {
-        $severities = $DB->get_records('techproject_severity', array('projectid' => 0));
+        $severities = $DB->get_records('techproject_severity', ['projectid' => 0]);
     }
-    $complexities = $DB->get_records('techproject_complexity', array('projectid' => $project->id));
+    $complexities = $DB->get_records('techproject_complexity', ['projectid' => $project->id]);
     if (empty($complexities)) {
-        $complexities = $DB->get_records('techproject_complexity', array('projectid' => 0));
+        $complexities = $DB->get_records('techproject_complexity', ['projectid' => 0]);
     }
     include($CFG->dirroot.'/mod/techproject/xmllib.php');
     $xmlpriorities = recordstoxml($priorities, 'priority_option', '', false, 'techproject');

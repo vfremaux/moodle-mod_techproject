@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package mod-techproject
- * @category mod
+ * Criteria of the mod_techproject plugin.
+ *
+ * @package mod_techproject
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -33,7 +34,7 @@ defined('MOODLE_INTERNAL') || die();
 echo $pagebuffer;
 
 if (!has_capability('mod/techproject:manage', $context)) {
-    print_error(get_string('notateacher', 'techproject'));
+    throw new moodle_exception(get_string('notateacher', 'techproject'));
     return;
 }
 
@@ -45,7 +46,7 @@ if ($work == 'update') {
     $criterion->label = required_param('label', PARAM_TEXT);
     $criterion->weight = required_param('weight', PARAM_INT);
     $criterion->isfree = optional_param('isfree', 0, PARAM_INT);
-    if ($DB->get_record('techproject_criterion', array('id' => $criterion->id))) {
+    if ($DB->get_record('techproject_criterion', ['id' => $criterion->id])) {
         $DB->update_record('techproject_criterion', $criterion);
     } else {
         $DB->insert_record('techproject_criterion', $criterion);
@@ -54,9 +55,9 @@ if ($work == 'update') {
     $criterion = new StdClass;
     $criterion->id = required_param('item', PARAM_INT);
     $criterion->isfree = optional_param('isfree', 0, PARAM_INT);
-    if ($DB->get_record('techproject_criterion', array('id' => $criterion->id))) {
-        $DB->delete_records('techproject_criterion', array('id' => $criterion->id));
-        $params = array('projectid' => $project->id, 'criterion' => $criterion->id);
+    if ($DB->get_record('techproject_criterion', ['id' => $criterion->id])) {
+        $DB->delete_records('techproject_criterion', ['id' => $criterion->id]);
+        $params = ['projectid' => $project->id, 'criterion' => $criterion->id];
         $DB->delete_records('techproject_assessment', $params);
     }
 }
@@ -83,14 +84,20 @@ if ($work == 'dodelete') {
     echo '<tr>';
     echo '<td valign="top">';
 
-    echo $OUTPUT->heading(get_string('freecriteriaset', 'techproject').' '.$OUTPUT->help_icon('freecriteriaset', 'techproject', false));
+    echo $OUTPUT->heading(get_string(
+        'freecriteriaset',
+        'techproject'
+    ).' '.$OUTPUT->help_icon('freecriteriaset', 'techproject', false));
     echo $renderer->criteria_form_script('freecriteria');
     echo $renderer->criteria_form('freecriteria', $freecriteriaset, $cm);
 
     echo '</td>';
     echo '<td valign="top">';
 
-    echo $OUTPUT->heading(get_string('itemcriteriaset', 'techproject').' '.$OUTPUT->help_icon('itemcriteriaset', 'techproject', false));
+    echo $OUTPUT->heading(get_string(
+        'itemcriteriaset',
+        'techproject'
+    ).' '.$OUTPUT->help_icon('itemcriteriaset', 'techproject', false));
     echo $renderer->criteria_form_script('criteria');
     echo $renderer->criteria_form('criteria', $criteriaset, $cm);
 

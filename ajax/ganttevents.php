@@ -17,6 +17,9 @@
 /**
  * receives event from gant grid and update tasks
  *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -39,7 +42,7 @@ $arg5 = optional_param('arg5', '', PARAM_TEXT);
 
 // A bit of security.
 
-if (!$course = $DB->get_record('course', array('id' => $id))) {
+if (!$course = $DB->get_record('course', ['id' => $id])) {
     die("Error : Invalid Course ID");
 }
 
@@ -98,7 +101,7 @@ if ($event == 'taskinsert') {
     $task->projectid = $projectid;
 
     $select = " projectid = ? AND groupid = ? AND fatherid = ? ";
-    $params = array($projectid, $currentgroupid, $arg5);
+    $params = [$projectid, $currentgroupid, $arg5];
     $ordering = $DB->get_field_select('techproject_task', 'MAX(ordering)', $select, $params);
     $task->ordering = ++$ordering;
 
@@ -109,8 +112,8 @@ if ($event == 'taskinsert') {
     die;
 }
 
-$task = $DB->get_record('techproject_task', array('id' => $taskid, 'projectid' => $projectid));
-$taskduration = $task->taskend - $task->taskstart; // task duration in seconds
+$task = $DB->get_record('techproject_task', ['id' => $taskid, 'projectid' => $projectid]);
+$taskduration = $task->taskend - $task->taskstart; // Task duration in seconds.
 
 if ($event == 'taskchangebounds') {
 
@@ -168,11 +171,11 @@ if ($event == 'taskchangebounds') {
         techproject_tree_propagate_up('techproject_task', 'spent', $task->id, '+', false);
     }
 
-    $DB->delete_records('techproject_task', array('id' => $task->id));
-    $DB->delete_records('techproject_task_to_deliv', array('taskid' => $task->id));
-    $DB->delete_records('techproject_task_to_spec', array('taskid' => $task->id));
-    $DB->delete_records('techproject_task_dependency', array('master' => $task->id));
-    $DB->delete_records('techproject_task_dependency', array('slave' => $task->id));
+    $DB->delete_records('techproject_task', ['id' => $task->id]);
+    $DB->delete_records('techproject_task_to_deliv', ['taskid' => $task->id]);
+    $DB->delete_records('techproject_task_to_spec', ['taskid' => $task->id]);
+    $DB->delete_records('techproject_task_dependency', ['master' => $task->id]);
+    $DB->delete_records('techproject_task_dependency', ['slave' => $task->id]);
 } else if ($event == 'taskget') {
     // Provides an interpretable JSON serialized object.
     echo "var obj = ".json_encode($task);

@@ -18,10 +18,10 @@
  * This screen allows remote code repository setup and control.
  *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -31,7 +31,7 @@ defined('MOODLE_INTERNAL') || die();
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 if (!has_capability('mod/techproject:manage', $context)) {
-    print_error(get_string('notateacher', 'techproject'));
+    throw new moodle_exception(get_string('notateacher', 'techproject'));
     return;
 }
 

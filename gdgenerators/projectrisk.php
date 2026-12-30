@@ -14,6 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Projectrisk of the mod_techproject plugin.
+ *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
@@ -38,13 +46,13 @@ if (!defined('MOODLE_INTERNAL')) {
     $projectid = required_param('projectid', PARAM_INT); // Project id.
     $id = optional_param('id', 0, PARAM_INT); // Course Module ID.
 
-    $project = $DB->get_record('techproject', array('id' => $projectid));
-    $cm = $DB->get_record('course_modules', array('id' => $id));
+    $project = $DB->get_record('techproject', ['id' => $projectid]);
+    $cm = $DB->get_record('course_modules', ['id' => $id]);
 
     require_login($project->course);
 
     // Check current group and change, for anyone who could.
-    $course = $DB->get_record('course', array('id' => $project->course));
+    $course = $DB->get_record('course', ['id' => $project->course]);
     $currentgroupid = techproject_resolve_group($course, $cm);
 }
 $trace = 0;
@@ -54,7 +62,7 @@ $select = "
     projectid = ? AND
     groupid = ?
 ";
-$requirements = $DB->get_records_select('techproject_requirement', $select, array($project->id, $currentgroupid));
+$requirements = $DB->get_records_select('techproject_requirement', $select, [$project->id, $currentgroupid]);
 
 $heavyness['WEHAVE'] = 0;
 $heavyness[''] = 1;
@@ -90,7 +98,7 @@ header("Content-type: image/png");
 // Searching for font files.
 $fontfile = $CFG->dirroot.'/mod/techproject/fonts/arial.ttf';
 if (!file_exists($fontfile)) {
-    $fontfile = $CFG->dirroot . '/fonts/'.$ttffont.'.ttf';
+    $fontfile = $CFG->dirroot.'/fonts/'.$ttffont.'.ttf';
 }
 // If fonts where not given by project, try with system fonts.
 if (!file_exists($fontfile)) {

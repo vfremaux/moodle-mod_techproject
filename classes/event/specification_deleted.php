@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Specification deleted class.
+ */
 class specification_deleted extends \core\event\base {
     /**
      * Create instance of event.
@@ -39,12 +42,17 @@ class specification_deleted extends \core\event\base {
      * @param \stdClass $chapter
      * @return specification_deleted
      */
-    public static function create_from_specification(\stdClass $techproject, \context_module $context, \stdClass $specification, $groupid) {
-        $data = array(
+    public static function create_from_specification(
+        \stdClass $techproject,
+        \context_module $context,
+        \stdClass $specification,
+        $groupid
+    ) {
+        $data = [
             'contextid' => $context->id,
             'objectid' => $specification->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var specification_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -58,7 +66,7 @@ class specification_deleted extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The specification $this->objectid in techproject " . $this->contextinstanceid . " has been updated.";
+        return "The specification $this->objectid in techproject ".$this->contextinstanceid." has been updated.";
     }
 
     /**
@@ -76,12 +84,12 @@ class specification_deleted extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'specifications',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

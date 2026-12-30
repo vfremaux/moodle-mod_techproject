@@ -15,18 +15,20 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Treelib of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 // Library of tree dedicated operations.
 
@@ -47,9 +49,9 @@ function techproject_tree_delete($id, $table, $istree = 1) {
  * @return an array of deleted ids
  */
 function tree_delete_rec($id, $table, $istree) {
-    global $CFG, $DB;
+    global $DB;
 
-    $deleted = array();
+    $deleted = [];
     if (empty($id)) {
         return $deleted;
     }
@@ -72,22 +74,23 @@ function tree_delete_rec($id, $table, $istree) {
         }
     }
     // Deleting current node.
-    $DB->delete_records($table, array('id' => $id));
+    $DB->delete_records($table, ['id' => $id]);
     $deleted[] = $id;
     return $deleted;
 }
 
 /**
  * copies recursively a branch in a table
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 function tree_copy_rec($table, $src, $into, $srcisroot = false) {
     global $DB;
 
     if (!$srcisroot) {
-        $srcrec = $DB->get_record("techproject_$table", array('id' => $src));
+        $srcrec = $DB->get_record("techproject_$table", ['id' => $src]);
         unset($srcrec->id);
         $srcrec->fatherid = $into;
-        $dstordering = 0 + $DB->get_field("techproject_$table", 'MAX(ordering)', array('fatherid' => $into));
+        $dstordering = 0 + $DB->get_field("techproject_$table", 'MAX(ordering)', ['fatherid' => $into]);
         $srcrec->ordering = $dstordering + 1;
         $copiedid = $DB->insert_record("techproject_$table", $srcrec);
     } else {
@@ -95,7 +98,7 @@ function tree_copy_rec($table, $src, $into, $srcisroot = false) {
         $copiedid = $into;
     }
     // Get childs and recurse.
-    if ($childs = $DB->get_records("techproject_$table", array('fatherid' => $src))) {
+    if ($childs = $DB->get_records("techproject_$table", ['fatherid' => $src])) {
         foreach ($childs as $ch) {
             tree_copy_rec($table, $ch->id, $copiedid);
         }
@@ -116,10 +119,10 @@ function techproject_tree_reorderlevel($parentid, $table, $projectid = 0, $group
     }
 
     if ($parentid != 0) {
-        $childs = $DB->get_records($table, array('fatherid' => $parentid), 'ordering', 'id,ordering');
+        $childs = $DB->get_records($table, ['fatherid' => $parentid], 'ordering', 'id,ordering');
     } else {
         $select = " fatherid = ? AND groupid = ? AND projectid = ? ";
-        $childs = $DB->get_records_select($table, $select, array($parentid, $groupid, $projectid), 'ordering', 'id, ordering');
+        $childs = $DB->get_records_select($table, $select, [$parentid, $groupid, $projectid], 'ordering', 'id, ordering');
     }
     if ($childs) {
         $i = 1;
@@ -140,9 +143,9 @@ function techproject_tree_reorderlevel($parentid, $table, $projectid = 0, $group
 function techproject_tree_updateordering($id, $table, $istree) {
 
     // Getting ordering value of the current node.
-    global $CFG, $DB;
+    global $DB;
 
-    $res = $DB->get_record($table, array('id' => $id));
+    $res = $DB->get_record($table, ['id' => $id]);
     if (!$res) {
         return;
     }
@@ -183,9 +186,9 @@ function techproject_tree_updateordering($id, $table, $istree) {
  * @return void
  */
 function techproject_tree_up($project, $group, $id, $table, $istree = 1) {
-    global $CFG, $DB;
+    global $DB;
 
-    $res = $DB->get_record($table, array('id' => $id));
+    $res = $DB->get_record($table, ['id' => $id]);
     if (!$res) {
         return;
     }
@@ -196,7 +199,7 @@ function techproject_tree_up($project, $group, $id, $table, $istree = 1) {
         $result = false;
         $newordering = $res->ordering - 1;
         $select = " groupid = ? AND projectid = ? AND ordering = ? $treeclause ORDER BY ordering";
-        if ($resid = $DB->get_field_select($table, 'id', $select, array($group, $project->id, $newordering))) {
+        if ($resid = $DB->get_field_select($table, 'id', $select, [$group, $project->id, $newordering])) {
             // Swapping.
             $object = new StdClass();
             $object->id = $resid;
@@ -226,15 +229,15 @@ function techproject_tree_up($project, $group, $id, $table, $istree = 1) {
 function techproject_tree_down(&$project, $group, $id, $table, $istree = 1) {
     global $DB;
 
-    $res = $DB->get_record($table, array('id' => $id));
+    $res = $DB->get_record($table, ['id' => $id]);
     $treeclause = ($istree) ? " AND fatherid = {$res->fatherid} " : '';
     $select = " projectid = ? AND groupid = ? $treeclause GROUP BY projectid ";
-    $maxordering = $DB->get_field_select($table, " MAX(ordering) ", $select, array($project->id, $group));
+    $maxordering = $DB->get_field_select($table, " MAX(ordering) ", $select, [$project->id, $group]);
 
     if ($res->ordering < $maxordering) {
         $newordering = $res->ordering + 1;
         $select = " projectid = ? AND groupid = ? AND ordering = ? $treeclause";
-        if ($resid = $DB->get_field_select($table, 'id', $select, array($project->id, $group, $newordering))) {
+        if ($resid = $DB->get_field_select($table, 'id', $select, [$project->id, $group, $newordering])) {
             // Swapping.
             $object = new StdClass;
             $object->id = $resid;
@@ -259,6 +262,7 @@ function techproject_tree_down(&$project, $group, $id, $table, $istree = 1) {
  * @param int $group the current group
  * @param int $id the node to be raised
  * @param string $table the table-tree name
+ * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
  */
 function techproject_tree_left(&$project, $group, $id, $table) {
     global $DB;
@@ -286,7 +290,7 @@ function techproject_tree_left(&$project, $group, $id, $table) {
             id = $fatherid
     ";
     $resfatherid = $DB->get_record_sql($sql);
-    $fatheridbis = $resfatherid->fatherid; // Id granfather
+    $fatheridbis = $resfatherid->fatherid; // Id granfather.
 
     $sql = "
         SELECT
@@ -326,7 +330,7 @@ function techproject_tree_left(&$project, $group, $id, $table) {
             groupid = ? AND
             id = ?
     ";
-    $resorderingfather = $DB->get_record_sql($sql, array($project->id, $group, $fatherid));
+    $resorderingfather = $DB->get_record_sql($sql, [$project->id, $group, $fatherid]);
     $orderingfather = $resorderingfather->ordering;
 
     // Shift orderin of following siblings.
@@ -395,7 +399,7 @@ function techproject_tree_right(&$project, $group, $id, $table) {
     // Ensure level is correctly ordered.
     techproject_tree_reorderlevel($fatherid, $table, $project->id, $group);
     // Get the acualized ordering.
-    $ordering = $DB->get_field($table, 'ordering', array('id' => $id));
+    $ordering = $DB->get_field($table, 'ordering', ['id' => $id]);
 
     if ( 1 < $ordering ) {
         $orderingbis = $ordering - 1;
@@ -479,12 +483,15 @@ function techproject_get_tree_options($table, $projectid, $groupid, $fatherid = 
           ordering
     ";
 
-    $collected = array();
+    $collected = [];
     if ($elements = $DB->get_records_sql($sql)) {
         foreach ($elements as $anelement) {
-            $anelement->ordering = (empty($ordering)) ? $anelement->ordering : $ordering . '.' . $anelement->ordering;
+            $anelement->ordering = (empty($ordering)) ? $anelement->ordering : $ordering.'.'.$anelement->ordering;
             $collected[] = $anelement;
-            $collected = array_merge($collected, techproject_get_tree_options($table, $projectid, $groupid, $anelement->id, $anelement->ordering));
+            $collected = array_merge(
+                $collected,
+                techproject_get_tree_options($table, $projectid, $groupid, $anelement->id, $anelement->ordering)
+            );
         }
     }
     return $collected;
@@ -499,8 +506,8 @@ function techproject_get_tree_options($table, $projectid, $groupid, $fatherid = 
 function techproject_get_subtree_list($table, $id) {
     global $DB;
 
-    $res = $DB->get_records_menu($table, array('fatherid' => $id));
-    $ids = array();
+    $res = $DB->get_records_menu($table, ['fatherid' => $id]);
+    $ids = [];
     if (is_array($res)) {
         foreach (array_keys($res) as $asub) {
             $ids[] = $asub;
@@ -541,19 +548,20 @@ function techproject_count_subs($table, $id) {
  * @param the node
  * @param returnList if true, returns a list of leave's Ids, if false, returns the leaf count
  * @return the number of leaf subs, or a list of leaves
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 function techproject_count_leaves($table, $id, $returnlist = false) {
     global $DB;
 
     if (techproject_count_subs($table, $id) == 0) {
         if ($id == 0) {
-            ($returnlist) ? array() : 0;
+            ($returnlist) ? [] : 0;
         }
-        return ($returnlist) ? array($id) : 1;
+        return ($returnlist) ? [$id] : 1;
     }
 
     $leaves = 0;
-    $leafids = array();
+    $leafids = [];
     // Counting for direct subs.
     $sql = "
         SELECT
@@ -564,7 +572,7 @@ function techproject_count_leaves($table, $id, $returnlist = false) {
         WHERE
             fatherid = ?
     ";
-    $ress = $DB->get_records_sql($sql, array($id));
+    $ress = $DB->get_records_sql($sql, [$id]);
     if ($ress) {
         foreach ($ress as $res) {
             if ($returnlist) {
@@ -585,12 +593,13 @@ function techproject_count_leaves($table, $id, $returnlist = false) {
  * @param function the calculation
  * @param byFather if true, the id given is the father node's id that from where the propagation is required. usefull
  * when propagating after a record is deleted
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 function techproject_tree_propagate_up($table, $field, $id, $function = '~', $byfather = false) {
     global $DB;
 
     if (!$byfather) {
-        if ($anode = $DB->get_record($table, array('id' => $id))) {
+        if ($anode = $DB->get_record($table, ['id' => $id])) {
             $fatherid = $anode->fatherid;
         } else {
             $fatherid = 0;
@@ -600,7 +609,7 @@ function techproject_tree_propagate_up($table, $field, $id, $function = '~', $by
     }
     if ($fatherid) {
         // Get all brothers in this tree branch (including me).
-        if ($res = $DB->get_records_menu($table, array('fatherid' => $fatherid), 'id', "id,$field")) {
+        if ($res = $DB->get_records_menu($table, ['fatherid' => $fatherid], 'id', "id,$field")) {
             // Calculate mathematic mean.
             switch ($function) {
                 case '~': {
@@ -638,7 +647,7 @@ function techproject_tree_propagate_down(&$project, $table, $field, $fatherid = 
     global $DB;
 
     $select = " fatherid = ? AND projectid = ? ";
-    if ($res = $DB->get_records_select_menu($table, $select, array($fatherid, $project->id), 'id', "id, $field")) {
+    if ($res = $DB->get_records_select_menu($table, $select, [$fatherid, $project->id], 'id', "id, $field")) {
         foreach (array_keys($res) as $resid) {
             techproject_tree_propagate_down($project, $table, $field, $resid, $function);
         }
@@ -646,7 +655,7 @@ function techproject_tree_propagate_down(&$project, $table, $field, $fatherid = 
         // Calculate mathematic meaning.
         if ($fatherid != 0) {
             $select = " fatherid = ? AND projectid = ? ";
-            $res = $DB->get_records_select_menu($table, $select, array($fatherid, $project->id), 'id', "id, $field");
+            $res = $DB->get_records_select_menu($table, $select, [$fatherid, $project->id], 'id', "id, $field");
             switch ($function) {
                 case '~': {
                     $fieldvalue = round(array_sum(array_values($res)) / count(array_keys($res)));
@@ -672,17 +681,18 @@ function techproject_tree_propagate_down(&$project, $table, $field, $fatherid = 
  * @param id the node id to reach
  * @param includeStart true if leaf node is in the list
  * @return array of node ids
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 function techproject_tree_get_upper_branch($table, $id, $includestart = false, $returnordering = false, $reverse = true) {
     global $DB;
 
-    $nodelist = array();
-    $res = $DB->get_record($table, array('id' => $id));
+    $nodelist = [];
+    $res = $DB->get_record($table, ['id' => $id]);
     if ($includestart) {
         $nodelist[] = ($returnordering) ? $res->ordering : $id;
     }
     while (!empty($res->fatherid)) {
-        $res = $DB->get_record($table, array('id' => $res->fatherid));
+        $res = $DB->get_record($table, ['id' => $res->fatherid]);
         $nodelist[] = ($returnordering) ? $res->ordering : $res->id;
     }
     if ($reverse) {
@@ -702,6 +712,8 @@ function techproject_tree_get_upper_branch($table, $id, $includestart = false, $
  * @param string $totable the destination table-tree given by name
  * @param string $fields a list of comma separated fields to report
  * @param string $autobind if true, auto binds the new record to the origin record
+ * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'description,descriptionformat,abstract,projectid,groupid,ordering',
                                    $autobind = false, $bindtable = '') {
@@ -712,8 +724,14 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
         return;
     }
     // Stores extracted objects.
-    $items = array();
+    $items = [];
 
+    /**
+     * Find node in tree.
+     * @param array $items
+     * @param int $itemid
+     * @return mixed
+     */
     function find_node_in_tree(&$items, $itemid) {
         if (!empty($items)) {
             foreach ($items as $nodeid => $node) {
@@ -731,6 +749,13 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
     }
 
     // Links the clones within a tree topology from leaves, knowing the original branch sequence.
+    /**
+     * Place in tree.
+     * @param mixed $table
+     * @param array $flatitemids
+     * @param array $items
+     * @param int $itemid
+     */
     function place_in_tree($table, &$flatitemids, &$items, $itemid) {
 
         $branch = techproject_tree_get_upper_branch($table, $itemid, false, false, false);
@@ -741,7 +766,7 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
                 // Grip to that node, initializing childs if necessary.
                 $node = find_node_in_tree($items, $abranchnode);
                 if (!isset($node->childs)) {
-                    $node->childs = array();
+                    $node->childs = [];
                 }
                 $node->childs[$itemid] = $items[$itemid];
                 $node->childs[$itemid]->fatherid = $abranchnode;
@@ -758,6 +783,8 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
      * @param int $group the owning group
      * @param string $table the table-tree where to insert by name
      * @param array $set the set of nodes to insert and make a new tree with
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
      */
     function insert_tree($projectid, $group, $table, &$set, $autobind = false, $bindtable = '') {
         global $DB, $USER;
@@ -839,10 +866,10 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
 
     // First pass, make clones of records in memory.
     $fieldarray = explode(',', $fields);
-    $flatitemids = array();
+    $flatitemids = [];
     foreach ($set as $anitem) {
         // Get original record.
-        $node = $DB->get_record($fromtable, array('id' => $anitem));
+        $node = $DB->get_record($fromtable, ['id' => $anitem]);
 
         $aclone = new StdClass();
         $aclone->id = $node->id;
@@ -876,6 +903,7 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
  * @param istree true id the entity is table-tree rather than table-list
  * @param fatherid the parent node
  * @return integer the max ordering found
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 function techproject_tree_get_max_ordering($projectid, $groupid, $table, $istree = false, $fatherid = 0) {
     global $DB;
@@ -921,7 +949,7 @@ function techproject_tree_get_tree($table, $projectid, $groupid, &$tree, $father
     static $nodecode;
 
     if (!$tree) {
-        $tree = array();
+        $tree = [];
     }
     $sql = "
        SELECT
@@ -935,7 +963,7 @@ function techproject_tree_get_tree($table, $projectid, $groupid, &$tree, $father
        ORDER BY
           ordering
     ";
-    $records = $DB->get_records_sql($sql, array($projectid, $groupid, $fatherid));
+    $records = $DB->get_records_sql($sql, [$projectid, $groupid, $fatherid]);
     if ($records) {
         foreach ($records as $key => $record) {
             $record->deepness = $deepness;
@@ -962,7 +990,7 @@ function techproject_tree_get_list($table, $projectid, $groupid, &$list) {
     global $DB;
 
     if (!$list) {
-        $list = array();
+        $list = [];
     }
     $sql = "
        SELECT
@@ -975,7 +1003,7 @@ function techproject_tree_get_list($table, $projectid, $groupid, &$list) {
        ORDER BY
           ordering
     ";
-    $records = $DB->get_records_sql($sql, array($projectid, $groupid));
+    $records = $DB->get_records_sql($sql, [$projectid, $groupid]);
     if ($records) {
         foreach ($records as $key => $record) {
             $record->deepness = 0;

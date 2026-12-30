@@ -19,14 +19,13 @@
  *
  * This page prints a particular instance of project
  *
- * @package mod-techproject
+ * @package mod_techproject
  * @subpackage framework
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -60,13 +59,13 @@ $timenow = time();
 
 // Get some useful stuff.
 if (! $cm = get_coursemodule_from_id('techproject', $id)) {
-    print_error('invalidcoursemodule');
+    throw new moodle_exception('invalidcoursemodule');
 }
-if (! $course = $DB->get_record('course', array('id' => $cm->course))) {
-    print_error('coursemisconf');
+if (! $course = $DB->get_record('course', ['id' => $cm->course])) {
+    throw new moodle_exception('coursemisconf');
 }
-if (! $project = $DB->get_record('techproject', array('id' => $cm->instance))) {
-    print_error('invalidtechprojectid', 'techproject');
+if (! $project = $DB->get_record('techproject', ['id' => $cm->instance])) {
+    throw new moodle_exception('invalidtechprojectid', 'techproject');
 }
 
 \mod_techproject\compat::page_init($cm, $project);
@@ -114,7 +113,7 @@ if (!$groupmode = groups_get_activity_groupmode($cm, $course)) {
 
 // Display header...
 
-$url = new moodle_url('/mod/techproject/view.php', array('id' => $id));
+$url = new moodle_url('/mod/techproject/view.php', ['id' => $id]);
 $PAGE->set_title(format_string($project->name));
 $PAGE->set_url($url);
 $PAGE->set_heading('');
@@ -192,7 +191,7 @@ if ($action == 'displayfinalgrade' ) {
         // If group are used.
         $groups = groups_get_all_groups($course->id);
         if ($groups) {
-            $grouptable = array();
+            $grouptable = [];
             foreach ($groups as $agroup) {
                 // I can see only the groups i belong to.
                 if (($groupmode == SEPARATEGROUPS) && !groups_is_member($agroup->id, $USER->id)) {
@@ -244,7 +243,7 @@ if ($action == 'displayfinalgrade' ) {
     if ($groupmode == VISIBLEGROUPS) {
         $groups = groups_get_all_groups($course->id);
         if ($groups) {
-            $grouptable = array();
+            $grouptable = [];
             foreach ($groups as $agroup) {
                 $grouptable[$agroup->id] = $agroup->name;
             }
@@ -270,7 +269,7 @@ if ($action == 'displayfinalgrade' ) {
     if ($groupmode) {
         $groups = groups_get_all_groups($course->id);
         if (!empty($groups)) {
-            $grouptable = array();
+            $grouptable = [];
             foreach ($groups as $agroup) {
                 $grouptable[$agroup->id] = $agroup->name;
             }
@@ -301,7 +300,7 @@ if ($action == 'displayfinalgrade' ) {
 } else {
     // No man's land *********************************************************************.
     echo $pagebuffer;
-    print_error('errorfatalaction', 'techproject', $action);
+    throw new moodle_exception('errorfatalaction', 'techproject', $action);
 }
 
 echo $OUTPUT->footer($course);

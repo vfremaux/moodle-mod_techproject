@@ -17,13 +17,12 @@
 /**
  * A document generator, using XML -> XSLT transform to HTML
  *
- * @package mod-techproject
- * @category mod
+ * @package mod_techproject
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -48,14 +47,14 @@ $timenow = time();
 
 // Get some useful stuff.
 
-if (! $cm = $DB->get_record('course_modules', array('id' => $id))) {
-    print_error('invalidcoursemodule');
+if (! $cm = $DB->get_record('course_modules', ['id' => $id])) {
+    throw new moodle_exception('invalidcoursemodule');
 }
-if (! $course = $DB->get_record('course', array('id' => $cm->course))) {
-    print_error('coursemisconf');
+if (! $course = $DB->get_record('course', ['id' => $cm->course])) {
+    throw new moodle_exception('coursemisconf');
 }
-if (! $project = $DB->get_record('techproject', array('id' => $cm->instance))) {
-    print_error('invalidtechprojectid', 'techproject');
+if (! $project = $DB->get_record('techproject', ['id' => $cm->instance])) {
+    throw new moodle_exception('invalidtechprojectid', 'techproject');
 }
 
 // Security.
@@ -111,7 +110,7 @@ if (is_object($doc)) {
     $html .= '<hr/><pre>';
     $i = 1;
     foreach ($formattedxmllines as $line) {
-        $html .= $i . " " . $line."\n";
+        $html .= $i." ".$line."\n";
         $i++;
     }
     $html .= "</pre><hr/>";

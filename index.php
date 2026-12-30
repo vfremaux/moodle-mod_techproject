@@ -19,13 +19,13 @@
  *
  * This page lists all the instances of project in a particular course.
  *
- * @package mod-techproject
+ * @package mod_techproject
  * @subpackage framework
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
- * @date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -39,13 +39,13 @@ require_once($CFG->dirroot.'/mod/techproject/locallib.php');
 
 $id = required_param('id', PARAM_INT);   // Course id.
 
-if (!$course = $DB->get_record('course', array('id' => $id))) {
+if (!$course = $DB->get_record('course', ['id' => $id])) {
     error("Course ID is incorrect");
 }
 
 require_login($course->id);
 
-$event = \mod_techproject\event\course_module_instance_list_viewed::create(array('context' => $context));
+$event = \mod_techproject\event\course_module_instance_list_viewed::create(['context' => $context]);
 $event->add_record_snapshot('course', $course);
 $event->trigger();
 
@@ -57,7 +57,7 @@ $strproject  = get_string('modulename', 'techproject');
 // Print the header.
 
 if ($course->category) {
-    $courseurl = new moodle_url('course/view.php', array('id' => $course->id));
+    $courseurl = new moodle_url('course/view.php', ['id' => $course->id]);
     $navigation = '<a href="'.$courseurl.'">'.$course->shortname.'</a> ->';
 }
 
@@ -72,7 +72,7 @@ echo $OUTPUT->header();
 // Get all the appropriate data.
 
 if (! $projects = get_all_instances_in_course('techproject', $course)) {
-    $returnurl = new moodle_url('/course/view.php', array('id' => $course->id));
+    $returnurl = new moodle_url('/course/view.php', ['id' => $course->id]);
     echo $OUTPUT->notification(get_string('noprojects', 'techproject'), $returnurl);
     die;
 }
@@ -88,18 +88,18 @@ $strtopic  = get_string('topic');
 $table = new stdClass;
 
 if ($course->format == 'weeks') {
-    $table->head  = array ($strweek, $strname, $strgrade, $strprojectend);
-    $table->align = array ('center', 'left', 'center', 'center');
+    $table->head  = [$strweek, $strname, $strgrade, $strprojectend];
+    $table->align = ['center', 'left', 'center', 'center'];
 } else if ($course->format == 'topics') {
-    $table->head  = array ($strtopic, $strname, $strgrade, $strprojectend);
-    $table->align = array ('center', 'left', 'center', 'center');
+    $table->head  = [$strtopic, $strname, $strgrade, $strprojectend];
+    $table->align = ['center', 'left', 'center', 'center'];
 } else {
-    $table->head  = array ($strname, $strgrade, $strprojectend);
-    $table->align = array ('left', 'center', 'center');
+    $table->head  = [$strname, $strgrade, $strprojectend];
+    $table->align = ['left', 'center', 'center'];
 }
 
 foreach ($projects as $project) {
-    $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $project->coursemodule));
+    $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $project->coursemodule]);
     if (!$project->visible) {
         // Show dimmed if the mod is hidden.
         $link = '<a class="dimmed" href="'.$linkurl.'">'.format_string($project->name, true).'</a>';
@@ -144,7 +144,7 @@ foreach ($projects as $project) {
                     GROUP BY
                         userid
                 ";
-                $grade = $DB->get_record_sql($sql, array($project->id, $USER->id));
+                $grade = $DB->get_record_sql($sql, [$project->id, $USER->id]);
             }
             if ($grade) {
                 // Grades are stored as percentages.
@@ -153,9 +153,9 @@ foreach ($projects as $project) {
                 $gradevalue = 0;
             }
         }
-        $table->data[] = array ($project->section, $link, $gradevalue, $due);
+        $table->data[] = [$project->section, $link, $gradevalue, $due];
     } else {
-        $table->data[] = array ($link, $gradevalue, $due);
+        $table->data[] = [$link, $gradevalue, $due];
     }
 }
 

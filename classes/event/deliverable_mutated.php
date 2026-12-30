@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Deliverable mutated class.
+ */
 class deliverable_mutated extends \core\event\base {
     /**
      * Create instance of event.
@@ -40,13 +43,13 @@ class deliverable_mutated extends \core\event\base {
      * @return deliverable_updated
      */
     public static function create_from_deliverable(\stdClass $techproject, \context_module $context, $idlist, $groupid) {
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $techproject->id,
-            'other' => array('idlist' => $idlist,
-               'groupid' => $groupid
-            ),
-        );
+            'other' => ['idlist' => $idlist,
+               'groupid' => $groupid,
+            ],
+        ];
         /** @var deliverable_mutated $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -59,7 +62,7 @@ class deliverable_mutated extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The deliverables $this->idlist in techproject " . $this->contextinstanceid . " has been mutated(moved/copied).";
+        return "The deliverables $this->idlist in techproject ".$this->contextinstanceid." has been mutated(moved/copied).";
     }
 
     /**
@@ -77,11 +80,11 @@ class deliverable_mutated extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'deliverables',
-            'group' => $this->other['groupid']
-        ));
+            'group' => $this->other['groupid'],
+        ]);
     }
 
     /**

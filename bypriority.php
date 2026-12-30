@@ -15,12 +15,26 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package mod-techproject
- * @category mod
+ * Bypriority of the mod_techproject plugin.
+ *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/**
+ * Bypriority of the mod_techproject plugin.
+ *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/**
+ * @package mod_techproject
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  *
  * This screen show tasks plan ordered by decreasing priority.
@@ -34,10 +48,10 @@ defined('MOODLE_INTERNAL') || die();
 
 echo $pagebuffer;
 
-$timeunits = array(get_string('unset', 'techproject'),
+$timeunits = [get_string('unset', 'techproject'),
                    get_string('hours', 'techproject'),
                    get_string('halfdays', 'techproject'),
-                   get_string('days', 'techproject'));
+                   get_string('days', 'techproject')];
 
 // Memorizes current page - typical session switch.
 
@@ -55,12 +69,12 @@ $viewmode = $_SESSION['viewmode'];
  * highest prioritary spec
  */
 echo "<center>";
-$tabs = array();
-$taburl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'viewMode' => 'alltasks'));
+$tabs = [];
+$taburl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'viewMode' => 'alltasks']);
 $tabs[0][] = new tabobject('alltasks', $taburl, get_string('viewalltasks', 'techproject'));
-$taburl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'viewMode' => 'onlyleaves'));
+$taburl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'viewMode' => 'onlyleaves']);
 $tabs[0][] = new tabobject('onlyleaves', $taburl, get_string('viewonlyleaves', 'techproject'));
-$taburl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'viewMode' => 'onlymasters'));
+$taburl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'viewMode' => 'onlymasters']);
 $tabs[0][] = new tabobject('onlymasters', $taburl, get_string('viewonlymasters', 'techproject'));
 print_tabs($tabs, $_SESSION['viewmode'], null, null, false);
 
@@ -97,9 +111,9 @@ function sendgroupdata(){
 <?php
 if ($tasks = $DB->get_records_sql($sql)) {
     foreach ($tasks as $atask) {
-        $params = array('code' => $atask->taskpriority, 'domain' => 'priority', 'projectid' => $project->id);
+        $params = ['code' => $atask->taskpriority, 'domain' => 'priority', 'projectid' => $project->id];
         if ($atask->priority = $DB->get_record('techproject_qualifier', $params)) {
-            $params = array('code' => $atask->taskpriority, 'domain' => 'priority', 'projectid' => 0);
+            $params = ['code' => $atask->taskpriority, 'domain' => 'priority', 'projectid' => 0];
             $atask->priority = $DB->get_record('techproject_qualifier', $params);
         }
         if (($viewmode == 'onlyleaves' || $viewmode == 'onlyslaves') &&
@@ -107,7 +121,7 @@ if ($tasks = $DB->get_records_sql($sql)) {
             continue;
         }
         if ($viewmode == 'onlymasters' &&
-                $DB->count_records('techproject_task_dependency', array('slave' => $atask->id)) != 0) {
+                $DB->count_records('techproject_task_dependency', ['slave' => $atask->id]) != 0) {
             continue;
         }
         techproject_print_single_task($atask, $project, $currentgroupid, $cm->id, count($tasks), 'HEAD',
@@ -135,15 +149,18 @@ $sql = "
       specs = 0
 ";
 
-if ($unassignedtasks = $DB->get_records_sql($sql, array($project->id, $currentgroupid))) {
-    echo $OUTPUT->heading(get_string('unspecifiedtasks', 'techproject').' '.$OUTPUT->help_icon('unspecifiedtasks', 'techproject', false));
+if ($unassignedtasks = $DB->get_records_sql($sql, [$project->id, $currentgroupid])) {
+    echo $OUTPUT->heading(get_string(
+        'unspecifiedtasks',
+        'techproject'
+    ).' '.$OUTPUT->help_icon('unspecifiedtasks', 'techproject', false));
     foreach ($unassignedtasks as $atask) {
         if (($viewmode == 'onlyleaves' || $viewmode == 'onlyslaves') &&
                 techproject_count_subs('techproject_task', $atask->id) != 0) {
             continue;
         }
         if (($viewmode == 'onlymasters') &&
-                $DB->count_records('techproject_task_dependency', array('slave' => $atask->id)) != 0) {
+                $DB->count_records('techproject_task_dependency', ['slave' => $atask->id]) != 0) {
             continue;
         }
         techproject_print_single_task($atask, $project, $currentgroupid, $cm->id, count($unassignedtasks), 'SHORT', 'dithered',
@@ -152,7 +169,7 @@ if ($unassignedtasks = $DB->get_records_sql($sql, array($project->id, $currentgr
 }
 if (($tasks || $unassignedtasks) && $USER->editmode == 'on' && has_capability('mod/techproject:changetasks', $context)) {
     echo '<br/>';
-    techproject_print_group_commands(array('markasdone', 'fullfill'));
+    techproject_print_group_commands(['markasdone', 'fullfill']);
 }
 ?>
 </form>

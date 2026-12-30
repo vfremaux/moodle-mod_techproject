@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Deliverables.controller of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -35,7 +36,7 @@ defined('MOODLE_INTERNAL') || die();
 if ($work == 'dodelete') {
 
     $delivid = required_param('delivid', PARAM_INT);
-    $oldrecord = $DB->get_record('techproject_deliverable', array('id' => $delivid));
+    $oldrecord = $DB->get_record('techproject_deliverable', ['id' => $delivid]);
     techproject_tree_delete($delivid, 'techproject_deliverable');
     $event = \mod_techproject\event\deliverable_deleted::create_from_deliverable($project, $context, $oldrecord, $currentgroupid);
     $event->trigger();
@@ -80,7 +81,7 @@ if ($work == 'dodelete') {
         $work = 'dodeleteitems';
         $withredirect = 1;
     } else {
-        $redirecturl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'view' => $redir.'s'));
+        $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').get_string($redir, 'techproject'));
     }
 }
@@ -91,8 +92,8 @@ if ($work == 'dodeleteitems') {
 
     foreach ($ids as $anitem) {
         // Save record for further cleanups and propagation.
-        $oldrecord = $DB->get_record('techproject_deliverable', array('id' => $anitem));
-        $childs = $DB->get_records('techproject_deliverable', array('fatherid' => $anitem));
+        $oldrecord = $DB->get_record('techproject_deliverable', ['id' => $anitem]);
+        $childs = $DB->get_records('techproject_deliverable', ['fatherid' => $anitem]);
 
         // Update fatherid in childs.
         $sql = "
@@ -103,26 +104,26 @@ if ($work == 'dodeleteitems') {
             WHERE
                 fatherid = $anitem
         ";
-        $DB->execute($sql, array($oldrecord->fatherid));
-        $DB->delete_records('techproject_deliverable', array('id' => $anitem));
+        $DB->execute($sql, [$oldrecord->fatherid]);
+        $DB->delete_records('techproject_deliverable', ['id' => $anitem]);
 
         // Delete all related records.
 
-        $DB->delete_records('techproject_task_to_deliv', array('delivid' => $anitem));
+        $DB->delete_records('techproject_task_to_deliv', ['delivid' => $anitem]);
     }
 
     $event = \mod_techproject\event\deliverable_deleted::create_from_deliverable($project, $context, $oldrecord, $currentgroupid);
     $event->trigger();
 
     if (isset($withredirect) && $withredirect) {
-        $redirecturl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'view' => $redir.'s'));
+        $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
 
 } else if ($work == 'doclearall') {
 
     // Delete all records. POWERFUL AND DANGEROUS COMMAND.
-    $DB->delete_records('techproject_deliverable', array('projectid' => $project->id));
+    $DB->delete_records('techproject_deliverable', ['projectid' => $project->id]);
     $event = \mod_techproject\event\deliverable_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
 
@@ -146,7 +147,7 @@ if ($work == 'dodeleteitems') {
     $escaped = str_replace('>', '&gt;', $escaped);
     echo $OUTPUT->heading(get_string('xmlexport', 'techproject'));
     echo $OUTPUT->simple_box("<pre>$escaped</pre>");
-    $viewurl = new moodle_url('/mod/techproject/view.php', array('view' => 'deliverables', 'id' => $cm->id));
+    $viewurl = new moodle_url('/mod/techproject/view.php', ['view' => 'deliverables', 'id' => $cm->id]);
     echo $OUTPUT->continue_button($viewurl);
     return;
 

@@ -18,12 +18,11 @@
  * Prints a desciption of the project (heading).
  *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -37,7 +36,7 @@ require_once('forms/form_description.class.php');
 $mform = new Description_Form($url, $project, $work);
 
 if ($work == 'doexport') {
-    $heading = $DB->get_record('techproject_heading', array('projectid' => $project->id, 'groupid' => $currentgroupid));
+    $heading = $DB->get_record('techproject_heading', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
     $projects[$heading->projectid] = $heading;
     include_once($CFG->dirroot.'/mod/techproject/xmllib.php');
     $xml = recordstoxml($projects, 'project', '', true, null);
@@ -45,7 +44,7 @@ if ($work == 'doexport') {
     $escaped = str_replace('>', '&gt;', $escaped);
     echo $OUTPUT->heading(get_string('xmlexport', 'techproject'));
     echo $OUTPUT->box("<pre>$escaped</pre>");
-    echo $OUTPUT->continue_button(new moodle_url('/mod/techproject/view.php', array('view' => 'description', 'id' => $cm->id)));
+    echo $OUTPUT->continue_button(new moodle_url('/mod/techproject/view.php', ['view' => 'description', 'id' => $cm->id]));
     return;
 }
 
@@ -61,18 +60,18 @@ if ($work == 'edit') {
 
         $abstractdraftideditor = file_get_submitted_draft_itemid('abstract_editor');
         $heading->abstract_editor['text'] = file_save_draft_area_files($abstractdraftideditor, $context->id, 'mod_techproject',
-                                                                       'abstract', $heading->id, array('subdirs' => true),
+                                                                       'abstract', $heading->id, ['subdirs' => true],
                                                                        $heading->abstract_editor['text']);
 
         $rationaledraftideditor = file_get_submitted_draft_itemid('rationale_editor');
         $heading->rationale_editor['text'] = file_save_draft_area_files($rationaledraftideditor, $context->id, 'mod_techproject',
-                                                                        'rationale', $heading->id, array('subdirs' => true),
+                                                                        'rationale', $heading->id, ['subdirs' => true],
                                                                         $heading->rationale_editor['text']);
 
         $environmentdraftideditor = file_get_submitted_draft_itemid('environment_editor');
         $heading->environment_editor['text'] = file_save_draft_area_files($environmentdraftideditor, $context->id,
                                                                           'mod_techproject', 'environment', $heading->id,
-                                                                          array('subdirs' => true),
+                                                                          ['subdirs' => true],
                                                                           $heading->environment_editor['text']);
 
         $heading->id = $heading->headingid;
@@ -96,7 +95,7 @@ if ($work == 'edit') {
         redirect($url);
     }
 
-    $projectheading = $DB->get_record('techproject_heading', array('projectid' => $project->id, 'groupid' => $currentgroupid));
+    $projectheading = $DB->get_record('techproject_heading', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
 
     // Start ouptuting here.
 
@@ -117,16 +116,16 @@ if ($work == 'edit') {
     techproject_print_heading($project, $currentgroupid);
     echo "<center>";
     if ($USER->editmode == 'on') {
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('work' => 'edit', 'id' => $cm->id));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['work' => 'edit', 'id' => $cm->id]);
         echo '<br/><a href="'.$linkurl.'" >'.get_string('editheading', 'techproject').'</a>';
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('work' => 'doexport', 'id' => $cm->id));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['work' => 'doexport', 'id' => $cm->id]);
         echo ' - <a href="'.$linkurl.'" >'.get_string('exportheadingtoxml', 'techproject').'</a>';
     }
-    $linkurl = new moodle_url('/mod/techproject/xmlview.php', array('id' => $cm->id));
+    $linkurl = new moodle_url('/mod/techproject/xmlview.php', ['id' => $cm->id]);
     echo '<br/><a href="'.$linkurl.'" target="_blank">'.get_string('gettheprojectfulldocument', 'techproject').'</a>';
     if (!empty($project->accesskey)) {
         $encodedkey = urlencode($project->accesskey);
-        $docurl = new moodle_url('/mod/techproject/xmlview.php', array('accesskey' => $encodedkey, 'id' => $cm->id));
+        $docurl = new moodle_url('/mod/techproject/xmlview.php', ['accesskey' => $encodedkey, 'id' => $cm->id]);
         echo '<br/>'.get_string('sharethisdocument', 'techproject', $docurl);
     }
     echo '</center>';

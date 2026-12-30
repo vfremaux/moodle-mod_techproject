@@ -38,12 +38,11 @@
  * linkedtasks[]
  *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors So Gerard
- * @date 2008/03/03
- * @version phase 1
+ * Contributors: So Gerard
+ * Date 2008/03/03
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -79,8 +78,8 @@ $objectclass = $_SESSION['objectClass'];
 $objectid = $_SESSION['objectId'];
 
 // Making viewer.
-$params = array('id' => $objectid, 'projectid' => $project->id, 'groupid' => $currentgroupid);
-if (!$object = $DB->get_record('techproject_' . $objectclass, $params)) {
+$params = ['id' => $objectid, 'projectid' => $project->id, 'groupid' => $currentgroupid];
+if (!$object = $DB->get_record('techproject_'.$objectclass, $params)) {
     echo '<center>';
     echo $OUTPUT->box(format_text(get_string('selectanobjectfirst', 'techproject'), FORMAT_HTML), 'center', '70%');
     echo '</center>';
@@ -89,23 +88,23 @@ if (!$object = $DB->get_record('techproject_' . $objectclass, $params)) {
 $previousordering = $object->ordering - 1;
 $nextordering = $object->ordering + 1;
 
-$params = array('projectid' => $project->id,
+$params = ['projectid' => $project->id,
                 'groupid' => $currentgroupid,
                 'fatherid' => $object->fatherid,
-                'ordering' => $previousordering);
+                'ordering' => $previousordering];
 $previousobject = $DB->get_record("techproject_{$objectclass}", $params);
 
-$params = array('projectid' => $project->id,
+$params = ['projectid' => $project->id,
                 'groupid' => $currentgroupid,
                 'fatherid' => $object->fatherid,
-                'ordering' => $nextordering);
+                'ordering' => $nextordering];
 $nextobject = $DB->get_record("techproject_{$objectclass}", $params);
 
-$linktable = array();
-$linktable[0] = array();
-$linktable[1] = array();
-$linktable[2] = array();
-$linktable[3] = array();
+$linktable = [];
+$linktable[0] = [];
+$linktable[1] = [];
+$linktable[2] = [];
+$linktable[3] = [];
 
 if ($object) {
     switch ($objectclass) {
@@ -113,8 +112,8 @@ if ($object) {
         case 'requirement': {
             $linktabletitle[0] = get_string('sublinks', 'techproject');
             $linktable[0] = techproject_detail_make_sub_table($objectclass, $object, $cm->id);
-            // getting related specifications
-            $linktabletitle[1] = $OUTPUT->pix_icon('p/spec', '', 'techproject').' '. get_string('speclinks', 'techproject');
+            // Getting related specifications.
+            $linktabletitle[1] = $OUTPUT->pix_icon('p/spec', '', 'techproject').' '.get_string('speclinks', 'techproject');
             $sql = "
                SELECT
                   s.*
@@ -129,7 +128,7 @@ if ($object) {
             if ($specifications) {
                 foreach ($specifications as $spec) {
                     $numspec = implode('.', techproject_tree_get_upper_branch('techproject_specification', $spec->id, true, true));
-                    $params = array('id' => $cm->id, 'objectId' => $spec->id, 'objectClass' => 'specification');
+                    $params = ['id' => $cm->id, 'objectId' => $spec->id, 'objectClass' => 'specification'];
                     $browselink = new moodle_url('/mod/techproject/view.php', $params);
                     $linktable[1][] = '<a class="browselink" href="'.$browselink.'">'.$numspec.' '.$spec->abstract.'</a>';
                 }
@@ -142,8 +141,8 @@ if ($object) {
         case 'specification': {
             $linktabletitle[0] = get_string('sublinks', 'techproject');
             $linktable[0] = techproject_detail_make_sub_table($objectclass, $object, $cm->id);
-            // getting related requirements
-            $linktabletitle[2] = $OUTPUT->pix_icon('p/req', '', 'techproject').' '. get_string('requlinks', 'techproject');
+            // Getting related requirements.
+            $linktabletitle[2] = $OUTPUT->pix_icon('p/req', '', 'techproject').' '.get_string('requlinks', 'techproject');
             $sql = "
                SELECT
                   r.*
@@ -158,7 +157,7 @@ if ($object) {
             if ($requirements) {
                 foreach ($requirements as $requ) {
                     $numrequ = implode('.', techproject_tree_get_upper_branch('techproject_requirement', $requ->id, true, true));
-                    $params = array('id' => $cm->id, 'objectId' => $requ->id, 'objectClass' => 'requirement');
+                    $params = ['id' => $cm->id, 'objectId' => $requ->id, 'objectClass' => 'requirement'];
                     $browselink = new moodle_url('/mod/techproject/view.php', $params);
                     $linktable[2][] = '<a class="browselink" href="'.$browselink.'">'.$numrequ.' '.$req->abstract.'</a>';
                 }
@@ -166,7 +165,7 @@ if ($object) {
                 $linktable[2][] = get_string('norequassigned', 'techproject');
             }
             // Getting related tasks.
-            $linktabletitle[1] = $OUTPUT->pix_icon('p/task', '', 'techproject').' '. get_string('tasklinks', 'techproject');
+            $linktabletitle[1] = $OUTPUT->pix_icon('p/task', '', 'techproject').' '.get_string('tasklinks', 'techproject');
             $sql = "
                SELECT
                   t.*
@@ -181,7 +180,7 @@ if ($object) {
             if ($tasks) {
                 foreach ($tasks as $task) {
                     $numtask = implode('.', techproject_tree_get_upper_branch('techproject_task', $task->id, true, true));
-                    $params = array('id' => $cm->id, 'objectId' => $task->id, 'objectClass' => 'task');
+                    $params = ['id' => $cm->id, 'objectId' => $task->id, 'objectClass' => 'task'];
                     $taskurl = new moodle_url('/mod/techproject/view.php', $params);
                     $linktable[1][] = '<a class="browselink" href="'.$taskurl.'">'.$numtask.' '.$task->abstract.'</a>';
                 }
@@ -196,7 +195,7 @@ if ($object) {
             $linktable[0] = techproject_detail_make_sub_table($objectclass, $object, $cm->id);
 
             // Getting related specifications.
-            $linktabletitle[2] = $OUTPUT->pix_icon('p/spec', '', 'techproject').' '. get_string('speclinks', 'techproject');
+            $linktabletitle[2] = $OUTPUT->pix_icon('p/spec', '', 'techproject').' '.get_string('speclinks', 'techproject');
             $sql = "
                SELECT
                   s.*
@@ -211,7 +210,7 @@ if ($object) {
             if ($specifications) {
                 foreach ($specifications as $spec) {
                     $numspec = implode('.', techproject_tree_get_upper_branch('techproject_specification', $spec->id, true, true));
-                    $params = array('id' => $cm->id, 'objectId' => $spec->id, 'objectClass' => 'specification');
+                    $params = ['id' => $cm->id, 'objectId' => $spec->id, 'objectClass' => 'specification'];
                     $specifurl = new moodle_url('/mod/techproject/view.php', $params);
                     $linktable[2][] = '<a class="browselink" href="'.$specifurl.'">'.$numspec.' '.$spec->abstract.'</a>';
                 }
@@ -220,7 +219,7 @@ if ($object) {
             }
 
             // Getting related deliverables.
-            $linktabletitle[3] = $OUTPUT->pix_icon('p/deliv', '', 'techproject').' '. get_string('delivlinks', 'techproject');
+            $linktabletitle[3] = $OUTPUT->pix_icon('p/deliv', '', 'techproject').' '.get_string('delivlinks', 'techproject');
             $sql = "
                SELECT
                   d.id,
@@ -236,7 +235,7 @@ if ($object) {
             if ($deliverables) {
                 foreach ($deliverables as $deliv) {
                     $numdeliv = implode('.', techproject_tree_get_upper_branch('techproject_deliverable', $deliv->id, true, true));
-                    $params = array('id' => $cm->id, 'objectId' => $deliv->id, 'objectClass' => 'deliverable');
+                    $params = ['id' => $cm->id, 'objectId' => $deliv->id, 'objectClass' => 'deliverable'];
                     $delivurl = new moodle_url('/mod/techproject/view.php', $params);
                     $linktable[3][] = '<a class="browselink" href="'.$delivurl.'">'.$numdeliv.' '.$deliv->abstract.'</a>';
                 }
@@ -252,7 +251,7 @@ if ($object) {
             $linktable[0] = techproject_detail_make_sub_table($objectclass, $object, $cm->id);
 
             // Getting related tasks.
-            $linktabletitle[2] = $OUTPUT->pix_icon('p/task', '', 'techproject').' '. get_string('tasklinks', 'techproject');
+            $linktabletitle[2] = $OUTPUT->pix_icon('p/task', '', 'techproject').' '.get_string('tasklinks', 'techproject');
             $sql = "
                SELECT
                   t.id,
@@ -268,7 +267,7 @@ if ($object) {
             if ($tasks) {
                 foreach ($tasks as $task) {
                     $numtask = implode('.', techproject_tree_get_upper_branch('techproject_task', $task->id, true, true));
-                    $params = array('id' => $cm->id, 'objectId' => $task->id, 'objectClass' => 'task');
+                    $params = ['id' => $cm->id, 'objectId' => $task->id, 'objectClass' => 'task'];
                     $taskurl = new moodle_url('/mod/techproject/view.php', $params);
                     $linktable[3][] = '<a class="browselink" href="'.$taskurl.'">'.$numtask.' '.$task->abstract.'</a>';
                 }
@@ -288,7 +287,7 @@ echo '<div class="row-fluid techproject-entity-detail">';
 echo '<div class="span3">';
 
 if ($previousobject) {
-    $params = array('id' => $cm->id, 'objectId' => $previousobject->id, 'objectClass' => $objectclass);
+    $params = ['id' => $cm->id, 'objectId' => $previousobject->id, 'objectClass' => $objectclass];
     $prevurl = new moodle_url('/mod/techproject/view.php', $params);
     echo '<a class="browselink" href="'.$prevurl.'">'.get_string('previous', 'techproject').'</a>';
 } else {
@@ -312,7 +311,7 @@ echo '</div>';
 echo '<div class="span6">';
 
 if ($object->fatherid != 0) {
-    $params = array('id' => $cm->id, 'objectId' => $object->fatherid, 'objectClass' => $objectclass);
+    $params = ['id' => $cm->id, 'objectId' => $object->fatherid, 'objectClass' => $objectclass];
     $parenturl = new moodle_url('/mod/techproject/view.php', $params);
     echo '<a class="browselink" href="'.$parenturl.'">'.get_string('parent', 'techproject').'</a>';
 }
@@ -323,7 +322,7 @@ echo '</div>';
 echo '<div class="span3">';
 
 if ($nextobject) {
-    $params = array('id' => $cm->id, 'objectId' => $nextobject->id, 'objectClass' => $objectclass);
+    $params = ['id' => $cm->id, 'objectId' => $nextobject->id, 'objectClass' => $objectclass];
     $nexturl = new moodle_url('/mod/techproject/view.php', $params);
     echo '<a class="browselink" href="'.$nexturl.'">'.get_string('next', 'techproject').'</a>';
 } else {

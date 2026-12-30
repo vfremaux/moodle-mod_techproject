@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Form import of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -32,10 +33,17 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * Import Form class.
+ */
 class Import_Form extends moodleform {
 
+    /** @var array Fileoptions. */
     protected $fileoptions;
 
+    /**
+     * Form definition.
+     */
     public function definition() {
         global $COURSE;
 
@@ -43,7 +51,7 @@ class Import_Form extends moodleform {
 
         $maxfiles = 1;                // TODO: add some setting.
         $maxbytes = $COURSE->maxbytes; // TODO: add some setting.
-        $this->fileoptions = array('subdirs' => false, 'maxfiles' => $maxfiles, 'maxbytes' => $maxbytes);
+        $this->fileoptions = ['subdirs' => false, 'maxfiles' => $maxfiles, 'maxbytes' => $maxbytes];
 
         $mform->addElement('hidden', 'id');
         $mform->setType('id', PARAM_INT);
@@ -52,10 +60,10 @@ class Import_Form extends moodleform {
         $mform->addElement('hidden', 'groupid');
         $mform->setType('groupid', PARAM_INT);
 
-        $options = array('requs' => get_string('requirements', 'techproject'),
+        $options = ['requs' => get_string('requirements', 'techproject'),
                          'specs' => get_string('specifications', 'techproject'),
                          'tasks' => get_string('tasks', 'techproject'),
-                         'deliv' => get_string('deliverables', 'techproject'));
+                         'deliv' => get_string('deliverables', 'techproject')];
 
         $mform->addElement('header', 'importhdr', get_string('imports', 'techproject'));
 
@@ -71,12 +79,12 @@ class Import_Form extends moodleform {
 
             $group[] = $mform->createElement('filepicker', 'xslfile', get_string('xslfile', 'techproject'), $this->fileoptions);
             $group[] = $mform->createElement('advcheckbox', 'clearxslfile', '', get_string('clearcustomxslsheet', 'techproject'));
-            $mform->addGroup($group, 'xslfilegroup', get_string('loadcustomxslsheet', 'techproject'), array(' '), false);
+            $mform->addGroup($group, 'xslfilegroup', get_string('loadcustomxslsheet', 'techproject'), [' '], false);
 
-            $group = array();
+            $group = [];
             $group[] = $mform->createElement('filepicker', 'cssfile', get_string('cssfile', 'techproject'), $this->fileoptions);
             $group[] = $mform->createElement('advcheckbox', 'clearcssfile', '', get_string('clearcustomcsssheet', 'techproject'));
-            $mform->addGroup($group, 'xslfilegroup', get_string('loadcustomcsssheet', 'techproject'), array(' '), false);
+            $mform->addGroup($group, 'xslfilegroup', get_string('loadcustomcsssheet', 'techproject'), [' '], false);
 
         }
 
@@ -85,6 +93,10 @@ class Import_Form extends moodleform {
         $this->add_action_buttons(true);
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     */
     public function set_data($defaults) {
 
         $context = $this->_customdata['context'];

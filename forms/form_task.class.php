@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Form task of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -27,26 +29,41 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * Task Form class.
+ */
 class Task_Form extends moodleform {
 
+    /** @var mixed Mode. */
     protected $mode;
 
+    /** @var mixed Project. */
     protected $project;
 
+    /** @var mixed Current. */
     protected $current;
 
+    /** @var array Editoroptions. */
     public $editoroptions;
 
+    /**
+     * Constructor.
+     * @param mixed $action
+     * @param mixed $project
+     * @param mixed $mode
+     * @param int $taskid
+     */
     public function __construct($action, &$project, $mode, $taskid) {
         global $DB;
 
         $this->mode = $mode;
         $this->project = $project;
         if ($taskid) {
-            $this->current = $DB->get_record('techproject_task', array('id' => $taskid));
+            $this->current = $DB->get_record('techproject_task', ['id' => $taskid]);
         } else {
             $this->current = new StdClass;
             $this->current->id = 0;
@@ -55,6 +72,12 @@ class Task_Form extends moodleform {
         parent::__construct($action);
     }
 
+    /**
+     * Form definition.
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     */
     public function definition() {
         global $COURSE, $DB, $USER, $OUTPUT;
 
@@ -66,11 +89,11 @@ class Task_Form extends moodleform {
 
         $maxfiles = 99;                // TODO: add some setting.
         $maxbytes = $COURSE->maxbytes; // TODO: add some setting.
-        $this->editoroptions = array('trusttext' => true,
+        $this->editoroptions = ['trusttext' => true,
                                           'subdirs' => false,
                                           'maxfiles' => $maxfiles,
                                           'maxbytes' => $maxbytes,
-                                          'context' => $modcontext);
+                                          'context' => $modcontext];
 
         $mform->addElement('hidden', 'id');
         $mform->setType('id', PARAM_INT);
@@ -85,15 +108,15 @@ class Task_Form extends moodleform {
         $mform->setType('work', PARAM_TEXT);
         $mform->setDefault('work', $this->mode);
 
-        $mform->addElement('text', 'abstract', get_string('tasktitle', 'techproject'), array('size' => "100%"));
+        $mform->addElement('text', 'abstract', get_string('tasktitle', 'techproject'), ['size' => "100%"]);
         $mform->setType('abstract', PARAM_CLEANHTML);
 
         $mform->addElement('editor', 'description_editor', get_string('description', 'techproject'), null, $this->editoroptions);
 
         $select = "projectid = ? AND groupid = ? ";
-        $params = array($this->project->id, $currentgroup);
+        $params = [$this->project->id, $currentgroup];
         $milestones = $DB->get_records_select('techproject_milestone', $select, $params, 'ordering ASC', 'id, abstract, ordering');
-        $milestonesoptions = array();
+        $milestonesoptions = [];
         $milestonesoptions[0] = get_string('nomilestone', 'techproject');
         if ($milestones) {
             foreach ($milestones as $amilestone) {
@@ -114,7 +137,7 @@ class Task_Form extends moodleform {
 
         $assignees = techproject_get_group_users($this->project->course, $this->project->cm, $currentgroup);
         if ($assignees) {
-            $assignoptions = array();
+            $assignoptions = [];
             foreach ($assignees as $anassignee) {
                 $assignoptions[$anassignee->id] = $anassignee->lastname.' '.$anassignee->firstname;
             }
@@ -125,11 +148,11 @@ class Task_Form extends moodleform {
             $mform->addElement('static', 'assignee', $label, get_string('noassignees', 'techproject'));
         }
 
-        $mform->addElement('date_time_selector', 'taskstart', get_string('from'), array('optional' => true));
-        $mform->addElement('date_time_selector', 'taskend', get_string('to'), array('optional' => true));
+        $mform->addElement('date_time_selector', 'taskstart', get_string('from'), ['optional' => true]);
+        $mform->addElement('date_time_selector', 'taskend', get_string('to'), ['optional' => true]);
 
         $worktypes = techproject_get_options('worktype', $this->project->id);
-        $worktypeoptions = array();
+        $worktypeoptions = [];
         foreach ($worktypes as $aworktype) {
             $worktypeoptions[$aworktype->code] = '['.$aworktype->code.'] '.$aworktype->label;
         }
@@ -138,7 +161,7 @@ class Task_Form extends moodleform {
         $mform->addHelpButton('worktype', 'worktype', 'techproject');
 
         $statusses = techproject_get_options('taskstatus', $this->project->id);
-        $statussesoptions = array();
+        $statussesoptions = [];
         foreach ($statusses as $astatus) {
             $statussesoptions[$astatus->code] = '['.$astatus->code.'] '.$astatus->label;
         }
@@ -146,10 +169,10 @@ class Task_Form extends moodleform {
         $mform->setType('status', PARAM_TEXT);
         $mform->addHelpButton('status', 'status', 'techproject');
 
-        $attrs = array('size' => 6, 'onchange' => " task_update('quoted');task_update('spent') ");
+        $attrs = ['size' => 6, 'onchange' => " task_update('quoted');task_update('spent') "];
         $mform->addElement('text', 'costrate', get_string('costrate', 'techproject'), $attrs);
         $mform->setType('costrate', PARAM_TEXT);
-        $attrs = array('size' => 6, 'onchange' => " task_update('quoted') ");
+        $attrs = ['size' => 6, 'onchange' => " task_update('quoted') "];
         $mform->addElement('text', 'planned', get_string('planned', 'techproject'), $attrs);
         $mform->setType('planned', PARAM_INT);
 
@@ -159,18 +182,18 @@ class Task_Form extends moodleform {
 
         if (@$this->project->useriskcorrection) {
             $risks = techproject_get_options('risk', $this->project->id);
-            $risksesoptions = array();
+            $risksesoptions = [];
             foreach ($risks as $arisk) {
-                $risksoptions[$arisk->code] = '['. $arisk->code . '] ' . $arisk->label;
+                $risksoptions[$arisk->code] = '['.$arisk->code.'] '.$arisk->label;
             }
             $mform->addElement('select', 'risk', get_string('risk', 'techproject'), $risksoptions);
             $mform->setType('risk', PARAM_INT);
         }
 
-        $mform->addElement('text', 'done', get_string('done', 'techproject'), array('size' => 6));
+        $mform->addElement('text', 'done', get_string('done', 'techproject'), ['size' => 6]);
         $mform->setType('done', PARAM_INT);
 
-        $attrs = array('size' => 6, 'onchange' => " task_update('spent') ");
+        $attrs = ['size' => 6, 'onchange' => " task_update('spent') "];
         $mform->addElement('text', 'used', get_string('used', 'techproject'), $attrs);
         $mform->setType('used', PARAM_INT);
 
@@ -180,16 +203,16 @@ class Task_Form extends moodleform {
 
         $tasks = techproject_get_tree_options('techproject_task', $this->project->id, $currentgroup);
         $select = "slave = ? ";
-        $params = array(0 + @$this->current->id);
+        $params = [0 + @$this->current->id];
         $selection = $DB->get_records_select_menu('techproject_task_dependency', $select, $params, 'master,slave');
-        $uptasksoptions = array();
+        $uptasksoptions = [];
         if (isset($this->current->id)) {
             foreach ($tasks as $atask) {
                 if ($atask->id == @$this->current->id) {
                     continue;
                 }
                 $atask->abstract = format_string($atask->abstract);
-                $parentid = $DB->get_field('techproject_task', 'fatherid', array('id' => $this->current->id));
+                $parentid = $DB->get_field('techproject_task', 'fatherid', ['id' => $this->current->id]);
                 if ($atask->id == $parentid) {
                     continue;
                 }
@@ -199,24 +222,24 @@ class Task_Form extends moodleform {
                 $uptasksoptions[$atask->id] = $atask->ordering.' - '.shorten_text($atask->abstract, 90);
             }
             $label = get_string('taskdependency', 'techproject');
-            $select = $mform->addElement('select', 'taskdependency', $label, $uptasksoptions, array('size' => 8));
+            $select = $mform->addElement('select', 'taskdependency', $label, $uptasksoptions, ['size' => 8]);
             $select->setMultiple(true);
         }
 
         if ($this->project->projectusesspecs && $this->mode == 'update') {
             $specifications = techproject_get_tree_options('techproject_specification', $this->project->id, $currentgroup);
             $select = "taskid = ? ";
-            $params = array($this->current->id);
+            $params = [$this->current->id];
             $selection = $DB->get_records_select_menu('techproject_task_to_spec', $select, $params, 'specid, taskid');
-            $specs = array();
+            $specs = [];
             if (!empty($specifications)) {
                 foreach ($specifications as $aspecification) {
                     $shortabstract = shorten_text(format_string($aspecification->abstract), 90);
-                    $specs[$aspecification->id] = $aspecification->ordering .' - '.$shortabstract;
+                    $specs[$aspecification->id] = $aspecification->ordering.' - '.$shortabstract;
                 }
             }
             $label = get_string('tasktospec', 'techproject');
-            $select = $mform->addElement('select', 'tasktospec', $label, $specs, array('size' => 8));
+            $select = $mform->addElement('select', 'tasktospec', $label, $specs, ['size' => 8]);
             $select->setMultiple(true);
             $mform->addHelpButton('tasktospec', 'task_to_spec', 'techproject');
         }
@@ -224,17 +247,17 @@ class Task_Form extends moodleform {
         if ($this->project->projectusesdelivs && $this->mode == 'update') {
             $deliverables = techproject_get_tree_options('techproject_deliverable', $this->project->id, $currentgroup);
             $select = "taskid = ? ";
-            $params = array($this->current->id);
+            $params = [$this->current->id];
             $selection = $DB->get_records_select_menu('techproject_task_to_deliv', $select, $params, 'delivid, taskid');
-            $delivs = array();
+            $delivs = [];
             if (!empty($deliverables)) {
                 foreach ($deliverables as $adeliverable) {
                     $shortabstract = shorten_text(format_string($adeliverable->abstract), 90);
-                    $delivs[$adeliverable->id] = $adeliverable->ordering .' - '.$shortabstract;
+                    $delivs[$adeliverable->id] = $adeliverable->ordering.' - '.$shortabstract;
                 }
             }
             $label = get_string('tasktodeliv', 'techproject');
-            $select = $mform->addElement('select', 'tasktodeliv', $label, $delivs, array('size' => 8));
+            $select = $mform->addElement('select', 'tasktodeliv', $label, $delivs, ['size' => 8]);
             $select->setMultiple(true);
             $mform->addHelpButton('tasktodeliv', 'task_to_deliv', 'techproject');
         }
@@ -242,18 +265,22 @@ class Task_Form extends moodleform {
         $this->add_action_buttons(true);
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     */
     public function set_data($defaults) {
 
         $context = context_module::instance($this->project->cmid);
 
         $draftideditor = file_get_submitted_draft_itemid('description_editor');
         $currenttext = file_prepare_draft_area($draftideditor, $context->id, 'mod_techproject', 'description_editor', $defaults->id,
-                                               array('subdirs' => true), $defaults->description);
+                                               ['subdirs' => true], $defaults->description);
         $defaults = file_prepare_standard_editor($defaults, 'description', $this->editoroptions, $context, 'mod_techproject',
                                                  'taskdescription', $defaults->id);
-        $defaults->description = array('text' => $currenttext,
+        $defaults->description = ['text' => $currenttext,
                                        'format' => $defaults->descriptionformat,
-                                       'itemid' => $draftideditor);
+                                       'itemid' => $draftideditor];
 
         parent::set_data($defaults);
     }

@@ -15,14 +15,16 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Byassignee of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  *
  * This screen show tasks plan by assignee. Unassigned tasks are shown
  * below assigned tasks
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -73,7 +75,7 @@ if (!isset($groupusers) || count($groupusers) == 0 || empty($groupusers)) {
            GROUP BY
               t.assignee
         ";
-        $res = $DB->get_record_sql($sql, array($project->id, $currentgroupid, $auser->id));
+        $res = $DB->get_record_sql($sql, [$project->id, $currentgroupid, $auser->id]);
 
         echo $viewrenderer->assignee($project, $res, $auser);
 
@@ -98,7 +100,7 @@ if (!isset($groupusers) || count($groupusers) == 0 || empty($groupusers)) {
            GROUP BY
               t.id
         ";
-        $tasks = $DB->get_records_sql($sql, array($project->id, $currentgroupid, $auser->id));
+        $tasks = $DB->get_records_sql($sql, [$project->id, $currentgroupid, $auser->id]);
         echo $viewrenderer->tasks($project, $cm, $currentgroupid, $tasks, $auser);
     }
     echo $OUTPUT->box_end();
@@ -116,7 +118,7 @@ $sql = "
       groupid = ? AND
       assignee = 0
 ";
-$unassignedtasks = $DB->get_records_sql($sql, array($project->id, $currentgroupid));
+$unassignedtasks = $DB->get_records_sql($sql, [$project->id, $currentgroupid]);
 echo $OUTPUT->heading(get_string('unassignedtasks', 'techproject'));
 
 echo $OUTPUT->box_start('center', '100%');

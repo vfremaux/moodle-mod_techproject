@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Requirement created class.
+ */
 class requirement_created extends \core\event\base {
     /**
      * Create instance of event.
@@ -39,12 +42,17 @@ class requirement_created extends \core\event\base {
      * @param \stdClass $chapter
      * @return requirement_created
      */
-    public static function create_from_requirement(\stdClass $techproject, \context_module $context, \stdClass $requirement, $groupid) {
-        $data = array(
+    public static function create_from_requirement(
+        \stdClass $techproject,
+        \context_module $context,
+        \stdClass $requirement,
+        $groupid
+    ) {
+        $data = [
             'contextid' => $context->id,
             'objectid' => $requirement->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var requirement_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -58,7 +66,7 @@ class requirement_created extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The requirement $this->objectid in techproject " . $this->contextinstanceid . " has been created.";
+        return "The requirement $this->objectid in techproject ".$this->contextinstanceid." has been created.";
     }
 
     /**
@@ -67,7 +75,7 @@ class requirement_created extends \core\event\base {
      * @return array|null
      */
     protected function get_legacy_logdata() {
-        return array($this->courseid, 'techproject', 'addrequ', $this->get_url(), $this->objectid, $this->contextinstanceid);
+        return [$this->courseid, 'techproject', 'addrequ', $this->get_url(), $this->objectid, $this->contextinstanceid];
     }
 
     /**
@@ -85,12 +93,12 @@ class requirement_created extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'requirements',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

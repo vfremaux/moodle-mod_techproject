@@ -15,15 +15,16 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Byworktype of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  *
  * This screen show tasks plan grouped by worktype.
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -34,10 +35,10 @@ defined('MOODLE_INTERNAL') || die();
 
 echo $pagebuffer;
 
-$timeunitsarr = array(get_string('unset', 'techproject'),
+$timeunitsarr = [get_string('unset', 'techproject'),
                    get_string('hours', 'techproject'),
                    get_string('halfdays', 'techproject'),
-                   get_string('days', 'techproject'));
+                   get_string('days', 'techproject')];
 
 // Get tasks by worktype.
 
@@ -78,7 +79,7 @@ if ($tasks = $DB->get_records_sql($sql)) {
     }
 
     foreach (array_keys($sortedtasks) as $aworktype) {
-        $pix = $OUTPUT->pix_icon('/p/switch_minus', '', 'techproject', array('name' => 'img'.$aworktype));
+        $pix = $OUTPUT->pix_icon('/p/switch_minus', '', 'techproject', ['name' => 'img'.$aworktype]);
         $jshandler = 'javascript:toggle(\''.$aworktype.'\',\'sub'.$aworktype.'\');';
         $hidesub = '<a href="'.$jshandler.'">'.$pix.'</a>';
         $theworktype = techproject_get_option_by_key('worktype', $project->id, $aworktype);
@@ -86,13 +87,28 @@ if ($tasks = $DB->get_records_sql($sql)) {
             $worktypeicon = '';
             $theworktype->label = format_text(get_string('untypedtasks', 'techproject'), FORMAT_HTML)."</span>";
         } else {
-            $attrs = array('class' => 'worktypeicon');
-            $worktypeicon = $OUTPUT->pix_icon('/p/'.strtolower($theworktype->code), $theworktype->description, 'techproject', $attrs);
+            $attrs = ['class' => 'worktypeicon'];
+            $worktypeicon = $OUTPUT->pix_icon(
+                '/p/'.strtolower($theworktype->code),
+                $theworktype->description,
+                'techproject',
+                $attrs
+            );
         }
-        echo $OUTPUT->box($hidesub.' '.$worktypeicon.' <span class="worktypesheadingcontent">'.$theworktype->label.'</span>', 'worktypesbox');
+        echo $OUTPUT->box(
+            $hidesub.' '.$worktypeicon.' <span class="worktypesheadingcontent">'.$theworktype->label.'</span>',
+            'worktypesbox'
+        );
         echo '<div id="sub'.$aworktype.'">';
         foreach ($sortedtasks[$aworktype] as $atask) {
-            techproject_print_single_task($atask, $project, $currentgroupid, $cm->id, count($sortedtasks[$aworktype]), 'SHORT_WITHOUT_TYPE');
+            techproject_print_single_task(
+                $atask,
+                $project,
+                $currentgroupid,
+                $cm->id,
+                count($sortedtasks[$aworktype]),
+                'SHORT_WITHOUT_TYPE'
+            );
         }
         echo '</div>';
     }

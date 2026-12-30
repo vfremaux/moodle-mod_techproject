@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Task mutated class.
+ */
 class task_mutated extends \core\event\base {
     /**
      * Create instance of event.
@@ -41,13 +44,13 @@ class task_mutated extends \core\event\base {
      * @return task_mutated
      */
     public static function create_from_task(\stdClass $techproject, \context_module $context, $idlist, $groupid) {
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $techproject->id,
-            'other' => array(
+            'other' => [
                 'idlist' => $idlist,
-                'groupid' => $groupid),
-        );
+                'groupid' => $groupid],
+        ];
         /** @var task_updated $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -60,7 +63,7 @@ class task_mutated extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The tasks $this->idlist in techproject " . $this->contextinstanceid . " has been mutated (moved/copied).";
+        return "The tasks $this->idlist in techproject ".$this->contextinstanceid." has been mutated (moved/copied).";
     }
 
 
@@ -79,12 +82,12 @@ class task_mutated extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'tasks',
             'itemid' => $this->objectid,
-            'group' => $this->other['groupid']
-        ));
+            'group' => $this->other['groupid'],
+        ]);
     }
 
     /**

@@ -17,7 +17,6 @@
 /**
  * Version details.
  *
- * @category    mod
  * @package     mod_techproject
  * @author      Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright   2011 onwards Valery Fremaux (valery.fremaux@gmeil.com)
@@ -38,4 +37,4 @@ $plugin->supported = [401, 405];
 $plugin->release = '4.5.0 (Build 2025011400)';
 
 // Non Moodle attributes.
-$plugin->codeincrement = '4.5.0005';
+$plugin->codeincrement = '4.5.0006';

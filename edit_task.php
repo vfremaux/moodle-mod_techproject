@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Edit task of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -37,7 +38,7 @@ $taskid = optional_param('taskid', '', PARAM_INT);
 
 $mode = ($taskid) ? 'update' : 'add';
 
-$url = new moodle_url('/mod/techproject/view.php', array('id' => $id)).'#node'.$taskid;
+$url = new moodle_url('/mod/techproject/view.php', ['id' => $id]).'#node'.$taskid;
 $project->cm = $cm;
 $mform = new Task_Form($url, $project, $mode, $taskid);
 
@@ -76,25 +77,25 @@ if ($data = $mform->get_data()) {
     // Editors pre save processing.
     $draftideditor = file_get_submitted_draft_itemid('description_editor');
     $data->description = file_save_draft_area_files($draftideditor, $context->id, 'mod_techproject', 'taskdescription',
-                                                    $data->id, array('subdirs' => true), $data->description);
+                                                    $data->id, ['subdirs' => true], $data->description);
     $data = file_postupdate_standard_editor($data, 'description', $mform->editoroptions, $context, 'mod_techproject',
                                             'taskdescription', $data->id);
 
     if ($data->taskid) {
         // Id is course module id.
         $data->id = $data->taskid;
-        $oldassigneeid = $DB->get_field('techproject_task', 'assignee', array('id' => $data->id));
+        $oldassigneeid = $DB->get_field('techproject_task', 'assignee', ['id' => $data->id]);
         $DB->update_record('techproject_task', $data);
 
         // Get back complete task record for event snapshots.
-        $data = $DB->get_record('techproject_task', array('id' => $data->id));
+        $data = $DB->get_record('techproject_task', ['id' => $data->id]);
 
         $event = \mod_techproject\event\task_updated::create_from_task($project, $context, $data, $currentgroupid);
         $event->trigger();
 
         if (!empty($data->tasktospec)) {
             // Removes previous mapping.
-            $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'taskid' => $data->id);
+            $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'taskid' => $data->id];
             $DB->delete_records('techproject_task_to_spec', $params);
 
             // Stores new mapping.
@@ -112,7 +113,7 @@ if ($data = $mform->get_data()) {
         // Todo a function ?
         if (!empty($data->tasktodeliv)) {
             // Removes previous mapping.
-            $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'taskid' => $data->id);
+            $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'taskid' => $data->id];
             $DB->delete_records('techproject_task_to_deliv', $params);
             // Stores new mapping.
             foreach ($data->tasktodeliv as $mappedid) {
@@ -128,7 +129,7 @@ if ($data = $mform->get_data()) {
 
         if (!empty($data->taskdependency)) {
             // Removes previous mapping.
-            $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'slave' => $data->id);
+            $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'slave' => $data->id];
             $DB->delete_records('techproject_task_dependency', $params);
             // Stores new mapping.
             foreach ($data->taskdependency as $mappedid) {
@@ -181,7 +182,7 @@ if ($data = $mform->get_data()) {
         $adependency->groupid = $currentgroupid;
         $adependency->slave = $data->fatherid;
         $adependency->master = $data->id;
-        $params = array('projectid' => $project->id, 'slave' => $data->fatherid, 'master' => $data->id);
+        $params = ['projectid' => $project->id, 'slave' => $data->fatherid, 'master' => $data->id];
         if (!$DB->record_exists('techproject_task_dependency', $params)) {
             $DB->insert_record('techproject_task_dependency', $adependency);
         }
@@ -217,8 +218,8 @@ if ($mode == 'add') {
 
     echo $OUTPUT->heading(get_string($tasktitle, 'techproject'));
 } else {
-    if (!$task = $DB->get_record('techproject_task', array('id' => $taskid))) {
-        print_error('errortask', 'techproject');
+    if (!$task = $DB->get_record('techproject_task', ['id' => $taskid])) {
+        throw new moodle_exception('errortask', 'techproject');
     }
     $task->taskid = $task->id;
     $task->id = $cm->id;

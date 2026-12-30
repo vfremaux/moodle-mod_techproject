@@ -17,12 +17,13 @@
 /**
  * Global Search Engine for Moodle
  *
- * @package search
+ * @package mod_techproject
  * @author Valery Fremaux [valery.fremaux@gmail.com] > 1.8
- * @date 2008/03/31
+ * Date 2008/03/31
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  *
  * document handling for techproject activity module
+ * @copyright  2013 Valery Fremaux
  */
 
 namespace mod_techproject\local\search;
@@ -30,6 +31,7 @@ namespace mod_techproject\local\search;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 use StdClass;
 use context_module;
@@ -51,6 +53,7 @@ class document_wrapper extends document_wrapper_base {
      * constructs a valid link to a description detail
      * @param int $instanceid
      * @param int $contextid
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public static function make_link($instanceid, $contextid = null) {
         // Get an additional subentity id dynamically.
@@ -65,7 +68,7 @@ class document_wrapper extends document_wrapper_base {
             'id' => $instanceid,
             'objectId' => $entryid,
             'objectClass' => $entrytype,
-            'group' => $groupid
+            'group' => $groupid,
         ];
         return new moodle_url('/mod/techproject/view.php', $params);
     }
@@ -84,6 +87,7 @@ class document_wrapper extends document_wrapper_base {
      * search standard API
      * @param objectref $instance a techproject instance
      * @return an array of collected searchable documents
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
      */
     public static function get_content_for_index(&$instance) {
         global $DB;
@@ -133,7 +137,7 @@ class document_wrapper extends document_wrapper_base {
                 if ($atask) {
                     if (core_text::strlen($atask->description) > 0) {
                         if ($atask->assignee) {
-                            $user = $DB->get_record('user', array('id' => $atask->assignee));
+                            $user = $DB->get_record('user', ['id' => $atask->assignee]);
                             $atask->author = $user->firstname.' '.$user->lastname;
                         }
                         $vars = get_object_vars($atask);
@@ -155,40 +159,40 @@ class document_wrapper extends document_wrapper_base {
 
         switch ($itemtype) {
             case 'requirement': {
-                $entry = $DB->get_record('techproject_requirement', array('id' => $id));
+                $entry = $DB->get_record('techproject_requirement', ['id' => $id]);
                 $entry->author = '';
                 break;
             }
 
             case 'specification': {
-                $entry = $DB->get_record('techproject_specification', array('id' => $id));
+                $entry = $DB->get_record('techproject_specification', ['id' => $id]);
                 $entry->author = '';
                 break;
             }
 
             case 'milestone': {
-                $entry = $DB->get_record('techproject_milestone', array('id' => $id));
+                $entry = $DB->get_record('techproject_milestone', ['id' => $id]);
                 $entry->author = '';
                 break;
             }
 
             case 'deliverable': {
-                $entry = $DB->get_record('techproject_deliverable', array('id' => $id));
+                $entry = $DB->get_record('techproject_deliverable', ['id' => $id]);
                 $entry->author = '';
                 break;
             }
 
             case 'task': {
-                $entry = $DB->get_record('techproject_task', array('id' => $id));
+                $entry = $DB->get_record('techproject_task', ['id' => $id]);
                 if ($entry->assignee) {
-                    $user = $DB->get_record('user', array('id' => $entry->assignee));
+                    $user = $DB->get_record('user', ['id' => $entry->assignee]);
                     $entry->author = $user->firstname.' '.$user->lastname;
                 }
                 break;
             }
         }
-        $techprojectcourse = $DB->get_field('techproject', 'course', array('id' => $entry->projectid));
-        $coursemodule = $DB->get_field('modules', 'id', array('name' => 'techproject'));
+        $techprojectcourse = $DB->get_field('techproject', 'course', ['id' => $entry->projectid]);
+        $coursemodule = $DB->get_field('modules', 'id', ['name' => 'techproject']);
         $params = [
             'course' => $techprojectcourse,
             'module' => $coursemodule,
@@ -208,14 +212,18 @@ class document_wrapper extends document_wrapper_base {
      *
      */
     // TODO : what should we do there ?
+    /**
+     * Db names.
+     * @return array
+     */
     public static function db_names() {
-        return array(
-            array('id', 'techproject_requirement', 'created', 'modified', 'requirement'),
-            array('id', 'techproject_specification', 'created', 'modified', 'specification'),
-            array('id', 'techproject_task', 'created', 'modified', 'task'),
-            array('id', 'techproject_milestone', 'created', 'modified', 'milestone'),
-            array('id', 'techproject_deliverable', 'created', 'modified', 'deliverable')
-        );
+        return [
+            ['id', 'techproject_requirement', 'created', 'modified', 'requirement'],
+            ['id', 'techproject_specification', 'created', 'modified', 'specification'],
+            ['id', 'techproject_task', 'created', 'modified', 'task'],
+            ['id', 'techproject_milestone', 'created', 'modified', 'milestone'],
+            ['id', 'techproject_deliverable', 'created', 'modified', 'deliverable'],
+        ];
     }
 
     /**
@@ -284,21 +292,21 @@ class document_wrapper extends document_wrapper_base {
     protected static function search_get_objectinfo($itemtype, $thisid, $contextid = null) {
         global $DB;
 
-        if (!$entry = $DB->get_record("techproject_{$itemtype}", array('id' => $thisid))) {
+        if (!$entry = $DB->get_record("techproject_{$itemtype}", ['id' => $thisid])) {
             return false;
         }
-        if (!$techproject = $DB->get_record('techproject', array('id' => $entry->projectid))) {
+        if (!$techproject = $DB->get_record('techproject', ['id' => $entry->projectid])) {
             return false;
         }
         $techproject->entry = $entry;
 
         $info = new \StdClass();
         if ($contextid) {
-            $info->context = $DB->get_record('context', array('id' => $contextid));
-            $info->cm = $DB->get_record('course_modules', array('id' => $info->context->instanceid));
+            $info->context = $DB->get_record('context', ['id' => $contextid]);
+            $info->cm = $DB->get_record('course_modules', ['id' => $info->context->instanceid]);
         } else {
-            $module = $DB->get_record('modules', array('name' => 'techproject'));
-            $info->cm = $DB->get_record('course_modules', array('instance' => $techproject->id, 'module' => $module->id));
+            $module = $DB->get_record('modules', ['name' => 'techproject']);
+            $info->cm = $DB->get_record('course_modules', ['instance' => $techproject->id, 'module' => $module->id]);
             $info->context = context_module::instance($info->cm->id);
         }
         $info->instance = $techproject;
@@ -323,6 +331,9 @@ class document_wrapper extends document_wrapper_base {
      * @param user the user record denoting the user who searches
      * @param group_id the current group used by the user when searching
      * @return true if access is allowed, false elsewhere
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public static function check_text_access($path, $entrytype, $thisid, $user, $groupid, $contextid) {
         global $CFG, $DB;
@@ -337,8 +348,8 @@ class document_wrapper extends document_wrapper_base {
         $context = $info->context;
         $instance = $info->instance;
 
-        $course = $DB->get_record('course', array('id' => $instance->course));
-        if (!$cm->visible and !has_capability('moodle/course:viewhiddenactivities', $context)) {
+        $course = $DB->get_record('course', ['id' => $instance->course]);
+        if (!$cm->visible && !has_capability('moodle/course:viewhiddenactivities', $context)) {
             return false;
         }
 

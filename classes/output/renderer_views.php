@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Renderer views of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 namespace mod_techproject\output;
@@ -31,23 +33,33 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot.'/mod/techproject/renderer.php');
 
+/**
+ * Views renderer class.
+ */
 class views_renderer extends \mod_techproject_renderer {
 
+    /**
+     * Assignee.
+     * @param mixed $project
+     * @param array $res
+     * @param mixed $auser
+     * @return mixed
+     */
     public function assignee(&$project, $res, &$auser) {
         static $timeunits;
 
         if (!isset($timeunits)) {
-            $timeunits = array(get_string('unset', 'techproject'),
+            $timeunits = [get_string('unset', 'techproject'),
                        get_string('hours', 'techproject'),
                        get_string('halfdays', 'techproject'),
-                       get_string('days', 'techproject'));
+                       get_string('days', 'techproject')];
         }
 
         $str = '<table width="100%">';
         $str .= '<tr>';
         $str .= '<td class="byassigneeheading level1">';
 
-        $pix = $this->output->pix_icon('/p/switch_minus', '', 'techproject', array('name' => 'img'.$auser->id));
+        $pix = $this->output->pix_icon('/p/switch_minus', '', 'techproject', ['name' => 'img'.$auser->id]);
         $jshandler = 'javascript:toggle(\''.$auser->id.'\', \'sub'.$auser->id.'\', false);';
         $hidesub = '<a href="'.$jshandler.'">'.$pix.'</a>';
         $str .= $hidesub.' '.get_string('assignedto', 'techproject').' '.fullname($auser).' '.$this->output->user_picture($auser);
@@ -67,7 +79,12 @@ class views_renderer extends \mod_techproject_renderer {
             $workplan = get_string('assignedwork', 'techproject').' '.(0 + $res->planned).' '.$timeunits[$project->timeunit];
             $realwork = get_string('realwork', 'techproject');
             $realwork .= ' <span class="'.$lateclass.'">'.(0 + $res->spent).' '.$timeunits[$project->timeunit].'</span>';
-            $completion = ($res->count != 0) ? $this->bar_graph_over($res->done / $res->count, $over, 100, 10) : $this->bar_graph_over(-1, 0);
+            $completion = ($res->count != 0) ? $this->bar_graph_over(
+                $res->done / $res->count,
+                $over,
+                100,
+                10
+            ) : $this->bar_graph_over(-1, 0);
             $str .= "{$workplan} - {$realwork} {$completion} {$hurryup}";
         }
 
@@ -78,6 +95,15 @@ class views_renderer extends \mod_techproject_renderer {
         return $str;
     }
 
+    /**
+     * Tasks.
+     * @param mixed $project
+     * @param object $cm
+     * @param int $currentgroupid
+     * @param array $tasks
+     * @param object $user
+     * @return mixed
+     */
     public function tasks(&$project, &$cm, $currentgroupid, &$tasks, &$user) {
         global $DB;
 
@@ -96,13 +122,21 @@ class views_renderer extends \mod_techproject_renderer {
             foreach ($tasks as $tsk) {
                 $haveassignedtasks = true;
                 // Feed milestone titles for popup display.
-                if ($milestone = $DB->get_record('techproject_milestone', array('id' => $tsk->milestoneid))) {
+                if ($milestone = $DB->get_record('techproject_milestone', ['id' => $tsk->milestoneid])) {
                     $tsk->milestoneabstract = $milestone->abstract;
                 }
 
                 $str .= '<tr>';
                 $str .= '<td class="level2">';
-                $str .= techproject_print_single_task($tsk, $project, $currentgroupid, $cm->id, count($tasks), true, 'SHORT_WITHOUT_ASSIGNEE_NOEDIT');
+                $str .= techproject_print_single_task(
+                    $tsk,
+                    $project,
+                    $currentgroupid,
+                    $cm->id,
+                    count($tasks),
+                    true,
+                    'SHORT_WITHOUT_ASSIGNEE_NOEDIT'
+                );
                 $str .= '</td>';
                 $str .= '</tr>';
 
@@ -114,6 +148,12 @@ class views_renderer extends \mod_techproject_renderer {
         return $str;
     }
 
+    /**
+     * Unassignedtasks.
+     * @param object $cm
+     * @param array $unassignedtasks
+     * @return mixed
+     */
     public function unassignedtasks(&$cm, &$unassignedtasks) {
 
         $str = '<table width="100%">';
@@ -132,10 +172,10 @@ class views_renderer extends \mod_techproject_renderer {
                 $str .= '<tr>';
                 $str .= '<td class="level2">';
                 $branch = techproject_tree_get_upper_branch('techproject_task', $atask->id, true, true);
-                $str .= 'T'.implode('.', $branch) . '. ' . $atask->abstract;
+                $str .= 'T'.implode('.', $branch).'. '.$atask->abstract;
                 $title = get_string('detail', 'techproject');
                 $pix = $this->output->pix_icon('p/hide', $title, 'techproject');
-                $params = array('id' => $cm->id, 'view' => 'view_detail', 'objectClass' => 'task', 'objectId' => $atask->id);
+                $params = ['id' => $cm->id, 'view' => 'view_detail', 'objectClass' => 'task', 'objectId' => $atask->id];
                 $linkurl = new moodle_url('/mod/techproject/view.php', $params);
                 $str .= '&nbsp;<a href="'.$linkurl.'">'.$pix.'</a>';
                 $str .= '</td>';

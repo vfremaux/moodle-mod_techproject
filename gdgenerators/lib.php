@@ -18,17 +18,25 @@
 // through an HTTP request.
 
 /**
+ * Library functions of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Techproject resolve group.
+ * @param object $course
+ * @param object $cm
+ * @return mixed
+ */
 function techproject_resolve_group($course, $cm) {
     if (!$groupmode = groups_get_activity_groupmode($cm, $course)) {
         // Groups are being used ?

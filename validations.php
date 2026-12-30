@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Validations of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -33,7 +34,7 @@ defined('MOODLE_INTERNAL') || die();
 // Preconditions.
 
 if (empty($project->projectusesrequs) && empty($project->projectusesspecs)) {
-    $returnurl = new moodle_url('/mod/techproject/view.php', array('id' => $c->id));
+    $returnurl = new moodle_url('/mod/techproject/view.php', ['id' => $c->id]);
     echo $OUTPUT->notification(get_string('validationrequirements', 'techproject'), $returnurl);
 }
 
@@ -46,7 +47,7 @@ if ($work == 'new') {
         groupid = ? AND
         dateclosed = 0
     ";
-    if ($unclosedrecords = $DB->get_records_select('techproject_valid_session', $select, array($project->id, $currentgroupid))) {
+    if ($unclosedrecords = $DB->get_records_select('techproject_valid_session', $select, [$project->id, $currentgroupid])) {
         foreach ($unclosedrecords as $unclosed) {
             $unclosed->dateclosed = time();
             $DB->update_record('techproject_valid_session', $unclosed);
@@ -77,17 +78,17 @@ if ($work == 'new') {
             projectid = ? AND
             groupid = ?
         ";
-        $params = array($project->id, $currentgroupid);
+        $params = [$project->id, $currentgroupid];
         $lastsessiondate = $DB->get_field_select('techproject_valid_session', 'MAX(datecreated)', $select, $params);
         $select = "
             datecreated = ? AND
             projectid = ? AND
             groupid = ?
         ";
-        $params = array($lastsessiondate, $project->id, $currentgroupid);
+        $params = [$lastsessiondate, $project->id, $currentgroupid];
         $lastsession = $DB->get_record_select('techproject_valid_session', $select, $params);
-        // copy all states
-        if ($states = $DB->get_records('techproject_valid_state', array('validationsessionid' => $lastsession->id))) {
+        // Copy all states.
+        if ($states = $DB->get_records('techproject_valid_state', ['validationsessionid' => $lastsession->id])) {
             foreach ($states as $state) {
                 $state->validationsessionid = $validation->id;
                 $DB->insert_record('techproject_valid_state', $state);
@@ -106,15 +107,15 @@ if ($work == 'new') {
                 projectid = ? AND
                 groupid = ?
             ";
-            $items = $DB->count_records_select('techproject_requirement', $select, array($project->id, $currentgroupid));
+            $items = $DB->count_records_select('techproject_requirement', $select, [$project->id, $currentgroupid]);
         } else if (@$project->projectusesspecs) {
             $select = "
                 projectid = ? AND
                 groupid = ?
             ";
-            $items = $DB->count_records_select('techproject_specification', $select, array($project->id, $currentgroupid));
+            $items = $DB->count_records_select('techproject_specification', $select, [$project->id, $currentgroupid]);
         } else {
-            print_error('errornotpossible', 'techproject');
+            throw new moodle_exception('errornotpossible', 'techproject');
         }
         $validation->untracked = $items;
     }
@@ -131,8 +132,8 @@ if ($work == 'new') {
     $validid = required_param('validid', PARAM_INT);
 
     // Delete all related records.
-    $DB->delete_records('techproject_valid_state', array('validationsessionid' => $validid));
-    $DB->delete_records('techproject_valid_session', array('id' => $validid));
+    $DB->delete_records('techproject_valid_state', ['validationsessionid' => $validid]);
+    $DB->delete_records('techproject_valid_session', ['id' => $validid]);
 }
 
 // View.
@@ -144,11 +145,11 @@ $createvalidationstr = get_string('createvalidationsession', 'techproject');
 $copyvalidationstr = get_string('copyvalidationsession', 'techproject');
 if (has_capability('mod/techproject:managevalidations', context_module::instance($cm->id))) {
     echo '<p><center>';
-    $params = array('id' => $cm->id, 'view' => 'validations', 'work' => 'new');
+    $params = ['id' => $cm->id, 'view' => 'validations', 'work' => 'new'];
     $linkurl = new moodle_url('/mod/techproject/view.php', $params);
     echo '<a href="'.$linkurl.'">'.$createvalidationstr.'</a>';
 
-    $params = array('id' => $cm->id, 'view' => 'validations', 'work' => 'new', 'followup' => 1);
+    $params = ['id' => $cm->id, 'view' => 'validations', 'work' => 'new', 'followup' => 1];
     $linkurl = new moodle_url('/mod/techproject/view.php', $params);
     echo ' - <a href="'.$linkurl.'">'.$copyvalidationstr.'</a>';
 

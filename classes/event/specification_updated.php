@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Specification updated class.
+ */
 class specification_updated extends \core\event\base {
 
     /**
@@ -41,19 +44,27 @@ class specification_updated extends \core\event\base {
      * @param int $groupid
      * @return specification_updated
      */
-    public static function create_from_specification(\stdClass $techproject, \context_module $context, \stdClass $specification, $groupid) {
+    public static function create_from_specification(
+        \stdClass $techproject,
+        \context_module $context,
+        \stdClass $specification,
+        $groupid
+    ) {
         global $DB;
 
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $specification->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var specification_updated $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
         if (!empty($data->id)) {
-            $event->add_record_snapshot('techproject_specification', $DB->get_record('techproject_specification', array('id' => $data->id)));
+            $event->add_record_snapshot(
+                'techproject_specification',
+                $DB->get_record('techproject_specification', ['id' => $data->id])
+            );
         }
         return $event;
     }
@@ -64,7 +75,7 @@ class specification_updated extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The specification $this->objectid in techproject " . $this->contextinstanceid . " has been updated.";
+        return "The specification $this->objectid in techproject ".$this->contextinstanceid." has been updated.";
     }
 
     /**
@@ -82,12 +93,12 @@ class specification_updated extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'specifications',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

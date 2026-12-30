@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Task created class.
+ */
 class task_created extends \core\event\base {
     /**
      * Create instance of event.
@@ -40,11 +43,11 @@ class task_created extends \core\event\base {
      * @return chapter_created
      */
     public static function create_from_task(\stdClass $techproject, \context_module $context, \stdClass $task, $groupid) {
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $task->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var task_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -58,7 +61,7 @@ class task_created extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The task $this->objectid in techproject " . $this->contextinstanceid . " has been created.";
+        return "The task $this->objectid in techproject ".$this->contextinstanceid." has been created.";
     }
 
     /**
@@ -76,12 +79,12 @@ class task_created extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'tasks',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

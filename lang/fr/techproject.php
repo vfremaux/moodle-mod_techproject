@@ -14,70 +14,24 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Language strings of the mod_techproject plugin.
+ *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['techproject:addinstance'] = 'Ajouter un projet';
-$string['techproject:beassignedtasks'] = 'Etre assigné à des tâches';
-$string['techproject:canattachfiles'] = 'Peut télécharger des fichiers';
-$string['techproject:canbeevaluated'] = 'Etre évalué';
-$string['techproject:changedelivs'] = 'Editer les livrables';
-$string['techproject:changemiles'] = 'Définir les étapes';
-$string['techproject:changenotownedtasks'] = 'Editer les tâches de tous (groupe)';
-$string['techproject:changerequs'] = 'Editer les spécifications';
-$string['techproject:changespecs'] = 'Editer les attendus de projet';
-$string['techproject:changetasks'] = 'Editer les tâches';
-$string['techproject:gradeproject'] = 'Définir les évaluations et évaluer le projet';
-$string['techproject:manage'] = 'Gérer l\'environnement de projet';
-$string['techproject:managecriteria'] = 'Gérer les critères d\'évaluation';
-$string['techproject:manageremoterepository'] = 'Gérer un référentiel externe (CVS)';
-$string['techproject:managevalidations'] = 'Gérer les sessions de recette';
-$string['techproject:posttodelivs'] = 'Poster des livrables';
-$string['techproject:validate'] = 'Recetter';
-$string['techproject:viewpreproductionentities'] = 'Voir les entités de préproduction';
-$string['techproject:viewprojectcontrols'] = 'Voir les interfaces de contrôles du projet';
-
-$string['event_tasks_cleared'] = 'Toutes les tâches supprimées';
-$string['event_tasks_mutated'] = 'Certaines tâches déplacées/copiées';
-$string['event_task_created'] = 'Tâche ajoutée';
-$string['event_task_updated'] = 'Tâche mise à jour';
-$string['event_task_deleted'] = 'Tâche supprimée';
-$string['event_task_reassigned'] = 'Tâche réattribuée';
-
-$string['event_requs_cleared'] = 'Toutes les exigences supprimées';
-$string['event_requs_mutated'] = 'Certaines exigences déplacées/copiées';
-$string['event_requ_created'] = 'Exigence ajoutée';
-$string['event_requ_updated'] = 'Exigence mise à jour';
-$string['event_requ_deleted'] = 'Exigence supprimée';
-
-$string['event_specs_cleared'] = 'Toutes les spécifications supprimées';
-$string['event_specs_mutated'] = 'Certaines spécifications déplacées/copiées';
-$string['event_spec_created'] = 'Spécification ajoutée';
-$string['event_spec_updated'] = 'Spécification mise à jour';
-$string['event_spec_deleted'] = 'Spécification supprimée';
-
-$string['event_miles_cleared'] = 'Toutes les étapes supprimées';
-$string['event_miles_mutated'] = 'Certaines étapes déplacées/copiées';
-$string['event_mile_created'] = 'Nouvelle étape créée';
-$string['event_mile_updated'] = 'Etape modifiée';
-$string['event_mile_deleted'] = 'Etape supprimée';
-
-$string['event_delivs_cleared'] = 'Tous les livrables supprimés';
-$string['event_delivs_mutated'] = 'Certains livrables déplacés/copiés';
-$string['event_deliv_created'] = 'Nouveau livrable créé';
-$string['event_deliv_updated'] = 'Livrable mis à jour';
-$string['event_deliv_deleted'] = 'Livrable supprimé';
-
-$string['event_grade_updated'] = 'Evaluation mise à jour';
-
-$string['nc'] = 'N.C.';
-$string['accesskey'] = 'Clef d\'accès au document de projet';
 $string['abandoned'] = 'Abandonnée';
 $string['abandoneddesc'] = 'Tâche abandonnée quelque soit l\'état';
 $string['abstract'] = 'Résumé';
 $string['accepted'] = 'Validé';
 $string['access'] = 'Accès';
+$string['accesskey'] = 'Clef d\'accès au document de projet';
 $string['accesskey_help'] = 'Définir une clef d\'accès permet d\'autoriser des personnes externes à consulter le document de projet';
 $string['adddeliv'] = 'Ajouter un livrable';
 $string['addmilestone'] = 'Ajouter un jalon d\'étape';
@@ -99,6 +53,8 @@ $string['alsoapplyroot'] = 'Appliquer également le noeud racine';
 $string['analysing'] = 'Analyse';
 $string['analysingdesc'] = 'Analyse de système et modélisations';
 $string['applytemplateselected'] = 'Appliquer le motif actif';
+$string['apr'] = 'Avr';
+$string['april'] = 'Avril';
 $string['asap'] = 'ASAP';
 $string['asapdesc'] = 'Dès que possible...';
 $string['assessment'] = 'Evaluation';
@@ -112,6 +68,8 @@ $string['assignedto'] = 'assignées à&nbsp;:&ensp;';
 $string['assignedwork'] = 'Travail assigné&nbsp;:&ensp;';
 $string['assignee'] = 'Assignée à ';
 $string['assigneeunloaded'] = 'Aucun travail planifié pour ce collaborateur';
+$string['augt'] = 'Aou';
+$string['august'] = 'Août';
 $string['autograde'] = 'Note automatique ';
 $string['autogradingenabled'] = 'Activer la notation automatique';
 $string['autogradingweight'] = 'Poids de la note automatique';
@@ -184,6 +142,8 @@ $string['cvscontrol'] = 'Pilotage CVS&nbsp;';
 $string['datedued'] = 'Date d\'étape';
 $string['days'] = 'Jours';
 $string['deadline'] = 'Echéance&nbsp;';
+$string['dec'] = 'Déc';
+$string['december'] = 'Décembre';
 $string['default'] = 'Par défaut&nbsp;';
 $string['delayed'] = 'Retardé';
 $string['delayeddesc'] = 'Nous attendons volontairement un peu avant de poursuivre.';
@@ -205,6 +165,7 @@ $string['demomodeclosedproject'] = 'Mode démo (Projet fermé. Pas d\'édition)'
 $string['department'] = 'Département';
 $string['description'] = 'Description';
 $string['detail'] = 'Détail';
+$string['difficult'] = 'Difficile';
 $string['disableedit'] = 'Désactiver l\'édition';
 $string['documenting'] = 'Documentation';
 $string['documentingdesc'] = 'Ecriture des documentations.';
@@ -228,12 +189,41 @@ $string['essential'] = 'Essentiel';
 $string['essentialdesc'] = 'Simplement essentiel';
 $string['evaluatingfor'] = 'Evaluation pour&nbsp;:&ensp;';
 $string['evaluatingforusers'] = 'Evaluation des collaborateurs&nbsp;';
+$string['event_deliv_created'] = 'Nouveau livrable créé';
+$string['event_deliv_deleted'] = 'Livrable supprimé';
+$string['event_deliv_updated'] = 'Livrable mis à jour';
+$string['event_delivs_cleared'] = 'Tous les livrables supprimés';
+$string['event_delivs_mutated'] = 'Certains livrables déplacés/copiés';
+$string['event_grade_updated'] = 'Evaluation mise à jour';
+$string['event_mile_created'] = 'Nouvelle étape créée';
+$string['event_mile_deleted'] = 'Etape supprimée';
+$string['event_mile_updated'] = 'Etape modifiée';
+$string['event_miles_cleared'] = 'Toutes les étapes supprimées';
+$string['event_miles_mutated'] = 'Certaines étapes déplacées/copiées';
+$string['event_requ_created'] = 'Exigence ajoutée';
+$string['event_requ_deleted'] = 'Exigence supprimée';
+$string['event_requ_updated'] = 'Exigence mise à jour';
+$string['event_requs_cleared'] = 'Toutes les exigences supprimées';
+$string['event_requs_mutated'] = 'Certaines exigences déplacées/copiées';
+$string['event_spec_created'] = 'Spécification ajoutée';
+$string['event_spec_deleted'] = 'Spécification supprimée';
+$string['event_spec_updated'] = 'Spécification mise à jour';
+$string['event_specs_cleared'] = 'Toutes les spécifications supprimées';
+$string['event_specs_mutated'] = 'Certaines spécifications déplacées/copiées';
+$string['event_task_created'] = 'Tâche ajoutée';
+$string['event_task_deleted'] = 'Tâche supprimée';
+$string['event_task_reassigned'] = 'Tâche réattribuée';
+$string['event_task_updated'] = 'Tâche mise à jour';
+$string['event_tasks_cleared'] = 'Toutes les tâches supprimées';
+$string['event_tasks_mutated'] = 'Certaines tâches déplacées/copiées';
 $string['evident'] = 'Evident';
 $string['evidentdesc'] = 'Trivial. En un clin d\'oeil.';
 $string['exportallforcurrentgroup'] = 'Exporter l\'ensemble du projet de ce groupe en XML brut';
 $string['exportheadingtoxml'] = 'Exporter le cartouche en XML';
 $string['exports'] = 'Fonctions d\'export';
 $string['features'] = 'Entités';
+$string['feb'] = 'Fév';
+$string['february'] = 'Février';
 $string['fix'] = 'Réparation';
 $string['fixdesc'] = 'Attention, cette ressource peut contenir des erreurs.';
 $string['fixingforeignkeys'] = 'Réassignation des clefs étrangères';
@@ -274,6 +264,15 @@ $string['haveassignedtasks'] = 'assigné à {$a} tâche(s)';
 $string['haveownedtasks'] = 'propriétaire de {$a} tâche(s)';
 $string['haveuncompletedtasks'] = 'a {$a} tâche(s) en cours';
 $string['headings'] = 'Eléments du cartouche';
+$string['heavy'] = 'Complexe';
+$string['heavyness'] = 'Faisabilité';
+$string['heavyness_help'] = '
+<p>La faisabilité est l\'estimation de la difficulté à produire et livrer l\'exigence.</p>
+<p>Cette mesure est différente de la complexité, qui produit une conslusion factuelle sur la fonctionnalité une
+fois qu\'elle a été analysée. La faisabilité ne connait pas forcément la nature exacte de la solution technique
+qui sera mise en oeuvre, mais exprise une estimation préalable basée sur l\'expérience.</p>
+';
+$string['hideall'] = 'Cacher';
 $string['high'] = 'grand';
 $string['horizontalscale'] = 'Facteur de zoom horizontal ';
 $string['hours'] = 'heures';
@@ -283,6 +282,7 @@ $string['implicitdesc'] = 'Pas explicitement cité, mais évident.';
 $string['import'] = 'Importer';
 $string['imports'] = 'Fonctions d\'import';
 $string['importsexports'] = 'Import/export';
+$string['impossible'] = 'Impossible';
 $string['installing'] = 'Installation/déploiement';
 $string['installingdesc'] = 'Installation/déploiement';
 $string['invaliddates'] = 'Dates invalides';
@@ -291,6 +291,12 @@ $string['investigating'] = 'Préétude';
 $string['investigatingdesc'] = 'Recherche d\'information, examen des solutions possibles';
 $string['itemcriteriaset'] = 'Critères pour éléments évaluables';
 $string['itemevaluators'] = 'Evaluateurs par éléments';
+$string['jan'] = 'Jan';
+$string['january'] = 'Janvier';
+$string['jul'] = 'Juil';
+$string['july'] = 'Juillet';
+$string['jun'] = 'Juin';
+$string['june'] = 'Juin';
 $string['label'] = 'Libellé';
 $string['left'] = 'Remonter au niveau supérieur';
 $string['light'] = 'léger';
@@ -300,9 +306,12 @@ $string['loadcustomxslsheet'] = 'Charger le filtre XSL';
 $string['makedocument'] = 'Produire le document ';
 $string['mandatory'] = 'Obligatoire';
 $string['mandatorydesc'] = 'Le projet ne peut être imaginé sans.';
+$string['mar'] = 'Mar';
+$string['march'] = 'Mars';
 $string['markasdoneselected'] = 'Marquer finies (100%%)';
 $string['markastemplate'] = 'Mémoriser comme motif actif';
 $string['mastertasks'] = 'Tâches maîtres (ascendantes)';
+$string['may'] = 'Mai';
 $string['mean'] = 'Moyenne';
 $string['mediatizing'] = 'Médiatisation';
 $string['mediatizingdesc'] = 'Illustration et médiatisation';
@@ -320,6 +329,9 @@ $string['moveselected'] = 'Déplacer les éléments sélectionnés';
 $string['must'] = 'MUST';
 $string['mustdesc'] = 'Doit être dans le produit final. Pas d\'échappatoire !!';
 $string['mygroupsadvice'] = 'Mes groupes';
+$string['nc'] = 'N.C.';
+$string['needsmoreinfo'] = 'Précisions requises';
+$string['needswork'] = 'A développer';
 $string['newvalueformfor'] = 'Nouvelle valeur de {$a}';
 $string['next'] = 'Suivant';
 $string['noassignee'] = 'Pas de collaborateurs dans cet espace';
@@ -329,7 +341,6 @@ $string['nodeliverables'] = 'Aucun livrable';
 $string['nogroup'] = 'Hors groupe (projet par defaut)';
 $string['nomilestone'] = 'Pas d\'étape affectée';
 $string['nomilestones'] = 'Aucune étape';
-$string['nomilestones'] = 'Pas d\'étapes définies';
 $string['none'] = 'aucun';
 $string['noonetoassess'] = 'Aucun contributeur dans ce groupe';
 $string['noprojects'] = 'Aucun projet';
@@ -340,7 +351,6 @@ $string['nospecassigned'] = 'Aucune spécification assignée.';
 $string['nospecifications'] = 'Aucune spécification';
 $string['notaskassigned'] = 'Aucune tâche assignée.';
 $string['notasks'] = 'Aucune tâche définie.';
-$string['notasks'] = 'Aucune tâche';
 $string['notaskunassigned'] = 'Aucune tâche non assignée';
 $string['notevaluated'] = 'Non évalué';
 $string['notifynewdeliv'] = 'Nouveaux livrable de projet';
@@ -354,10 +364,14 @@ $string['notingroup'] = 'Les réglages du module de gestion de projet ne permett
 $string['notprioritary'] = 'Non prioritaire';
 $string['notprioritarydesc'] = 'Peut être fait après les autres travaux, mais aiderait bien.';
 $string['notsubmittedyet'] = 'Non encore livré.';
+$string['nov'] = 'Nov';
 $string['novalidationsession'] = 'Aucune session de recette ouverte';
 $string['novaluesindomain'] = 'Aucune valeur dans ce domaine. Les valeurs globales s\'appliquent par défaut. Si vous ajoutez une valeur ici, toutes les valeurs globales seront inhibées.';
+$string['november'] = 'Novembre';
 $string['obsolete'] = 'Obsolète';
 $string['obsoletedesc'] = 'Paquetage obsolète';
+$string['oct'] = 'Oct';
+$string['october'] = 'Octobre';
 $string['of'] = '&ensp;de&ensp;';
 $string['optional'] = 'Optionnel';
 $string['optionaldesc'] = 'On peut faire d\'une autre façon, mais moins souple.';
@@ -365,6 +379,7 @@ $string['organisation'] = 'Organisation';
 $string['oruploadfile'] = 'ou téléchargez un fichier';
 $string['other'] = 'Autre';
 $string['otherdesc'] = 'Autre type de tâche';
+$string['outofreason'] = 'Non réaliste';
 $string['over'] = 'sur';
 $string['overdone'] = 'Dépassement';
 $string['overoverdone'] = 'Dépassement...';
@@ -416,11 +431,11 @@ $string['redirectingtoview'] = 'Redirection vers la vue&ensp;';
 $string['refused'] = 'Refusé';
 $string['regression'] = 'Régression';
 $string['requirement'] = 'Attendu';
+$string['requirementriskcalculation'] = 'Le calcul de risque du projet (risque à priori) combine les indicateurs de faisabilité et de force du besoin. Un besoin impératif et complexe à obtenir pousse le projet en zone dangereuse, c\'est-à-dire, dans zone ou le risque de ne pas aboutir augmente, dû à l\'accumulation de facteurs défavorables. Les attendus en attente d\'information complémentaire sont ignorés.<br/>';
 $string['requirements'] = 'Attendus';
 $string['requirementsrate'] = 'Taux de couverture des attendus';
 $string['requirementswithbindings'] = 'Attendus autoliés';
 $string['requirementtitle'] = 'Libellé de l\'attendu ';
-$string['requirementriskcalculation'] = 'Le calcul de risque du projet (risque à priori) combine les indicateurs de faisabilité et de force du besoin. Un besoin impératif et complexe à obtenir pousse le projet en zone dangereuse, c\'est-à-dire, dans zone ou le risque de ne pas aboutir augmente, dû à l\'accumulation de facteurs défavorables. Les attendus en attente d\'information complémentaire sont ignorés.<br/>';
 $string['requlinks'] = 'Attendus liés';
 $string['resetproject'] = 'Suppression des données de projet ';
 $string['resetting_courseproject'] = 'Effacement du projet de niveau cours';
@@ -447,12 +462,16 @@ $string['seecapabilitysettings'] = 'Voir l\'attribution des roles et capacités'
 $string['seedetail'] = 'Voir plus de détails...';
 $string['selectall'] = 'Tout sélectionner';
 $string['selectanobjectfirst'] = 'Vous devez d\'abord choisir un objet dans les arbres d\'entités.';
+$string['sep'] = 'Sep';
+$string['september'] = 'Septembre';
 $string['severity'] = 'Niveau d\'exigeance';
 $string['sharedscope'] = 'Qualifieurs globaux';
 $string['sharethisdocument'] = 'Partagez ce document avec des personnes extérieures par l\'url suivante :</br> {$a}';
 $string['should'] = 'SHOULD';
 $string['shoulddesc'] = 'Nous souhaitons vivementle voir, mais ça reste encore négociable.';
+$string['showcost'] = 'Visualiser les coûts';
 $string['showdetails'] = 'Montrer le détail';
+$string['showrisk'] = 'Visualiser le facteur risque';
 $string['simple'] = 'Simple';
 $string['simpledesc'] = 'Un petit travail, mais facile à faire.';
 $string['singularentries'] = 'Entrées effectives';
@@ -516,6 +535,34 @@ $string['tasktospec'] = 'Spécifications affectées';
 $string['teachergrade'] = 'Evaluation par le responsable ';
 $string['teacherstools'] = 'Outils du chef de projet';
 $string['teacherusescriteria'] = 'Utiliser la notation multi-critère';
+$string['techproject:addinstance'] = 'Ajouter un projet';
+$string['techproject:beassignedtasks'] = 'Etre assigné à des tâches';
+$string['techproject:canattachfiles'] = 'Peut télécharger des fichiers';
+$string['techproject:canbeevaluated'] = 'Etre évalué';
+$string['techproject:changedelivs'] = 'Editer les livrables';
+$string['techproject:changemiles'] = 'Définir les étapes';
+$string['techproject:changenotownedtasks'] = 'Editer les tâches de tous (groupe)';
+$string['techproject:changerequs'] = 'Editer les spécifications';
+$string['techproject:changespecs'] = 'Editer les attendus de projet';
+$string['techproject:changetasks'] = 'Editer les tâches';
+$string['techproject:gradeproject'] = 'Définir les évaluations et évaluer le projet';
+$string['techproject:manage'] = 'Gérer l\'environnement de projet';
+$string['techproject:managecriteria'] = 'Gérer les critères d\'évaluation';
+$string['techproject:manageremoterepository'] = 'Gérer un référentiel externe (CVS)';
+$string['techproject:managevalidations'] = 'Gérer les sessions de recette';
+$string['techproject:posttodelivs'] = 'Poster des livrables';
+$string['techproject:validate'] = 'Recetter';
+$string['techproject:viewpreproductionentities'] = 'Voir les entités de préproduction';
+$string['techproject:viewprojectcontrols'] = 'Voir les interfaces de contrôles du projet';
+
+
+
+
+
+
+
+$string['nomilestones'] = 'Pas d\'étapes définies';
+$string['notasks'] = 'Aucune tâche';
 $string['testing'] = 'Test';
 $string['testingdesc'] = 'Le paquetage est terminé mais doit encore passer les tests.';
 $string['thedelivs'] = 'Les livrables';
@@ -574,6 +621,8 @@ $string['viewalltasks'] = 'Voir toutes les tâches';
 $string['viewonlyleaves'] = 'Ne voir que les tâches effectives';
 $string['viewonlymasters'] = 'Ne voir que les tâches maîtres';
 $string['views'] = 'Vues';
+$string['wecanhave'] = 'Accessible (existe)';
+$string['wehave'] = 'Disponible';
 $string['weight'] = 'Poids';
 $string['what'] = 'Eléments à copier&nbsp;:&ensp;';
 $string['will'] = 'WILL';
@@ -590,51 +639,10 @@ $string['xmlexport'] = 'Export XML';
 $string['xmlexportselected'] = 'Exporter les éléments sélectionnés (XML)';
 $string['xslloaded'] = 'XSL chargée&ensp;';
 $ztring['errorbadsessionid'] = 'Session de recette incorrecte';
-$string['needsmoreinfo'] = 'Précisions requises';
-$string['showcost'] = 'Visualiser les coûts';
-$string['showrisk'] = 'Visualiser le facteur risque';
-$string['hideall'] = 'Cacher';
 
-$string['january'] = 'Janvier';
-$string['february'] = 'Février';
-$string['march'] = 'Mars';
-$string['april'] = 'Avril';
 $string['may'] = 'Mai';
-$string['june'] = 'Juin';
-$string['july'] = 'Juillet';
-$string['august'] = 'Août';
-$string['september'] = 'Septembre';
-$string['october'] = 'Octobre';
-$string['november'] = 'Novembre';
-$string['december'] = 'Décembre';
-$string['jan'] = 'Jan';
-$string['feb'] = 'Fév';
-$string['mar'] = 'Mar';
-$string['apr'] = 'Avr';
-$string['may'] = 'Mai';
-$string['jun'] = 'Juin';
-$string['jul'] = 'Juil';
-$string['augt'] = 'Aou';
-$string['sep'] = 'Sep';
-$string['oct'] = 'Oct';
-$string['nov'] = 'Nov';
-$string['dec'] = 'Déc';
 
-$string['impossible'] = 'Impossible';
-$string['outofreason'] = 'Non réaliste';
 $string['outofreason'] = 'Non realiste';
-$string['heavy'] = 'Complexe';
-$string['difficult'] = 'Difficile';
-$string['needswork'] = 'A développer';
-$string['wecanhave'] = 'Accessible (existe)';
-$string['wehave'] = 'Disponible';
-$string['heavyness'] = 'Faisabilité';
-$string['heavyness_help'] = '
-<p>La faisabilité est l\'estimation de la difficulté à produire et livrer l\'exigence.</p>
-<p>Cette mesure est différente de la complexité, qui produit une conslusion factuelle sur la fonctionnalité une
-fois qu\'elle a été analysée. La faisabilité ne connait pas forcément la nature exacte de la solution technique
-qui sera mise en oeuvre, mais exprise une estimation préalable basée sur l\'expérience.</p>
-';
 
 // Help strings.
 

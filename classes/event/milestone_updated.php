@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Milestone updated class.
+ */
 class milestone_updated extends \core\event\base {
     /**
      * Create instance of event.
@@ -42,16 +45,16 @@ class milestone_updated extends \core\event\base {
     public static function create_from_milestone(\stdClass $techproject, \context_module $context, \stdClass $milestone, $groupid) {
         global $DB;
 
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $milestone->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var milestone_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
         if (!empty($data->id)) {
-            $event->add_record_snapshot('techproject_milestone', $DB->get_record('techproject_milestone', array('id' => $data->id)));
+            $event->add_record_snapshot('techproject_milestone', $DB->get_record('techproject_milestone', ['id' => $data->id]));
         }
         return $event;
     }
@@ -62,7 +65,7 @@ class milestone_updated extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The milestone $this->objectid in techproject " . $this->contextinstanceid . " has been updated.";
+        return "The milestone $this->objectid in techproject ".$this->contextinstanceid." has been updated.";
     }
 
     /**
@@ -80,12 +83,12 @@ class milestone_updated extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'milestones',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

@@ -17,7 +17,7 @@
 /**
  * Post-install code for the quiz module.
  *
- * @package mod
+ * @package mod_techproject
  * @subpackage techproject
  * @copyright 2009 Valery Fremaux
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,9 +26,11 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Code run after the quiz module database tables have been created.
+ * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
  */
 function xmldb_techproject_install() {
     global $DB;

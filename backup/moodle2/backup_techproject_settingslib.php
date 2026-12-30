@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package    mod
+ * Backup techproject settingslib of the mod_techproject plugin.
+ *
+ * @package    mod_techproject
  * @subpackage techproject
  * @copyright  2010 onwards Valery Fremaux {valery.fremaux@gmail.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

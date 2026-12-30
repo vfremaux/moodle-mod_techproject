@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Task updated class.
+ */
 class task_updated extends \core\event\base {
     /**
      * Create instance of event.
@@ -43,16 +46,16 @@ class task_updated extends \core\event\base {
     public static function create_from_task(\stdClass $techproject, \context_module $context, \stdClass $task, $groupid) {
         global $DB;
 
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $task->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var task_updated $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
         if (!empty($data->id)) {
-            $event->add_record_snapshot('techproject_task', $DB->get_record('techproject_task', array('id' => $data->id)));
+            $event->add_record_snapshot('techproject_task', $DB->get_record('techproject_task', ['id' => $data->id]));
         }
         return $event;
     }
@@ -63,7 +66,7 @@ class task_updated extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The task $this->objectid in techproject " . $this->contextinstanceid . " has been updated.";
+        return "The task $this->objectid in techproject ".$this->contextinstanceid." has been updated.";
     }
 
     /**
@@ -81,12 +84,12 @@ class task_updated extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'tasks',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

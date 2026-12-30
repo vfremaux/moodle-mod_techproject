@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * View domain.controller of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -39,14 +41,14 @@ switch ($action) {
         require_once('forms/form_domain.class.php');
         if ($data = data_submitted()) {
 
-            $params = array('id' => $id, 'view' => 'domains_'.$domain, 'what' => 'add', 'view' => 'domains_'.$domain);
+            $params = ['id' => $id, 'view' => 'domains_'.$domain, 'what' => 'add', 'view' => 'domains_'.$domain];
             $returnurl = new moodle_url('/mod/techproject/view.php', $params);
 
             // If there is some error.
             if ($data->code == '') {
-                print_error('err_code', 'techproject', $returnurl);
+                throw new moodle_exception('err_code', 'techproject', $returnurl);
             } else if ($data->label == '') {
-                print_error('err_value', 'techproject', $returnurl);
+                throw new moodle_exception('err_value', 'techproject', $returnurl);
             } else {
                 // Data was submitted from this form, process it.
                 $domainrec->projectid = $scope;
@@ -55,12 +57,12 @@ switch ($action) {
                 $domainrec->label = clean_param($data->label, PARAM_CLEANHTML);
                 $domainrec->description = clean_param($data->description, PARAM_CLEANHTML);
 
-                $params = array('domain' => $domain, 'code' => $data->code, 'projectid' => $scope);
+                $params = ['domain' => $domain, 'code' => $data->code, 'projectid' => $scope];
                 if ($DB->get_record('techproject_qualifier', $params)) {
-                    print_error('err_codeexists', 'techproject', '', $returnurl);
+                    throw new moodle_exception('err_codeexists', 'techproject', '', $returnurl);
                 } else {
                     $DB->insert_record('techproject_qualifier', $domainrec);
-                    redirect(new moodle_url('/mod/techproject/view.php', array('id' => $id, 'view' => 'domains_'.$domain)));
+                    redirect(new moodle_url('/mod/techproject/view.php', ['id' => $id, 'view' => 'domains_'.$domain]));
                 }
             }
         } else {
@@ -68,7 +70,7 @@ switch ($action) {
             $default->code = 'XXX';
             $default->label = '';
             $default->description = '';
-            $params = array('id' => $id, 'what' => 'add');
+            $params = ['id' => $id, 'what' => 'add'];
             $newdomain = new Domain_Form($domain, $default, new moodle_url('/mod/techproject/view.php', $params));
             echo $pagebuffer; // Prints header.
             $newdomain->display();
@@ -84,8 +86,8 @@ switch ($action) {
 
         require_once('forms/form_domain.class.php');
 
-        if (!$domainrec = $DB->get_record('techproject_qualifier', array('id' => $domainid))) {
-            print_error('errorinvalidedoomainid', 'techproject');
+        if (!$domainrec = $DB->get_record('techproject_qualifier', ['id' => $domainid])) {
+            throw new moodle_exception('errorinvalidedoomainid', 'techproject');
         }
 
         // Data was submitted from this form, process it.
@@ -96,10 +98,10 @@ switch ($action) {
             $domainrec->label = addslashes(clean_param($data->label, PARAM_CLEANHTML));
             $domainrec->description = addslashes(clean_param($data->description, PARAM_CLEANHTML));
             $DB->update_record('techproject_qualifier', $domainrec);
-            redirect(new moodle_url('/mod/techproject/view.php', array('id' => $id, 'view' => 'domains_'.$domain)));
+            redirect(new moodle_url('/mod/techproject/view.php', ['id' => $id, 'view' => 'domains_'.$domain]));
         } else {
             // No data submitted : print the form.
-            $params = array('id' => $id, 'what' => 'update');
+            $params = ['id' => $id, 'what' => 'update'];
             $newdomain = new Domain_Form($domain, $domainrec, new moodle_url('/mod/techproject/view.php', $params));
             echo $pagebuffer; // Prints header.
             $newdomain->display();
@@ -112,7 +114,7 @@ switch ($action) {
     case 'delete': {
         // Deletes domain value **************************************.
         $domainid = required_param('domainid', PARAM_INT);
-        $DB->delete_records('techproject_qualifier', array('id' => $domainid));
+        $DB->delete_records('techproject_qualifier', ['id' => $domainid]);
         break;
     }
 }

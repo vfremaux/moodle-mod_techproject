@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Edit deliverable of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -36,7 +37,7 @@ $delivid = optional_param('delivid', '', PARAM_INT);
 
 $mode = ($delivid) ? 'update' : 'add';
 
-$url = new moodle_url('/mod/techproject/view.php', array('id' => $id)).'#node'.$delivid;
+$url = new moodle_url('/mod/techproject/view.php', ['id' => $id]).'#node'.$delivid;
 $mform = new Deliverable_Form($url, $mode, $project, $delivid);
 
 if ($mform->is_cancelled()) {
@@ -56,7 +57,7 @@ if ($data = $mform->get_data()) {
     // Editors pre save processing.
     $draftideditor = file_get_submitted_draft_itemid('description_editor');
     $data->description = file_save_draft_area_files($draftideditor, $context->id, 'mod_techproject',
-                                                    'deliverabledescription', $data->id, array('subdirs' => true),
+                                                    'deliverabledescription', $data->id, ['subdirs' => true],
                                                     $data->description);
     $data = file_postupdate_standard_editor($data, 'description', $mform->editoroptions, $context, 'mod_techproject',
                                             'deliverabledescription', $data->id);
@@ -71,7 +72,7 @@ if ($data = $mform->get_data()) {
 
         if (!empty($data->tasktodeliv)) {
             // Removes previous mapping.
-            $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'delivid' => $data->id);
+            $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'delivid' => $data->id];
             $DB->delete_records('techproject_task_to_deliv', $params);
             // Stores new mapping.
             foreach ($data->tasktodeliv as $atask) {
@@ -115,8 +116,8 @@ if ($mode == 'add') {
     $deliverable->descriptionformat = FORMAT_HTML;
     $deliverable->description = '';
 } else {
-    if (!$deliverable = $DB->get_record('techproject_deliverable', array('id' => $delivid))) {
-        print_error('errordeliverable', 'techproject');
+    if (!$deliverable = $DB->get_record('techproject_deliverable', ['id' => $delivid])) {
+        throw new moodle_exception('errordeliverable', 'techproject');
     }
     $deliverable->delivid = $deliverable->id;
     $deliverable->id = $cm->id;

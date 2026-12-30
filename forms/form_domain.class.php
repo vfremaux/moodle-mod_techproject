@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Form domain of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -30,20 +32,34 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * Domain Form class.
+ */
 class Domain_Form extends moodleform {
 
+    /** @var mixed Domainvalue. */
     protected $domainvalue;
 
+    /** @var mixed Domain. */
     protected $domain;
 
+    /**
+     * Constructor.
+     * @param mixed $domain
+     * @param mixed $domainvalue
+     * @param mixed $action
+     */
     public function __construct($domain, $domainvalue, $action = '') {
         $this->domain = $domain;
         $this->domainvalue = $domainvalue;
         parent::__construct($action);
     }
 
+    /**
+     * Form definition.
+     */
     public function definition() {
-        global $CFG, $OUTPUT;
+        global $OUTPUT;
 
         // Setting variables.
         $mform =& $this->_form;

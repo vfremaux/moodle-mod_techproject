@@ -15,19 +15,24 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Renderer of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
+/**
+ * Mod techproject renderer class.
+ */
 class mod_techproject_renderer extends plugin_renderer_base {
 
     /**
@@ -59,6 +64,7 @@ class mod_techproject_renderer extends plugin_renderer_base {
      * @param height the physical height of the bargraph (in pixels)
      * @param maxover the overhead width limit. Will produce an alternate overhead rendering if over is over.
      *
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function bar_graph_over($value, $over, $width = 50, $height = 4, $maxover = 60) {
 
@@ -89,6 +95,10 @@ class mod_techproject_renderer extends plugin_renderer_base {
         return $bargraph;
     }
 
+    /**
+     * Criteria header.
+     * @return mixed
+     */
     public function criteria_header() {
 
         $str = '';
@@ -125,7 +135,10 @@ class mod_techproject_renderer extends plugin_renderer_base {
         $str .= '<td>';
         $str .= '</td>';
         $str .= '<td align="right">';
-        $str .= '<input type="button" name="go_btn" value="'.get_string('save', 'techproject').'" onclick="senddatafree(\'save\')" />';
+        $str .= '<input type="button" name="go_btn" value="'.get_string(
+            'save',
+            'techproject'
+        ).'" onclick="senddatafree(\'save\')" />';
         $str .= '</td>';
         $str .= '</tr>';
         $str .= '</table>';
@@ -133,6 +146,13 @@ class mod_techproject_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Criteria form.
+     * @param mixed $set
+     * @param mixed $criteria
+     * @param object $cm
+     * @return mixed
+     */
     public function criteria_form($set, $criteria, &$cm) {
 
         $str = '';
@@ -143,18 +163,19 @@ class mod_techproject_renderer extends plugin_renderer_base {
         $str .= '<form name="'.$set.'form" method="post" action="'.$formurl.'">';
         $str .= '<input type="hidden" name="id" value="'.$cm->id.'" />';
         $str .= '<input type="hidden" name="work" value="" />';
-        $table->head = array();
+        $table->head = [];
         $table->width = "100%";
-        $table->align = array('left', 'left');
+        $table->align = ['left', 'left'];
         foreach ($criteria as $acriterion) {
-            $params = array('id' => $cm->id, 'work' => 'dodelete', 'isfree' => 0, 'item' => $acriterion->id);
+            $params = ['id' => $cm->id, 'work' => 'dodelete', 'isfree' => 0, 'item' => $acriterion->id];
             $linkurl = new moodle_url('/mod/techproject/view.php', $params);
             $pix = $OUTPUT->pix_icon('/t/delete', get_string('delete'));
             $links = '<a href="'.$linkurl.'">'.$pix.'</a>';
-            $jshandler = 'javascript:change(\''.$acriterion->id.'\', \''.$acriterion->criterion.'\', \''.$acriterion->label.'\', \''.$acriterion->weight.'\')';
+            $jshandler = 'javascript:change(\''.$acriterion->id.'\', \''.$acriterion->criterion.'\', \''
+                .$acriterion->label.'\', \''.$acriterion->weight.'\')';
             $pix = $OUTPUT->pix_icon('/t/edit', get_string('edit'));
             $links .= '<a href="'.$jshandler.'">'.$pix.'</a>';
-            $table->data[] = array('<b>'.$acriterion->criterion.'</b> '.$acriterion->label.' ( x '.$acriterion->weight.')', $links);
+            $table->data[] = ['<b>'.$acriterion->criterion.'</b> '.$acriterion->label.' ( x '.$acriterion->weight.')', $links];
         }
         $str .= html_writer::table($table);
 
@@ -166,6 +187,11 @@ class mod_techproject_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Criteria form script.
+     * @param mixed $set
+     * @return mixed
+     */
     public function criteria_form_script($set) {
 
         $str = '';
@@ -193,6 +219,12 @@ class mod_techproject_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Criteria delete form.
+     * @param object $cm
+     * @param mixed $criterion
+     * @return mixed
+     */
     public function criteria_delete_form($cm, $criterion) {
         $str = '';
 
@@ -209,6 +241,10 @@ class mod_techproject_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Criteria delete form script.
+     * @return mixed
+     */
     public function criteria_delete_form_script() {
 
         $str = '';
@@ -226,6 +262,10 @@ class mod_techproject_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Group op form.
+     * @return mixed
+     */
     public function group_op_form() {
 
         $str = '';
@@ -245,6 +285,10 @@ class mod_techproject_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Group op form group.
+     * @return mixed
+     */
     public function group_op_form_group() {
 
         $str = '';
@@ -260,6 +304,11 @@ class mod_techproject_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Milestone clear form.
+     * @param object $cm
+     * @return mixed
+     */
     public function milestone_clear_form($cm) {
         $str = '';
 

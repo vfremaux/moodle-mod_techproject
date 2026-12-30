@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Deliverable updated class.
+ */
 class deliverable_updated extends \core\event\base {
     /**
      * Create instance of event.
@@ -39,19 +42,24 @@ class deliverable_updated extends \core\event\base {
      * @param \stdClass $chapter
      * @return deliverable_updated
      */
-    public static function create_from_deliverable(\stdClass $techproject, \context_module $context, \stdClass $deliverable, $groupid) {
+    public static function create_from_deliverable(
+        \stdClass $techproject,
+        \context_module $context,
+        \stdClass $deliverable,
+        $groupid
+    ) {
         global $DB;
 
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $deliverable->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var deliverable_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
         if (!empty($data->id)) {
-            $event->add_record_snapshot('techproject_deliverable', $DB->get_record('techproject_deliverable', array('id' => $data->id)));
+            $event->add_record_snapshot('techproject_deliverable', $DB->get_record('techproject_deliverable', ['id' => $data->id]));
         }
         return $event;
     }
@@ -62,7 +70,7 @@ class deliverable_updated extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The deliverable $this->objectid in techproject " . $this->contextinstanceid . " has been updated.";
+        return "The deliverable $this->objectid in techproject ".$this->contextinstanceid." has been updated.";
     }
 
     /**
@@ -80,12 +88,12 @@ class deliverable_updated extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'deliverables',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

@@ -14,6 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Loadtreesel of the mod_techproject plugin.
+ *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
@@ -22,12 +30,12 @@ require('../../../config.php');
 require_once($CFG->dirroot.'/mod/techproject/locallib.php');
 require_once($CFG->dirroot.'/mod/techproject/treelib.php');
 
-$id = required_param('id', PARAM_INT); // course id
+$id = required_param('id', PARAM_INT); // Course id.
 $projectid = required_param('project', PARAM_INT);
 $groupid = required_param('group', PARAM_INT);
 $target = required_param('target', PARAM_TEXT);
 
-if (!$course = $DB->get_record('course', array('id' => $id))) {
+if (!$course = $DB->get_record('course', ['id' => $id])) {
     die("Error : Invalid Course ID");
 }
 
@@ -58,7 +66,6 @@ switch ($target) {
         break;
 }
 
-// echo "techproject_$targettable";
 
 $targettree = techproject_get_tree_options('techproject_'.$targettable, $projectid, $groupid);
 

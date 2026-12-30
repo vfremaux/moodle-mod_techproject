@@ -15,14 +15,28 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Assessments of the mod_techproject plugin.
+ *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/**
+ * Assessments of the mod_techproject plugin.
+ *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/**
  * This is a screen for assessing students
  *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
 
@@ -31,6 +45,7 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * A small utility function for making scale menus
@@ -39,6 +54,7 @@ defined('MOODLE_INTERNAL') || die();
  * @param int $id
  * @param string $selected
  * @param boolean $return if return is true, returns the HTML flow as a string, prints it otherwise
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 function make_grading_menu($project, $id, $selected = '', $return = false) {
     if ($project->grade > 0) {
@@ -47,7 +63,7 @@ function make_grading_menu($project, $id, $selected = '', $return = false) {
         }
     } else {
         $scaleid = -($project->grade);
-        if ($scale = $DB->get_record('scale', array('id' => $scaleid))) {
+        if ($scale = $DB->get_record('scale', ['id' => $scaleid])) {
             $scalegrades = make_menu_from_list($scale->scale);
         }
     }
@@ -60,7 +76,7 @@ function make_grading_menu($project, $id, $selected = '', $return = false) {
 
 
 if (!has_capability('mod/techproject:gradeproject', $context)) {
-    print_error(get_string('notateacher', 'techproject'));
+    throw new moodle_exception(get_string('notateacher', 'techproject'));
     return;
 }
 
@@ -86,7 +102,7 @@ if (!isset($groupstudents) || count($groupstudents) == 0 || empty($groupstudents
     echo $OUTPUT->box(get_string('noonetoassess', 'techproject'), 'center', '70%');
     return;
 } else {
-    $studentlistarr = array();
+    $studentlistarr = [];
     foreach ($groupstudents as $astudent) {
         $studentlistarr[] = $astudent->lastname.' '.$astudent->firstname.' '.$OUTPUT->user_picture($astudent);
     }
@@ -107,7 +123,7 @@ if ($work == 'regrade') {
         $assessment->criterion = 0;
         $assessment->grade = round($autograde * $project->grade);
         $select = "projectid = ? AND userid = ? AND itemid = 0 AND itemclass='auto'";
-        if ($oldrecord = $DB->get_record_select('techproject_assessment', $select, array($project->id, $astudent->id))) {
+        if ($oldrecord = $DB->get_record_select('techproject_assessment', $select, [$project->id, $astudent->id])) {
             $assessment->id = $oldrecord->id;
             $DB->update_record('techproject_assessment', $assessment);
         } else {
@@ -124,10 +140,20 @@ if ($work == 'dosave') {
     // Getting candidate keys for grading.
     $parmkeys = array_keys($_POST);
 
+    /**
+     * Filter teachergrade keys.
+     * @param mixed $var
+     * @return mixed
+     */
     function filter_teachergrade_keys($var) {
         return preg_match("/teachergrade_/", $var);
     }
 
+    /**
+     * Filter freegrade keys.
+     * @param mixed $var
+     * @return mixed
+     */
     function filter_freegrade_keys($var) {
         return preg_match("/free_/", $var);
     }
@@ -155,11 +181,16 @@ if ($work == 'dosave') {
                 itemid = ? AND
                 itemclass = ?
             ";
-            $sqlparams = array($project->id, $astudent->id, $assessment->itemid, $assessment->itemclass);
+            $sqlparams = [$project->id, $astudent->id, $assessment->itemid, $assessment->itemclass];
             if ($oldrecord = $DB->get_record_select('techproject_assessment', $select, $sqlparams)) {
                 $assessment->id = $oldrecord->id;
                 $DB->update_record('techproject_assessment', $assessment);
-                $event = \mod_techproject\event\grade_updated::create_from_assessment($techproject, $context, $assessment, $astudent->id);
+                $event = \mod_techproject\event\grade_updated::create_from_assessment(
+                    $techproject,
+                    $context,
+                    $assessment,
+                    $astudent->id
+                );
                 $event->trigger();
             } else {
                 $DB->insert_record('techproject_assessment', $assessment);
@@ -193,7 +224,7 @@ if ($work == 'dosave') {
                 itemclass = ?
                 {$criterionclause}
             ";
-            $sqlparams = array($project->id, $astudent->id, $assessment->itemid, $assessment->itemclass);
+            $sqlparams = [$project->id, $astudent->id, $assessment->itemid, $assessment->itemclass];
             if ($oldrecord = $DB->get_record_select('techproject_assessment', $select, $sqlparams)) {
                 $assessment->id = $oldrecord->id;
                 $DB->update_record('techproject_assessment', $assessment);
@@ -223,7 +254,7 @@ if ($work == 'dosave') {
                 itemid = 0 AND
                 criterion = ?
             ";
-            $sqlparams = array($project->id, $astudent->id, $assessment->criterion);
+            $sqlparams = [$project->id, $astudent->id, $assessment->criterion];
             if ($oldrecord = $DB->get_record_select('techproject_assessment', $select, $sqlparams)) {
                 $assessment->id = $oldrecord->id;
                 $DB->update_record('techproject_assessment', $assessment);
@@ -236,14 +267,14 @@ if ($work == 'dosave') {
     }
 } else if ($work == 'doerase') {
     foreach ($groupstudents as $astudent) {
-        $DB->delete_records('techproject_assessment', array('projectid' => $project->id, 'userid' => $astudent->id));
+        $DB->delete_records('techproject_assessment', ['projectid' => $project->id, 'userid' => $astudent->id]);
         $event = \mod_techproject\event\grade_erased::create_from_assessment($techproject, $context, $assessment, $astudent->id);
         $event->trigger();
     }
 }
 if ($project->teacherusescriteria) {
-    $freecriteria = $DB->get_records_select('techproject_criterion', "projectid = ? AND isfree = 1", array($project->id));
-    $criteria = $DB->get_records_select('techproject_criterion', "projectid = ? AND isfree = 0", array($project->id));
+    $freecriteria = $DB->get_records_select('techproject_criterion', "projectid = ? AND isfree = 1", [$project->id]);
+    $criteria = $DB->get_records_select('techproject_criterion', "projectid = ? AND isfree = 0", [$project->id]);
     if (!$criteria && !$freecriteria) {
         echo $OUTPUT->box(format_text(get_string('cannotevaluatenocriteria', 'techproject'), FORMAT_HTML), 'center');
         return;
@@ -268,7 +299,7 @@ function cancel(){
 <input type="hidden" name="work" value=""/>
 <table width="80%">
 <?php
-$sqlparams = array($project->id, $currentgroupid);
+$sqlparams = [$project->id, $currentgroupid];
 $milestones = $DB->get_records_select('techproject_milestone', "projectid = ? AND groupid = ?", $sqlparams);
 $select = "
     projectid = ? AND
@@ -276,7 +307,7 @@ $select = "
     GROUP BY itemid, criterion, itemclass
 ";
 $grades = $DB->get_records_select('techproject_assessment', $select, $sqlparams);
-$gradesbyclass = array();
+$gradesbyclass = [];
 
 // If there are any grades yet, compile them by categories.
 if ($grades) {
@@ -303,7 +334,7 @@ if ($milestones && (!$project->teacherusescriteria || $criteria)) {
                 $criteriongrade = @$gradesbyclass['milestone'][$amilestone->id][$acriterion->id];
                 echo $acriterion->label.' : ';
                 make_grading_menu($project, "teachergrade_milestone_{$amilestone->id}_{$acriterion->id}", $criteriongrade);
-                echo ' * ' . $acriterion->weight . '<br/>';
+                echo ' * '.$acriterion->weight.'<br/>';
             }
         }
         echo '</td></tr>';

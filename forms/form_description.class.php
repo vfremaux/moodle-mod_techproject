@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Form description of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -27,21 +29,37 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * Description Form class.
+ */
 class Description_Form extends moodleform {
 
+    /** @var mixed Project. */
     protected $project;
+    /** @var mixed Mode. */
     protected $mode;
+    /** @var array Editoroptions. */
     public $editoroptions;
 
+    /**
+     * Constructor.
+     * @param mixed $action
+     * @param mixed $project
+     * @param mixed $mode
+     */
     public function __construct($action, &$project, $mode) {
         $this->project = $project;
         $this->mode = $mode;
         parent::__construct($action);
     }
 
+    /**
+     * Form definition.
+     */
     public function definition() {
         global $COURSE;
 
@@ -51,11 +69,11 @@ class Description_Form extends moodleform {
 
         $maxfiles = 99;                // TODO: add some setting.
         $maxbytes = $COURSE->maxbytes; // TODO: add some setting.
-        $this->editoroptions = array('trusttext' => true,
+        $this->editoroptions = ['trusttext' => true,
                                      'subdirs' => false,
                                      'maxfiles' => $maxfiles,
                                      'maxbytes' => $maxbytes,
-                                     'context' => $modcontext);
+                                     'context' => $modcontext];
 
         $mform->addElement('hidden', 'id'); // Cmid.
         $mform->setType('id', PARAM_INT);
@@ -65,7 +83,7 @@ class Description_Form extends moodleform {
         $mform->setType('work', PARAM_TEXT);
         $mform->setDefault('work', $this->mode);
 
-        $mform->addElement('text', 'title', get_string('projecttitle', 'techproject'), array('size' => "100%"));
+        $mform->addElement('text', 'title', get_string('projecttitle', 'techproject'), ['size' => "100%"]);
         $mform->setType('title', PARAM_CLEANHTML);
 
         $mform->addElement('editor', 'abstract_editor', get_string('abstract', 'techproject'), null, $this->editoroptions);
@@ -77,45 +95,50 @@ class Description_Form extends moodleform {
         $mform->addElement('editor', 'environment_editor', get_string('environment', 'techproject'), null, $this->editoroptions);
         $mform->setType('environment_editor', PARAM_RAW);
 
-        $mform->addElement('text', 'organisation', get_string('organisation', 'techproject'), array('size' => "100%"));
+        $mform->addElement('text', 'organisation', get_string('organisation', 'techproject'), ['size' => "100%"]);
         $mform->setType('organisation', PARAM_CLEANHTML);
 
-        $mform->addElement('text', 'department', get_string('department', 'techproject'), array('size' => "100%"));
+        $mform->addElement('text', 'department', get_string('department', 'techproject'), ['size' => "100%"]);
         $mform->setType('department', PARAM_CLEANHTML);
 
         $this->add_action_buttons(true);
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     * @SuppressWarnings(PHPMD.LongVariable)
+     */
     public function set_data($defaults) {
 
         $context = context_module::instance($this->project->cmid);
 
         $abstractdraftideditor = file_get_submitted_draft_itemid('abstract_editor');
         $currenttext = file_prepare_draft_area($abstractdraftideditor, $context->id, 'mod_techproject', 'abstract_editor',
-                                               $defaults->id, array('subdirs' => true), $defaults->abstract);
+                                               $defaults->id, ['subdirs' => true], $defaults->abstract);
         $defaults = file_prepare_standard_editor($defaults, 'abstract', $this->editoroptions, $context, 'mod_techproject',
                                                  'abstract', $defaults->id);
-        $defaults->abstract = array('text' => $currenttext,
+        $defaults->abstract = ['text' => $currenttext,
                                     'format' => $defaults->format,
-                                    'itemid' => $abstractdraftideditor);
+                                    'itemid' => $abstractdraftideditor];
 
         $rationaledraftideditor = file_get_submitted_draft_itemid('rationale_editor');
         $currenttext = file_prepare_draft_area($rationaledraftideditor, $context->id, 'mod_techproject', 'rationale_editor',
-                                               $defaults->id, array('subdirs' => true), $defaults->rationale);
+                                               $defaults->id, ['subdirs' => true], $defaults->rationale);
         $defaults = file_prepare_standard_editor($defaults, 'rationale', $this->editoroptions, $context, 'mod_techproject',
                                                  'rationale', $defaults->id);
-        $defaults->rationale = array('text' => $currenttext,
+        $defaults->rationale = ['text' => $currenttext,
                                      'format' => $defaults->format,
-                                     'itemid' => $rationaledraftideditor);
+                                     'itemid' => $rationaledraftideditor];
 
         $environmentdraftideditor = file_get_submitted_draft_itemid('environment_editor');
         $currenttext = file_prepare_draft_area($environmentdraftideditor, $context->id, 'mod_techproject', 'environment_editor',
-                                               $defaults->id, array('subdirs' => true), $defaults->environment);
+                                               $defaults->id, ['subdirs' => true], $defaults->environment);
         $defaults = file_prepare_standard_editor($defaults, 'environment', $this->editoroptions, $context, 'mod_techproject',
                                                  'environment', $defaults->id);
-        $defaults->environment = array('text' => $currenttext,
+        $defaults->environment = ['text' => $currenttext,
                                        'format' => $defaults->format,
-                                       'itemid' => $environmentdraftideditor);
+                                       'itemid' => $environmentdraftideditor];
 
         parent::set_data($defaults);
     }

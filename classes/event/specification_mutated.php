@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Specification mutated class.
+ */
 class specification_mutated extends \core\event\base {
     /**
      * Create instance of event.
@@ -40,13 +43,13 @@ class specification_mutated extends \core\event\base {
      * @return specification_mutated
      */
     public static function create_from_specification(\stdClass $techproject, \context_module $context, $idlist, $groupid) {
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $techproject->id,
-            'other' => array(
+            'other' => [
                 'idlist' => $idlist,
-                'groupid' => $groupid),
-        );
+                'groupid' => $groupid],
+        ];
         /** @var specification_mutated $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -77,11 +80,11 @@ class specification_mutated extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'specifications',
-            'group' => $this->other['groupid']
-        ));
+            'group' => $this->other['groupid'],
+        ]);
     }
 
     /**

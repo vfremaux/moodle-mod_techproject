@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Imports of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
- * @version Moodle 2.x
- * @date 2012/09/01
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2012/09/01
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -35,21 +36,21 @@ require_once($CFG->dirroot.'/mod/techproject/forms/form_import.class.php');
 
 if (!has_capability('mod/techproject:viewprojectcontrols', $context)
         && !has_capability('mod/techproject:manage', $context)) {
-    print_error(get_string('notateacher', 'techproject'));
+    throw new moodle_exception(get_string('notateacher', 'techproject'));
     return;
 }
 
 // Perform local use cases.
 
-// exports as XML a full project description **************************.
+// Exports as XML a full project description **************************.
 
 echo $pagebuffer;
 
-$mform = new Import_Form($url, array('context' => $context));
+$mform = new Import_Form($url, ['context' => $context]);
 
 if ($data = $mform->get_data()) {
 
-    $options = array('subdirs' => false, 'maxfiles' => 1);
+    $options = ['subdirs' => false, 'maxfiles' => 1];
 
     if (!empty($data->doexportall)) {
         $xml = techproject_get_full_xml($project, $currentgroupid);
@@ -102,7 +103,7 @@ echo $mform->display();
 // Write output view.
 echo $OUTPUT->box_start();
 
-$docurl = new moodle_url('/mod/techproject/xmlview.php', array('id' => $cm->id));
+$docurl = new moodle_url('/mod/techproject/xmlview.php', ['id' => $cm->id]);
 echo '<a class="btn" href="'.$docurl.'" target="_blank">'.get_string('makedocument', 'techproject').'</a>';
 
 echo $OUTPUT->box_end();

@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package moodlecore
+ * Restore techproject activity task of the mod_techproject plugin.
+ *
+ * @package mod_techproject
  * @subpackage backup-moodle2
  * @copyright 2012 Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -55,19 +57,19 @@ class restore_techproject_activity_task extends restore_activity_task {
      * Define the contents in the activity that must be
      * processed by the link decoder
      */
-    static public function define_decode_contents() {
-        $contents = array();
+    public static function define_decode_contents() {
+        $contents = [];
 
-        $contents[] = new restore_decode_content('techproject', array('intro'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_heading', array('abstract'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_heading', array('rationale'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_heading', array('environment'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_requirement', array('description'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_specification', array('description'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_task', array('description'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_milestone', array('description'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_deliverable', array('description'), 'techproject');
-        $contents[] = new restore_decode_content('techproject_valid_state', array('comment'), 'techproject');
+        $contents[] = new restore_decode_content('techproject', ['intro'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_heading', ['abstract'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_heading', ['rationale'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_heading', ['environment'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_requirement', ['description'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_specification', ['description'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_task', ['description'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_milestone', ['description'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_deliverable', ['description'], 'techproject');
+        $contents[] = new restore_decode_content('techproject_valid_state', ['comment'], 'techproject');
 
         return $contents;
     }
@@ -76,13 +78,13 @@ class restore_techproject_activity_task extends restore_activity_task {
      * Define the decoding rules for links belonging
      * to the activity to be executed by the link decoder
      */
-    static public function define_decode_rules() {
-        $rules = array();
+    public static function define_decode_rules() {
+        $rules = [];
 
         $rules[] = new restore_decode_rule('TECHPROJECTINDEX', '/mod/techproject/index.php?id=$1', 'course');
         $rules[] = new restore_decode_rule('TECHPROJECTVIEWBYID', '/mod/techproject/view.php?id=$1', 'course_module');
 
-        return array();
+        return [];
     }
 
     /**
@@ -91,8 +93,8 @@ class restore_techproject_activity_task extends restore_activity_task {
      * label logs. It must return one array
      * of {@link restore_log_rule} objects
      */
-    static public function define_restore_log_rules() {
-        $rules = array();
+    public static function define_restore_log_rules() {
+        $rules = [];
 
         $rules[] = new restore_log_rule('techproject', 'add', 'view.php?id={course_module}', '{techproject}');
         $rules[] = new restore_log_rule('techproject', 'update', 'view.php?id={course_module}', '{techproject}');
@@ -112,8 +114,8 @@ class restore_techproject_activity_task extends restore_activity_task {
      * by the restore final task, but are defined here at
      * activity level. All them are rules not linked to any module instance (cmid = 0)
      */
-    static public function define_restore_log_rules_for_course() {
-        $rules = array();
+    public static function define_restore_log_rules_for_course() {
+        $rules = [];
 
         $rules[] = new restore_log_rule('techproject', 'view all', 'index.php?id={course}', null);
 

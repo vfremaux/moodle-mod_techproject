@@ -15,13 +15,16 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Copy of the mod_techproject plugin.
+ *
+ * Copy of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -29,11 +32,12 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 echo '<script type="text/javascript" src="'.$CFG->wwwroot.'/mod/techproject/js/copy.js"></script>';
 
 if (!has_capability('mod/techproject:manage', $context)) {
-    print_error(get_string('notateacher', 'techproject'));
+    throw new moodle_exception(get_string('notateacher', 'techproject'));
     return;
 }
 
@@ -42,6 +46,11 @@ if (!has_capability('mod/techproject:manage', $context)) {
 $groups = groups_get_all_groups($course->id);
 
 if ($work == 'docopy') {
+    /**
+     * Techproject protect text records.
+     * @param mixed $rec
+     * @param mixed $fieldlist
+     */
     function techproject_protect_text_records(&$rec, $fieldlist) {
         $fields = explode(',', $fieldlist);
         foreach ($fields as $afield) {
@@ -53,9 +62,11 @@ if ($work == 'docopy') {
 
     /**
      * @return an array for all copied ids translations so foreign keys can be fixed
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
      */
     function techproject_unit_copy($project, $from, $to, $what, $detail = false) {
-        $copied = array();
+        $copied = [];
 
         foreach (array_keys($what) as $entitytable) {
             // Skip unchecked entites for copying.
@@ -65,9 +76,9 @@ if ($work == 'docopy') {
 
             echo '<tr>';
             echo '<td align="left">'.get_string('copying', 'techproject').' '.get_string("{$entitytable}s", 'techproject').'...';
-            $DB->delete_records("techproject_$entitytable", array('projectid' => $project->id, 'groupid' => $to));
+            $DB->delete_records("techproject_$entitytable", ['projectid' => $project->id, 'groupid' => $to]);
             $select = "projectid = ? AND groupid = ?";
-            if ($records = $DB->get_records_select("techproject_$entitytable", $select, array($project->id, $from))) {
+            if ($records = $DB->get_records_select("techproject_$entitytable", $select, [$project->id, $from])) {
 
                 // Copying each record into target recordset.
                 if ($detail) {
@@ -81,7 +92,7 @@ if ($work == 'docopy') {
                     if ($detail) {
                         echo '<br/>';
                         $sp = '&nbsp;&nbsp;&nbsp;';
-                        echo '<span class="smalltechnicals">'.$sp.'copying item : ['. $id . '] '.@$rec->abstract.'</span>';
+                        echo '<span class="smalltechnicals">'.$sp.'copying item : ['.$id.'] '.@$rec->abstract.'</span>';
                     }
                     $rec->id = 0;
                     $rec->groupid = $to;
@@ -115,9 +126,10 @@ if ($work == 'docopy') {
      * some foreign key (fKey) that should shift from an unfixedValue to a fixed value in translations
      * table.
      * @return true if no errors.
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     function techproject_fix_foreign_keys($project, $group, $table, $fkey, $translations, $recordset) {
-        global $CFG, $DB;
+        global $DB;
 
         $result = 1;
         list($insql, $params) = $DB->get_in_or_equal($recordset, SQL_PARAMS_NAMED);
@@ -219,8 +231,8 @@ if ($work == 'docopy') {
         }
 
         // Must delete all grades in copied group.
-        $DB->delete_records('techproject_assessment', array('projectid' => $project->id, 'groupid' => $atarget));
-        echo '<span class="technicals">' . get_string('done', 'techproject') . '</td></tr>';
+        $DB->delete_records('techproject_assessment', ['projectid' => $project->id, 'groupid' => $atarget]);
+        echo '<span class="technicals">'.get_string('done', 'techproject').'</td></tr>';
     }
     echo '</table>';
     echo $OUTPUT->box_end();
@@ -242,7 +254,7 @@ if ($work == 'what') {
         echo '<center>';
 
         echo $OUTPUT->heading(get_string('copywhat', 'techproject'));
-        $toarr = array();
+        $toarr = [];
 
         foreach ($to as $atarget) {
             $toarr[] = $groups[$atarget]->name;
@@ -395,7 +407,7 @@ if ($work == '' || $work == 'setup') {
     echo '<td align="right"><b>'.get_string('from', 'techproject').'</b></td>';
     echo '<td align="left">';
 
-    $fromgroups = array();
+    $fromgroups = [];
     if (!empty($groups)) {
         foreach (array_keys($groups) as $agroupid) {
             $fromgroups[$groups[$agroupid]->id] = $groups[$agroupid]->name;

@@ -20,12 +20,11 @@
  * Ajax receptor for updating collapse status.
  * when Moodle enables ajax, will also, when expanding, return all the underlying div structure
  *
- * @package mod-techproject
- * @category mod
+ * @package mod_techproject
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/07/22
- * @version phase2
+ * Date 2008/07/22
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -42,13 +41,13 @@ $state = required_param('state', PARAM_INT);
 
 // Get some useful stuff...
 if (! $cm = get_coursemodule_from_id('techproject', $id)) {
-    print_error('invalidcoursemodule');
+    throw new moodle_exception('invalidcoursemodule');
 }
-if (! $course = $DB->get_record('course', array('id' => $cm->course))) {
-    print_error('coursemisconf');
+if (! $course = $DB->get_record('course', ['id' => $cm->course])) {
+    throw new moodle_exception('coursemisconf');
 }
-if (! $project = $DB->get_record('techproject', array('id' => $cm->instance))) {
-    print_error('invalidtechprojectid', 'techproject');
+if (! $project = $DB->get_record('techproject', ['id' => $cm->instance])) {
+    throw new moodle_exception('invalidtechprojectid', 'techproject');
 }
 
 $group = 0 + groups_get_course_group($course, true);
@@ -68,7 +67,7 @@ if ($state) {
     $collapse->collapsed = 1;
     $DB->insert_record('techproject_collapse', $collapse);
 } else {
-    $DB->delete_records('techproject_collapse', array('userid' => $USER->id, 'entryid' => $entryid, 'entity' => $entity));
+    $DB->delete_records('techproject_collapse', ['userid' => $USER->id, 'entryid' => $entryid, 'entity' => $entity]);
 
     // Prepare for showing branch.
     $printfuncname = "techproject_print_{$entity}";

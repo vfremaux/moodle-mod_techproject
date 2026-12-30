@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Requirement of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -63,7 +65,7 @@ if ($work == 'add' || $work == 'update') {
         if (@$project->projectusesdelivs) {
             $options['deliv'] = get_string('deliverables', 'techproject');
         }
-        echo html_writer::select($options, 'to', '', array('' => 'choosedots'));
+        echo html_writer::select($options, 'to', '', ['' => 'choosedots']);
     }
     echo '<br/>';
 
@@ -83,14 +85,14 @@ if ($work == 'add' || $work == 'update') {
     echo '<input type="hidden" name="work" value="groupcmd" />';
 
     $indicatordesc = get_string('requirementriskcalculation', 'techproject');
-    $params = array('id' => $cm->id, 'projectid' => $project->id, 'group' => $currentgroupid);
+    $params = ['id' => $cm->id, 'projectid' => $project->id, 'group' => $currentgroupid];
     $generatorurl = new moodle_url('/mod/techproject/gdgenerators/projectrisk.php', $params);
     echo '<center><table width="80%"><tr>';
     echo '<td width="60%">'.$indicatordesc.'</td>';
     echo '<td><img src="'.$generatorurl.'" width="250" height="250" /></td>';
     echo '</tr></table></center>';
     if ($USER->editmode == 'on' && has_capability('mod/techproject:changerequs', $context)) {
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'add', 'fatherid' => 0));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'add', 'fatherid' => 0]);
         echo '<br/><a href="'.$linkurl.'">'.get_string('addrequ', 'techproject').'</a>&nbsp;';
     }
     techproject_print_requirements($project, $currentgroupid, 0, $cm->id);
@@ -102,7 +104,7 @@ if ($work == 'add' || $work == 'update') {
         $jshandler = 'javascript:unselectall(document.forms[\'groupopform\'])';
         echo '<a href="'.$jshandler.'">'.get_string('unselectall', 'techproject').'</a>&nbsp;';
 
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'add', 'fatherid' => 0));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'add', 'fatherid' => 0]);
         echo '<a href="'.$linkurl.'">'.get_string('addrequ', 'techproject').'</a>&nbsp;';
         techproject_print_group_commands();
     }

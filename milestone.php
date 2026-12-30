@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Milestone of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -52,11 +54,11 @@ if ($work == 'add' || $work == 'update') {
     echo $pagebuffer;
     techproject_print_milestones($project, $currentgroupid, null, $cm->id);
     if ($USER->editmode == 'on' && (has_capability('mod/techproject:changemiles', $context))) {
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'add'));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'add']);
         echo '<br/><a href="'.$linkurl.'">'.get_string('addmilestone', 'techproject').'</a>';
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'clearall'));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'clearall']);
         echo ' - <a href="'.$linkurl.'">'.get_string('clearall', 'techproject').'</a>';
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'sortbydate'));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'sortbydate']);
         echo ' - <a href="'.$linkurl.'">'.get_string('sortbydate', 'techproject').'</a>';
     }
 }

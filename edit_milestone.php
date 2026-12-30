@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Edit milestone of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -36,7 +37,7 @@ $mileid = optional_param('milestoneid', '', PARAM_INT);
 
 $mode = ($mileid) ? 'update' : 'add';
 
-$url = new moodle_url('/mod/techproject/view.php', array('id' => $id));
+$url = new moodle_url('/mod/techproject/view.php', ['id' => $id]);
 $mform = new Milestone_Form($url, $project, $mode, $mileid);
 
 if ($mform->is_cancelled()) {
@@ -59,7 +60,7 @@ if ($data = $mform->get_data()) {
     // Editors pre save processing.
     $draftideditor = file_get_submitted_draft_itemid('description_editor');
     $data->description = file_save_draft_area_files($draftideditor, $context->id, 'mod_techproject', 'milestonedescription',
-                                                    $data->id, array('subdirs' => true), $data->description);
+                                                    $data->id, ['subdirs' => true], $data->description);
     $data = file_postupdate_standard_editor($data, 'description', $mform->editoroptions, $context, 'mod_techproject',
                                             'milestonedescription', $data->id);
 
@@ -93,8 +94,8 @@ if ($mode == 'add') {
     $milestone->descriptionformat = FORMAT_HTML;
     $milestone->description = '';
 } else {
-    if (!$milestone = $DB->get_record('techproject_milestone', array('id' => $mileid))) {
-        print_error('errormilestone', 'techproject');
+    if (!$milestone = $DB->get_record('techproject_milestone', ['id' => $mileid])) {
+        throw new moodle_exception('errormilestone', 'techproject');
     }
     $milestone->milestoneid = $milestone->id;
     $milestone->id = $cm->id;

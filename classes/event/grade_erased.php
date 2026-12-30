@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Grade erased class.
+ */
 class grade_erased extends \core\event\base {
     /**
      * Create instance of event.
@@ -39,12 +42,17 @@ class grade_erased extends \core\event\base {
      * @param \stdClass $chapter
      * @return task_updated
      */
-    public static function create_from_assessment(\stdClass $techproject, \context_module $context, \stdClass $assessment, $studentid) {
-        $data = array(
+    public static function create_from_assessment(
+        \stdClass $techproject,
+        \context_module $context,
+        \stdClass $assessment,
+        $studentid
+    ) {
+        $data = [
             'context' => $context,
             'objectid' => $assessment->id,
-            'studentid' => $studentid
-        );
+            'studentid' => $studentid,
+        ];
         /** @var task_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -58,7 +66,7 @@ class grade_erased extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The assessment of user $this->studentid in techproject " . $this->contextinstanceid . " has been erased.";
+        return "The assessment of user $this->studentid in techproject ".$this->contextinstanceid." has been erased.";
     }
 
     /**
@@ -76,12 +84,12 @@ class grade_erased extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'teacher_assess',
             'itemid' => $this->objectid,
-            'group' => $this->groupid
-        ));
+            'group' => $this->groupid,
+        ]);
     }
 
     /**

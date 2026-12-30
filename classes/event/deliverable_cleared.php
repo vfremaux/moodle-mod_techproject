@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Deliverable cleared class.
+ */
 class deliverable_cleared extends \core\event\base {
 
     /**
@@ -41,10 +44,10 @@ class deliverable_cleared extends \core\event\base {
      * @return deliverable_cleared
      */
     public static function create_for_group(\stdClass $techproject, \context_module $context, $groupid) {
-        $data = array(
+        $data = [
             'contextid' => $context->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var deliverable_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -75,11 +78,11 @@ class deliverable_cleared extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'deliverables',
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

@@ -17,12 +17,13 @@
 /**
  * Global Search Engine for Moodle
  *
- * @package search
+ * @package mod_techproject
  * @author Valery Fremaux [valery.fremaux@gmail.com] > 1.8
- * @date 2008/03/31
+ * Date 2008/03/31
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  *
  * document handling for techproject activity module
+ * @copyright  2013 Valery Fremaux
  */
 
 namespace mod_techproject\local\search;

@@ -36,6 +36,9 @@
  *             (standard formats are: MOODLE, HTML, PLAIN, MARKDOWN)
  *             See lib/weblib.php Constants and the format_text()
  *             function for more info
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -43,12 +46,20 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/course/moodleform_mod.php');
 require_once($CFG->dirroot.'/mod/techproject/locallib.php');
 
+/**
+ * Mod techproject mod form class.
+ */
 class mod_techproject_mod_form extends moodleform_mod {
 
+    /**
+     * Form definition.
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     */
     public function definition() {
         global $CFG;
 
@@ -61,7 +72,7 @@ class mod_techproject_mod_form extends moodleform_mod {
         $mform->addElement('header', 'general', get_string('general', 'form'));
 
         // Adding the standard "name" field.
-        $mform->addElement('text', 'name', get_string('name'), array('size' => '64'));
+        $mform->addElement('text', 'name', get_string('name'), ['size' => '64']);
         if (!empty($CFG->formatstringstriptags)) {
             $mform->setType('name', PARAM_TEXT);
         } else {
@@ -73,14 +84,14 @@ class mod_techproject_mod_form extends moodleform_mod {
         $this->standard_intro_elements();
 
         $startyear = date('Y', time()) - 5;
-        $options = array('optional' => true, 'startyear' => $startyear);
+        $options = ['optional' => true, 'startyear' => $startyear];
         $mform->addElement('date_time_selector', 'projectstart', get_string('projectstart', 'techproject'), $options);
         $mform->setDefault('projectstart', time());
-        $options = array('optional' => true, 'startyear' => $startyear);
+        $options = ['optional' => true, 'startyear' => $startyear];
         $mform->addElement('date_time_selector', 'projectend', get_string('projectend', 'techproject'), $options);
         $mform->setDefault('projectend', time() + 90 * DAYSECS);
 
-        $options = array('optional' => true, 'startyear' => $startyear);
+        $options = ['optional' => true, 'startyear' => $startyear];
         $mform->addElement('date_time_selector', 'assessmentstart', get_string('assessmentstart', 'techproject'), $options);
         $mform->setDefault('assessmentstart', time() + 75 * DAYSECS);
         $mform->addHelpButton('assessmentstart', 'assessmentstart', 'techproject');
@@ -152,6 +163,13 @@ class mod_techproject_mod_form extends moodleform_mod {
         $this->add_action_buttons();
     }
 
+    /**
+     * Form validation.
+     * @param object $data
+     * @param array $files
+     * @return mixed
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function validation($data, $files = null) {
 
         $errors = [];

@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Requirement deleted class.
+ */
 class requirement_deleted extends \core\event\base {
     /**
      * Create instance of event.
@@ -39,12 +42,17 @@ class requirement_deleted extends \core\event\base {
      * @param \stdClass $chapter
      * @return requirement_deleted
      */
-    public static function create_from_requirement(\stdClass $techproject, \context_module $context, \stdClass $requirement, $groupid) {
-        $data = array(
+    public static function create_from_requirement(
+        \stdClass $techproject,
+        \context_module $context,
+        \stdClass $requirement,
+        $groupid
+    ) {
+        $data = [
             'contextid' => $context->id,
             'objectid' => $requirement->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var requirement_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -58,7 +66,7 @@ class requirement_deleted extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The requirement $this->objectid in techproject " . $this->contextinstanceid . " has been deleted.";
+        return "The requirement $this->objectid in techproject ".$this->contextinstanceid." has been deleted.";
     }
 
     /**
@@ -76,12 +84,12 @@ class requirement_deleted extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'requirements',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

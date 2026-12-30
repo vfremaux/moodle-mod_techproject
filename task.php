@@ -19,11 +19,11 @@
  *
  * Task operations
  *
- * @package mod-techproject
- * @category mod
+ * @package mod_techproject
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -40,7 +40,7 @@ if ($work == 'add' || $work == 'update') {
 } else if ($work == 'groupcmd') {
     // Group operation form *********************************************************.
     echo $pagebuffer;
-    $ids = optional_param_array('ids', array(), PARAM_INT);
+    $ids = optional_param_array('ids', [], PARAM_INT);
     $cmd = required_param('cmd', PARAM_ALPHA);
 
     echo '<center>';
@@ -77,7 +77,7 @@ if ($work == 'add' || $work == 'update') {
         if (@$project->projectusesdelivs) {
             $options['delivwb'] = get_string('deliverableswithbindings', 'techproject');
         }
-        echo html_writer::select($options, 'to', '', array('choose'));
+        echo html_writer::select($options, 'to', '', ['choose']);
     }
     if ($cmd == 'applytemplate') {
         echo '<input type="checkbox" name="applyroot" value="1" /> '.get_string('alsoapplyroot', 'techproject');
@@ -100,7 +100,7 @@ if ($work == 'add' || $work == 'update') {
     echo '<input type="hidden" name="id" value="'.$cm->id.'" />';
     echo '<input type="hidden" name="work" value="groupcmd" />';
     if ($USER->editmode == 'on' && has_capability('mod/techproject:changetasks', $context)) {
-        $viewurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'add', 'fatherid' => 0));
+        $viewurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'add', 'fatherid' => 0]);
         echo '<br/><a href="'.$viewurl.'">'.get_string('addroottask', 'techproject').'</a> ';
     }
     techproject_print_tasks($project, $currentgroupid, 0, $cm->id);
@@ -111,14 +111,14 @@ if ($work == 'add' || $work == 'update') {
         $jshandler = 'javascript:unselectall(document.forms[\"groupopform\"])';
         echo '<a href="'.$jshandler.'">'.get_string('unselectall', 'techproject').'</a>&nbsp;';
 
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'add', 'fatherid' => 0));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'add', 'fatherid' => 0]);
         echo '<a href="'.$linkurl.'">'.get_string('addroottask', 'techproject').'</a> ';
         if (@$SESSION->techproject->tasktemplateid) {
-            techproject_print_group_commands(array('markasdone', 'fullfill', 'applytemplate'));
+            techproject_print_group_commands(['markasdone', 'fullfill', 'applytemplate']);
         } else {
-            techproject_print_group_commands(array('markasdone', 'fullfill'));
+            techproject_print_group_commands(['markasdone', 'fullfill']);
         }
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'recalc'));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'recalc']);
         echo '<br/><a href="'.$linkurl.'">'.get_string('recalculate', 'techproject')."</a> ";
     }
 

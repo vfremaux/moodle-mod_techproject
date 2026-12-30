@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Milestone deleted class.
+ */
 class milestone_deleted extends \core\event\base {
     /**
      * Create instance of event.
@@ -40,11 +43,11 @@ class milestone_deleted extends \core\event\base {
      * @return milestone_deleted
      */
     public static function create_from_milestone(\stdClass $techproject, \context_module $context, $milestone, $groupid) {
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $milestone->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var milestone_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -76,12 +79,12 @@ class milestone_deleted extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'milestones',
             'itemid' => $this->objectid,
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

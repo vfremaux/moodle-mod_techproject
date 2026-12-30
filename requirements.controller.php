@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Requirements.controller of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -30,11 +32,11 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($work == 'dodelete') {
     $requid = required_param('requid', PARAM_INT);
-    $oldrecord = $DB->get_record('techproject_requirement', array('id' => $requid));
+    $oldrecord = $DB->get_record('techproject_requirement', ['id' => $requid]);
     techproject_tree_delete($requid, 'techproject_requirement');
 
     // Delete all related records.
-    $DB->delete_records('techproject_spec_to_req', array('reqid' => $requid));
+    $DB->delete_records('techproject_spec_to_req', ['reqid' => $requid]);
     $event = \mod_techproject\event\requirement_deleted::create_from_requirement($project, $context, $oldrecord, $currentgroupid);
     $event->trigger();
 } else if ($work == 'domove' || $work == 'docopy') {
@@ -72,12 +74,22 @@ if ($work == 'dodelete') {
         }
 
         default:
-            print_error('badcopycase', 'techproject', new moodle_url('/mod/techproject/view.php', array('id' => $cm->id)));
+            throw new moodle_exception(
+                'badcopycase',
+                'techproject',
+                new moodle_url('/mod/techproject/view.php', ['id' => $cm->id])
+            );
     }
 
     $fields = 'description,format,abstract,projectid,groupid,ordering';
     techproject_tree_copy_set($ids, 'techproject_requirement', $table2, $fields, $autobind, $bindtable);
-    $event = \mod_techproject\event\requirement_mutated::create_from_requirement($project, $context, implode(',', $ids), $currentgroupid, $redir);
+    $event = \mod_techproject\event\requirement_mutated::create_from_requirement(
+        $project,
+        $context,
+        implode(',', $ids),
+        $currentgroupid,
+        $redir
+    );
     $event->trigger();
 
     if ($work == 'domove') {
@@ -85,7 +97,7 @@ if ($work == 'dodelete') {
         $work = 'dodeleteitems';
         $withredirect = 1;
     } else {
-        $redirecturl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'view' => $redir.'s'));
+        $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
 }
@@ -95,8 +107,8 @@ if ($work == 'dodeleteitems') {
     foreach ($ids as $anitem) {
 
         // Save record for further cleanups and propagation.
-        $oldrecord = $DB->get_record('techproject_requirement', array('id' => $anitem));
-        $childs = $DB->get_records('techproject_requirement', array('fatherid' => $anitem));
+        $oldrecord = $DB->get_record('techproject_requirement', ['id' => $anitem]);
+        $childs = $DB->get_records('techproject_requirement', ['fatherid' => $anitem]);
 
         // Update fatherid in childs.
         $query = "
@@ -110,25 +122,30 @@ if ($work == 'dodeleteitems') {
         $DB->execute($query);
 
         // Delete record for this item.
-        $DB->delete_records('techproject_requirement', array('id' => $anitem));
+        $DB->delete_records('techproject_requirement', ['id' => $anitem]);
 
         // Delete all related records for this item.
-        $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'reqid' => $anitem);
+        $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'reqid' => $anitem];
         $DB->delete_records('techproject_spec_to_req', $params);
-        $event = \mod_techproject\event\requirement_deleted::create_from_requirement($project, $context, $oldrecord, $currentgroupid);
+        $event = \mod_techproject\event\requirement_deleted::create_from_requirement(
+            $project,
+            $context,
+            $oldrecord,
+            $currentgroupid
+        );
         $event->trigger();
     }
 
     if (isset($withredirect) && $withredirect) {
-        $redirecturl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'view' => $redir.'s'));
-        redirect($redirecturl, get_string('redirectingtoview', 'techproject') . ' : ' . get_string($redir, 'techproject'));
+        $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
+        redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
 
 } else if ($work == 'doclearall') {
 
     // Delete all records. POWERFUL AND DANGEROUS COMMAND.
-    $DB->delete_records('techproject_requirement', array('projectid' => $project->id, 'groupid' => $currentgroupid));
-    $DB->delete_records('techproject_spec_to_req', array('projectid' => $project->id, 'groupid' => $currentgroupid));
+    $DB->delete_records('techproject_requirement', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
+    $DB->delete_records('techproject_spec_to_req', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
     $event = \mod_techproject\event\requirement_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
 
@@ -152,7 +169,7 @@ if ($work == 'dodeleteitems') {
     echo $OUTPUT->heading(get_string('xmlexport', 'techproject'));
     echo $OUTPUT->simple_box("<pre>$escaped</pre>");
 
-    echo $OUTPUT->continue_button(new moodle_url('/mod/techproject/view.php', array('view' => 'requirements', 'id' => $cm->id)));
+    echo $OUTPUT->continue_button(new moodle_url('/mod/techproject/view.php', ['view' => 'requirements', 'id' => $cm->id]));
     return;
 
 } else if ($work == 'up') {

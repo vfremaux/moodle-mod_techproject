@@ -20,10 +20,10 @@
  * this screen submarizes activity in the project for the current group
  *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -38,7 +38,7 @@ require_once($CFG->dirroot.'/mod/techproject/classes/output/renderer_summary.php
 
 $summaryrenderer = $PAGE->get_renderer('techproject', 'summary');
 
-$params = array('projectid' => $project->id, 'groupid' => $currentgroupid);
+$params = ['projectid' => $project->id, 'groupid' => $currentgroupid];
 $projectheading = $DB->get_record('techproject_heading', $params);
 
 if (has_capability('mod/techproject:viewpreproductionentities', $context)) {
@@ -48,9 +48,9 @@ if (has_capability('mod/techproject:viewpreproductionentities', $context)) {
         fatherid = 0
     ";
 
-    $params = array($project->id, $currentgroupid);
+    $params = [$project->id, $currentgroupid];
     $requirements = $DB->get_records_select('techproject_requirement', $select, $params, '', 'id,abstract');
-    $leafrequs = array();
+    $leafrequs = [];
     $leafrequlist = '';
     if ($requirements) {
         foreach ($requirements as $arequirement) {
@@ -67,9 +67,9 @@ if (has_capability('mod/techproject:viewpreproductionentities', $context)) {
         groupid = ? AND
         fatherid = 0
     ";
-    $params = array($project->id, $currentgroupid);
+    $params = [$project->id, $currentgroupid];
     $specifications = $DB->get_records_select('techproject_specification', $select, $params, '', 'id,abstract');
-    $leafspecs = array();
+    $leafspecs = [];
     $leafspeclist = '';
     if ($specifications) {
         foreach ($specifications as $aspec) {
@@ -87,8 +87,8 @@ $select = "
     groupid = ? AND
     fatherid = 0
 ";
-$tasks = $DB->get_records_select('techproject_task', $select, array($project->id, $currentgroupid), '', 'id,abstract');
-$leaftasks = array();
+$tasks = $DB->get_records_select('techproject_task', $select, [$project->id, $currentgroupid], '', 'id,abstract');
+$leaftasks = [];
 $leaftasklist = '';
 if ($tasks) {
     foreach ($tasks as $atask) {
@@ -105,9 +105,9 @@ $select = "
     groupid = ? AND
     fatherid = 0
 ";
-$params = array($project->id, $currentgroupid);
+$params = [$project->id, $currentgroupid];
 $deliverables = $DB->get_records_select('techproject_deliverable', $select, $params, '', 'id,abstract');
-$leafdelivs = array();
+$leafdelivs = [];
 $leafdelivlist = '';
 if ($deliverables) {
     foreach ($deliverables as $adeliv) {
@@ -210,57 +210,57 @@ echo '<br/>';
 
 if ($project->teacherusescriteria) {
     $table = new html_table();
-    $table->head = array(get_string('criteria', 'techproject'), '');
-    $table->align = array('left', 'left');
-    $table->size = array('40%', '60%');
-    $table->wrap = array('', '');
-    $table->data = array();
+    $table->head = [get_string('criteria', 'techproject'), ''];
+    $table->align = ['left', 'left'];
+    $table->size = ['40%', '60%'];
+    $table->wrap = ['', ''];
+    $table->data = [];
     $select = "projectid = ? AND isfree = 1";
-    $freecriteria = $DB->get_records_select('techproject_criterion', $select, array($project->id));
+    $freecriteria = $DB->get_records_select('techproject_criterion', $select, [$project->id]);
 
     $select = "projectid = ? AND isfree = 0";
-    $criteria = $DB->get_records_select('techproject_criterion', $select, array($project->id));
+    $criteria = $DB->get_records_select('techproject_criterion', $select, [$project->id]);
     $str = '';
 
     if ($criteria) {
         foreach ($criteria as $acriteria) {
-            $str .= $acriteria->label . ' (x' . $acriteria->weight . ')<br/>';
+            $str .= $acriteria->label.' (x'.$acriteria->weight.')<br/>';
         }
-        $table->data[] = array(get_string('itemcriteriaset', 'techproject'), $str);
+        $table->data[] = [get_string('itemcriteriaset', 'techproject'), $str];
     }
     $str = '';
     if ($freecriteria) {
         foreach ($freecriteria as $acriteria) {
-            $str .= $acriteria->label . ' (x' . $acriteria->weight . ')<br/>';
+            $str .= $acriteria->label.' (x'.$acriteria->weight.')<br/>';
         }
-        $table->data[] = array(get_string('freecriteriaset', 'techproject'), $str);
+        $table->data[] = [get_string('freecriteriaset', 'techproject'), $str];
     }
     echo html_writer::table($table);
     unset($table);
 }
 
 $table = new html_table();
-$table->head = array(get_string('assessments', 'techproject'), '');
-$table->align = array('left', 'left');
-$table->size = array('40%', '60%');
-$table->wrap = array('', '');
+$table->head = [get_string('assessments', 'techproject'), ''];
+$table->align = ['left', 'left'];
+$table->size = ['40%', '60%'];
+$table->wrap = ['', ''];
 
 if (time() < $project->assessmentstart) {
-    $table->data[] = array(get_string('notavailable'), '');
+    $table->data[] = [get_string('notavailable'), ''];
 } else {
     // Getting all grades.
     $select = "projectid = ? AND groupid = ? ";
-    $milestones = $DB->get_records_select('techproject_milestone', $select, array($project->id, $currentgroupid));
+    $milestones = $DB->get_records_select('techproject_milestone', $select, [$project->id, $currentgroupid]);
 
     $select = "projectid = ? AND groupid = ? GROUP BY itemid, criterion, itemclass";
-    $grades = $DB->get_records_select('techproject_assessment', $select, array($project->id, $currentgroupid));
+    $grades = $DB->get_records_select('techproject_assessment', $select, [$project->id, $currentgroupid]);
 
     $select = "projectid = ? AND isfree = 1";
-    $freecriteria = $DB->get_records_select('techproject_criterion', $select, array($project->id));
+    $freecriteria = $DB->get_records_select('techproject_criterion', $select, [$project->id]);
 
     $select = "projectid = ? AND isfree = 0";
-    $criteria = $DB->get_records_select('techproject_criterion', $select, array($project->id));
-    $gradesbyclass = array();
+    $criteria = $DB->get_records_select('techproject_criterion', $select, [$project->id]);
+    $gradesbyclass = [];
 
     // If there are any grades yet, compile them by categories.
 
@@ -271,29 +271,29 @@ if (time() < $project->assessmentstart) {
         }
         if ($milestones && (!$project->teacherusescriteria || $criteria)) {
             foreach ($milestones as $amilestone) {
-                $table->data[] = array(get_string('evaluatingfor', 'techproject'), $amilestone->abstract);
+                $table->data[] = [get_string('evaluatingfor', 'techproject'), $amilestone->abstract];
                 if ($project->autogradingenabled) {
                     $autograde = @$gradesbyclass['auto_milestone'][$amilestone->id][0];
                     if (empty($autograde)) {
-                        $table->data[] = array(get_string('autograde', 'techproject'), get_string('notevaluated', 'techproject'));
+                        $table->data[] = [get_string('autograde', 'techproject'), get_string('notevaluated', 'techproject')];
                     } else {
-                        $table->data[] = array(get_string('autograde', 'techproject'), $autograde);
+                        $table->data[] = [get_string('autograde', 'techproject'), $autograde];
                     }
                 }
                 if (!$project->teacherusescriteria) {
                     $teachergrade = @$gradesbyclass['milestone'][$amilestone->id][0];
                     if (empty($teachergrade)) {
-                        $table->data[] = array(get_string('teachergrade', 'techproject'), get_string('notevaluated', 'techproject'));
+                        $table->data[] = [get_string('teachergrade', 'techproject'), get_string('notevaluated', 'techproject')];
                     } else {
-                        $table->data[] = array(get_string('teachergrade', 'techproject'), $teachergrade);
+                        $table->data[] = [get_string('teachergrade', 'techproject'), $teachergrade];
                     }
                 } else {
                     foreach ($criteria as $acriterion) {
                         $criteriongrade = @$gradesbyclass['milestone'][$amilestone->id][$acriterion->id];
                         if (empty($criteriongrade)) {
-                            $table->data[] = array($acriterion->label, get_string('notevaluated', 'techproject'));
+                            $table->data[] = [$acriterion->label, get_string('notevaluated', 'techproject')];
                         } else {
-                            $table->data[] = array($acriterion->label, $criteriongrade . ' (x' . $acriterion->weight . ')');
+                            $table->data[] = [$acriterion->label, $criteriongrade.' (x'.$acriterion->weight.')'];
                         }
                     }
                 }
@@ -306,9 +306,9 @@ if (time() < $project->assessmentstart) {
         foreach ($freecriteria as $afreecriterion) {
             $freegrade = @$gradesbyclass['free'][0][$afreecriterion->id];
             if (empty($freegrade)) {
-                $table->data[] = array($afreecriterion->label, get_string('notevaluated', 'techproject'));
+                $table->data[] = [$afreecriterion->label, get_string('notevaluated', 'techproject')];
             } else {
-                $table->data[] = array($afreecriterion->label, $freegrade.' (x'.$afreecriterion->weight.')');
+                $table->data[] = [$afreecriterion->label, $freegrade.' (x'.$afreecriterion->weight.')'];
             }
         }
     }

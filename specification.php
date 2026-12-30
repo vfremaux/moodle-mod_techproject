@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Specification of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -87,7 +89,7 @@ if ($work == 'add' || $work == 'update') {
     echo '<input type="hidden" name="work" value="groupcmd" />';
 
     if ($USER->editmode == 'on' && has_capability('mod/techproject:changespecs', $context)) {
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'add', 'fatherid' => 0));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'add', 'fatherid' => 0]);
         echo '<br/><a href="'.$linkurl.'">'.get_string('addspec', 'techproject').'</a>&nbsp;';
     }
     techproject_print_specifications($project, $currentgroupid, 0, $cm->id);
@@ -99,11 +101,11 @@ if ($work == 'add' || $work == 'update') {
         $jshandler = 'javascript:unselectall(document.forms[\'groupopform\'])';
         echo '<a href="'.$jshandler.'">'.get_string('unselectall', 'techproject').'</a>&nbsp;';
 
-        $linkurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'work' => 'add', 'fatherid' => 0));
+        $linkurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'work' => 'add', 'fatherid' => 0]);
         echo '<a href="'.$linkurl.'">'.get_string('addspec', 'techproject').'</a>&nbsp;';
 
         if (@$SESSION->techproject->spectemplateid) {
-            techproject_print_group_commands(array('applytemplate'));
+            techproject_print_group_commands(['applytemplate']);
         } else {
             techproject_print_group_commands();
         }

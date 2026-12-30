@@ -15,11 +15,13 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Milestones.controller of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -30,7 +32,7 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($work == 'dodelete') {
     $milestoneid = required_param('milestoneid', PARAM_INT);
-    $oldrecord = $DB->get_record('techproject_milestone', array('id' => $milestoneid));
+    $oldrecord = $DB->get_record('techproject_milestone', ['id' => $milestoneid]);
     techproject_tree_delete($milestoneid, 'techproject_milestone', 0); // Uses list option switch.
 
     // Cleans up any assigned task.
@@ -60,7 +62,7 @@ if ($work == 'dodelete') {
 } else if ($work == 'doclearall') {
 
     // Delete all records. POWERFUL AND DANGEROUS COMMAND.
-    $DB->delete_records('techproject_milestone', array('projectid' => $project->id));
+    $DB->delete_records('techproject_milestone', ['projectid' => $project->id]);
 
     // Do reset all milestone assignation in project.
     $query = "
@@ -101,8 +103,14 @@ if ($work == 'dodelete') {
 } else if ($work == 'sortbydate') {
 
     $select = "projectid = ? AND groupid = ?";
-    $milestones = array_values($DB->get_records_select('techproject_milestone', $select, array($project->id, $currentgroupid)));
+    $milestones = array_values($DB->get_records_select('techproject_milestone', $select, [$project->id, $currentgroupid]));
 
+    /**
+     * Sort by date.
+     * @param mixed $a
+     * @param mixed $b
+     * @return mixed
+     */
     function sort_by_date($a, $b) {
         if ($a->deadline == $b->deadline) {
             return 0;

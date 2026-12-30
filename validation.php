@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Validation of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -35,8 +36,8 @@ $defaultformat = FORMAT_MOODLE;
 // Controller.
 
 $validsessid = required_param('validid', PARAM_INT);
-if (!$validsession = $DB->get_record('techproject_valid_session', array('id' => $validsessid))) {
-    print_error('errorbadvalidsessionid', 'techproject');
+if (!$validsession = $DB->get_record('techproject_valid_session', ['id' => $validsessid])) {
+    throw new moodle_exception('errorbadvalidsessionid', 'techproject');
 }
 
 if ($formdata = data_submitted()) {
@@ -44,7 +45,7 @@ if ($formdata = data_submitted()) {
     if (!empty($statekeys)) {
         foreach ($statekeys as $statekey) {
             $stateid = str_replace('state_', '', $statekey);
-            $staterec = $DB->get_record('techproject_valid_state', array('id' => $stateid));
+            $staterec = $DB->get_record('techproject_valid_state', ['id' => $stateid]);
             $staterec->status = clean_param($_POST[$statekey], PARAM_TEXT);
             $staterec->comment = clean_param($_POST['comment_'.$stateid], PARAM_TEXT);
             $staterec->validatorid = $USER->id;
@@ -62,7 +63,7 @@ techproject_print_validation_states_form($validsessid, $project, $currentgroupid
 echo '<br/>';
 echo '<center>';
 echo '<hr>';
-$params = array('id' => $cm->id, 'view' => 'validations');
+$params = ['id' => $cm->id, 'view' => 'validations'];
 $buttonurl = new moodle_url('/mod/techproject/view.php', $params);
 echo $OUTPUT->single_button($buttonurl, get_string('backtosessions', 'techproject'), 'get');
 echo '</center>';

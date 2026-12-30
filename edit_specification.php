@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Edit specification of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -36,7 +37,7 @@ $specid = optional_param('specid', '', PARAM_INT);
 
 $mode = ($specid) ? 'update' : 'add';
 
-$url = new moodle_url('/mod/techproject/view.php', array('id' => $id));
+$url = new moodle_url('/mod/techproject/view.php', ['id' => $id]);
 $mform = new Specification_Form($url, $project, $mode, $specid);
 
 if ($mform->is_cancelled()) {
@@ -55,19 +56,24 @@ if ($data = $mform->get_data()) {
     // Editors pre save processing.
     $draftideditor = file_get_submitted_draft_itemid('description_editor');
     $data->description = file_save_draft_area_files($draftideditor, $context->id, 'mod_techproject', 'specificationdescription',
-                                                    $data->id, array('subdirs' => true), $data->description);
+                                                    $data->id, ['subdirs' => true], $data->description);
     $data = file_postupdate_standard_editor($data, 'description', $mform->editoroptions, $context, 'mod_techproject',
                                             'specificationdescription', $data->id);
 
     if ($data->specid) {
         $data->id = $data->specid; // Id is course module id.
         $DB->update_record('techproject_specification', $data);
-        $event = \mod_techproject\event\specification_updated::create_from_specification($project, $context, $data, $currentgroupid);
+        $event = \mod_techproject\event\specification_updated::create_from_specification(
+            $project,
+            $context,
+            $data,
+            $currentgroupid
+        );
         $event->trigger();
 
         if (!empty($data->spectoreq)) {
             // Removes previous mapping.
-            $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'specid' => $data->id);
+            $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'specid' => $data->id];
             $DB->delete_records('techproject_spec_to_req', $params);
             // Stores new mapping.
             foreach ($data->spectoreq as $arequ) {
@@ -82,10 +88,21 @@ if ($data = $mform->get_data()) {
         }
     } else {
         $data->created = time();
-        $data->ordering = techproject_tree_get_max_ordering($project->id, $currentgroupid, 'techproject_specification', true, $data->fatherid) + 1;
+        $data->ordering = techproject_tree_get_max_ordering(
+            $project->id,
+            $currentgroupid,
+            'techproject_specification',
+            true,
+            $data->fatherid
+        ) + 1;
         unset($data->id); // Id is course module id.
         $data->id = $DB->insert_record('techproject_specification', $data);
-        $event = \mod_techproject\event\specification_created::create_from_specification($project, $context, $data, $currentgroupid);
+        $event = \mod_techproject\event\specification_created::create_from_specification(
+            $project,
+            $context,
+            $data,
+            $currentgroupid
+        );
         $event->trigger();
 
         if ($project->allownotifications) {
@@ -109,8 +126,8 @@ if ($mode == 'add') {
     $specification->descriptionformat = FORMAT_HTML;
     $specification->description = '';
 } else {
-    if (!$specification = $DB->get_record('techproject_specification', array('id' => $specid))) {
-        print_error('errorspecification', 'techproject');
+    if (!$specification = $DB->get_record('techproject_specification', ['id' => $specid])) {
+        throw new moodle_exception('errorspecification', 'techproject');
     }
     $specification->specid = $specification->id;
     $specification->id = $cm->id;

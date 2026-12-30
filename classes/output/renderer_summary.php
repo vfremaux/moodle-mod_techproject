@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Renderer summary of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 namespace mod_techproject\output;
@@ -31,8 +33,17 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot.'/mod/techproject/renderer.php');
 
+/**
+ * Summary renderer class.
+ */
 class summary_renderer extends \mod_techproject_renderer {
 
+    /**
+     * Summary.
+     * @param mixed $projectheading
+     * @param string $context
+     * @return mixed
+     */
     public function summary(&$projectheading, &$context) {
 
         $str = '<table width="80%">';
@@ -52,11 +63,14 @@ class summary_renderer extends \mod_techproject_renderer {
             $str .= '<td align="left">'.(0 + @$projectheading->countrequ).'</td>';
             $str .= '</tr>';
             $str .= '<tr class="subsectionrow">';
-            $str .= '<td align="left"><span class="level4">&nbsp;&nbsp;&nbsp;' . get_string('covered', 'techproject') . '</span></td>';
+            $str .= '<td align="left"><span class="level4">&nbsp;&nbsp;&nbsp;'.get_string('covered', 'techproject').'</span></td>';
             $str .= '<td align="left">'.(0 + @$projectheading->coveredrequ).'</td>';
             $str .= '</tr>';
             $str .= '<tr class="subsectionrow">';
-            $str .= '<td align="left"><span class="level4">&nbsp;&nbsp;&nbsp;' . get_string('uncovered', 'techproject') . '</span></td>';
+            $str .= '<td align="left"><span class="level4">&nbsp;&nbsp;&nbsp;'.get_string(
+                'uncovered',
+                'techproject'
+            ).'</span></td>';
             $str .= '<td align="left">'.(0 + @$projectheading->uncoveredrequ).'</td>';
             $str .= '</tr>';
             $str .= '<tr class="sectionrow">';
@@ -64,20 +78,23 @@ class summary_renderer extends \mod_techproject_renderer {
             $str .= '<td align="left">'.(0 + @$projectheading->countspec).'</td>';
             $str .= '</tr>';
             $str .= '<tr class="subsectionrow">';
-            $str .= '<td align="left"><span class="level4">&nbsp;&nbsp;&nbsp;' . get_string('covered', 'techproject') . '</span></td>';
+            $str .= '<td align="left"><span class="level4">&nbsp;&nbsp;&nbsp;'.get_string('covered', 'techproject').'</span></td>';
             $str .= '<td align="left">'.(0 + @$projectheading->coveredspec).'</td>';
             $str .= '</tr>';
             $str .= '<tr class="subsectionrow">';
-            $str .= '<td align="left"><span class="level4">&nbsp;&nbsp;&nbsp;' . get_string('uncovered', 'techproject') . '</span></td>';
+            $str .= '<td align="left"><span class="level4">&nbsp;&nbsp;&nbsp;'.get_string(
+                'uncovered',
+                'techproject'
+            ).'</span></td>';
             $str .= '<td align="left">'.(0 + @$projectheading->uncoveredspec).'</td>';
             $str .= '</tr>';
         }
         $str .= '<tr class="sectionrow">';
-        $str .= '<td align="left">' . get_string('totaltask', 'techproject') . '</td>';
+        $str .= '<td align="left">'.get_string('totaltask', 'techproject').'</td>';
         $str .= '<td align="left">'.(0 + @$projectheading->counttask).'</td>';
         $str .= '</tr>';
         $str .= '<tr class="sectionrow">';
-        $str .= '<td align="left">' . get_string('totaldeliv', 'techproject') . '</td>';
+        $str .= '<td align="left">'.get_string('totaldeliv', 'techproject').'</td>';
         $str .= '<td align="left">'.(0 + @$projectheading->countdeliv).'</td>';
         $str .= '</tr>';
         $str .= '</table>';

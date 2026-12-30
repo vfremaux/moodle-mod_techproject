@@ -14,6 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Ganttgrid of the mod_techproject plugin.
+ *
+ * @package mod_techproject
+ * @copyright  2013 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
@@ -36,13 +44,13 @@ if (!defined('MOODLE_INTERNAL')) {
     $id = optional_param('id', 0, PARAM_INT);    // Course Module ID.
     $outputtype = optional_param('outputType', '', PARAM_CLEAN);    // Course Module ID.
 
-    $project = $DB->get_record('techproject', array('id' => $projectid));
-    $cm = $DB->get_record('course_modules', array('id' => $id));
+    $project = $DB->get_record('techproject', ['id' => $projectid]);
+    $cm = $DB->get_record('course_modules', ['id' => $id]);
 
     require_login($project->course);
 
     // Check current group and change, for anyone who could.
-    $course = $DB->get_record('course', array('id' => $project->course));
+    $course = $DB->get_record('course', ['id' => $project->course]);
     $currentgroupid = techproject_resolve_group($course, $cm);
 }
 $trace = 0;
@@ -67,7 +75,7 @@ $pixperday = $w / $daysinrange;
 // Get first day (being $project->projectstart + $s).
  $jdstart = unixtojd($project->projectstart + $s);
 
-// draw calendar grid for monthes
+// Draw calendar grid for monthes.
 $cal = cal_from_jd( $jdstart, CAL_GREGORIAN);
 $startmonth = $cal['month'];
 $startyear = $cal['year'];
@@ -80,8 +88,8 @@ $select = "
     groupid = ? AND
     deadlineenable = 1
 ";
-$milestones = $DB->get_records_select('techproject_milestone', $select, array($project->id, $currentgroupid), 'deadline');
-$milemarks = array();
+$milestones = $DB->get_records_select('techproject_milestone', $select, [$project->id, $currentgroupid], 'deadline');
+$milemarks = [];
 if ($milestones) {
     foreach ($milestones as $amilestone) {
         $milestonejd = unixtojd($amilestone->deadline);
@@ -126,13 +134,13 @@ if (@$outputtype == 'HTML') {
      */
 
     // Searching for font files.
-    $fontfile = $CFG->dirroot . "/mod/techproject/fonts/arial.ttf";
+    $fontfile = $CFG->dirroot."/mod/techproject/fonts/arial.ttf";
     if (!file_exists($fontfile)) {
-        $fontfile = $CFG->dirroot . "/fonts/{$ttffont}.ttf";
+        $fontfile = $CFG->dirroot."/fonts/{$ttffont}.ttf";
     }
     // If fonts where not given by project, try with system fonts.
     if (!file_exists($fontfile)) {
-        $fontfile = @$CFG->systemfonts . "/{$ttffont}.ttf";
+        $fontfile = @$CFG->systemfonts."/{$ttffont}.ttf";
     }
     if (!file_exists($fontfile)) {
         echo "no font file for generator";
@@ -169,7 +177,11 @@ if (@$outputtype == 'HTML') {
             $range = min($startrange + $daystocomplete * $pixperday, $w);
             imagefilledrectangle($im, $startrange, 0, $range, 22, $color);
             if ($range - $startrange > 40) {
-                $monthname = mb_convert_encoding(get_string(strtolower(jdmonthname( $jdstart + $i, 1)), 'techproject'), 'auto', 'utf8');
+                $monthname = mb_convert_encoding(
+                    get_string(strtolower(jdmonthname( $jdstart + $i, 1)), 'techproject'),
+                    'auto',
+                    'utf8'
+                );
                 imagestring($im, 2, 1 + $startrange, 3, $monthname, $colors['quiteblack']);
             }
             $toggle = !$toggle;
@@ -181,7 +193,7 @@ if (@$outputtype == 'HTML') {
             // Prints special marks on calendar.
             if ($jdstart + $i == $today) {
                 imagefilledrectangle($im, $i * $pixperday, 0, ($i + 1) * $pixperday - 1, 22, $colors['lightblue']);
-            } else if (isset($milemarks[ $jdstart + $i])) {
+            } else if (isset($milemarks[$jdstart + $i])) {
                 imagefilledrectangle($im, $i * $pixperday, 0, ($i + 1) * $pixperday - 1, 22, $colors['goldyellow']);
             }
         }
@@ -205,7 +217,7 @@ if (@$outputtype == 'HTML') {
             // Prints special marks on calendar.
             if ( $jdstart + $i == $today) {
                 imagefilledrectangle($im, $i * $pixperday, 0, ($i + 1) * $pixperday - 1, 0, $colors['lightblue']);
-            } else if (isset($milemarks[ $jdstart + $i])) {
+            } else if (isset($milemarks[$jdstart + $i])) {
                 imagefilledrectangle($im, $i * $pixperday, 0, ($i + 1) * $pixperday - 1, 0, $colors['goldyellow']);
             }
             // Prints day line on calendar.

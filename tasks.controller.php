@@ -19,10 +19,10 @@
  * @see edit_task.php for single record operations.
  *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -35,7 +35,7 @@ if ($work == 'dodelete') {
 
     $taskid = required_param('taskid', PARAM_INT);
     // Save record for further cleanups.
-    $oldtask = $DB->get_record('techproject_task', array('id' => $taskid));
+    $oldtask = $DB->get_record('techproject_task', ['id' => $taskid]);
     // Delete all related records.
     techproject_tree_delete($taskid, 'techproject_task');
 
@@ -59,11 +59,11 @@ if ($work == 'dodelete') {
         techproject_tree_propagate_up('techproject_task', 'spent', $oldtask->id, '+');
     }
     // Now can delete records.
-    $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'taskid' => $taskid);
+    $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'taskid' => $taskid];
     $DB->delete_records('techproject_task_to_spec', $params);
-    $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'master' => $taskid);
+    $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'master' => $taskid];
     $DB->delete_records('techproject_task_dependency', $params);
-    $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'slave' => $taskid);
+    $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'slave' => $taskid];
     $DB->delete_records('techproject_task_dependency', $params);
 
 } else if ($work == 'domarkasdone') {
@@ -93,7 +93,7 @@ if ($work == 'dodelete') {
     $ids = required_param_array('ids', PARAM_INT);
     if (is_array($ids)) {
 
-        $task = $DB->get_record('techproject_task', array('id' => $anitem));
+        $task = $DB->get_record('techproject_task', ['id' => $anitem]);
 
         foreach ($ids as $anitem) {
             unset($object);
@@ -160,7 +160,7 @@ if ($work == 'dodelete') {
         $work = 'dodeleteitems';
         $withredirect = 1;
     } else {
-        $redirurl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'view' => $redir.'s'));
+        $redirurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirurl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
 
@@ -186,8 +186,8 @@ if ($work == 'dodeleteitems') {
     foreach ($ids as $anitem) {
 
         // Save record for further cleanups and propagation.
-        $oldtask = $DB->get_record('techproject_task', array('id' => $anitem));
-        $childs = $DB->get_records('techproject_task', array('fatherid' => $anitem));
+        $oldtask = $DB->get_record('techproject_task', ['id' => $anitem]);
+        $childs = $DB->get_records('techproject_task', ['fatherid' => $anitem]);
 
         // Update fatherid in childs.
         $query = "
@@ -219,17 +219,17 @@ if ($work == 'dodeleteitems') {
         }
 
         // Delete record for this item.
-        $DB->delete_records('techproject_task', array('id' => $anitem));
+        $DB->delete_records('techproject_task', ['id' => $anitem]);
 
         $event = \mod_techproject\event\task_deleted::create_from_task($project, $context, $oldrecord, $currentgroupid);
         $event->trigger();
 
         // Delete all related records.
-        $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'taskid' => $anitem);
+        $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'taskid' => $anitem];
         $DB->delete_records('techproject_task_to_spec', $params);
-        $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'master' => $anitem);
+        $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'master' => $anitem];
         $DB->delete_records('techproject_task_dependency', $params);
-        $params = array('projectid' => $project->id, 'groupid' => $currentgroupid, 'slave' => $anitem);
+        $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'slave' => $anitem];
         $DB->delete_records('techproject_task_dependency', $params);
 
         // Must rebind child dependencies to father.
@@ -246,18 +246,18 @@ if ($work == 'dodeleteitems') {
         }
     }
     if (isset($withredirect) && $withredirect) {
-        $redirecturl = new moodle_url('/mod/techproject/view.php', array('id' => $cm->id, 'view' => $redir.'s'));
-        redirect($redirecturl, get_string('redirectingtoview', 'techproject') . ' : ' . get_string($redir, 'techproject'));
+        $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
+        redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
 
 } else if ($work == 'doclearall') {
 
     // Delete all related records. POWERFUL AND DANGEROUS COMMAND.
     // Deletes for the current group.
-    $DB->delete_records('techproject_task', array('projectid' => $project->id, 'groupid' => $currentgroupid));
-    $DB->delete_records('techproject_task_to_spec', array('projectid' => $project->id, 'groupid' => $currentgroupid));
-    $DB->delete_records('techproject_task_to_deliv', array('projectid' => $project->id, 'groupid' => $currentgroupid));
-    $DB->delete_records('techproject_task_dependency', array('projectid' => $project->id, 'groupid' => $currentgroupid));
+    $DB->delete_records('techproject_task', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
+    $DB->delete_records('techproject_task_to_spec', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
+    $DB->delete_records('techproject_task_to_deliv', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
+    $DB->delete_records('techproject_task_dependency', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
     $event = \mod_techproject\event\task_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
 
@@ -281,7 +281,7 @@ if ($work == 'dodeleteitems') {
     $escaped = str_replace('>', '&gt;', $escaped);
     echo $OUTPUT->heading(get_string('xmlexport', 'techproject'));
     echo $OUTPUT->simple_box('<pre>'.$escaped.'</pre>');
-    $viewurl = new moodle_url('/mod/techproject/view.php', array('view' => 'tasks', 'id' => $cm->id));
+    $viewurl = new moodle_url('/mod/techproject/view.php', ['view' => 'tasks', 'id' => $cm->id]);
     echo $OUTPUT->continue_button($viewurl);
     return;
 

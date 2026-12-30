@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Task cleared class.
+ */
 class task_cleared extends \core\event\base {
     /**
      * Create instance of event.
@@ -40,10 +43,10 @@ class task_cleared extends \core\event\base {
      * @return task_cleared
      */
     public static function create_for_group(\stdClass $techproject, \context_module $context, $groupid) {
-        $data = array(
+        $data = [
             'contextid' => $context->id,
-            'other' => $groupid
-        );
+            'other' => $groupid,
+        ];
         /** @var task_created $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -74,11 +77,11 @@ class task_cleared extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'tasks',
-            'group' => $this->other
-        ));
+            'group' => $this->other,
+        ]);
     }
 
     /**

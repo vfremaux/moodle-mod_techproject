@@ -17,7 +17,7 @@
 /**
  * Define all the backup steps that will be used by the backup_techproject_activity_task
  *
- * @package    mod
+ * @package    mod_techproject
  * @subpackage techproject
  * @copyright  2010 onwards Valery Fremaux {valery.fremaux@gmail.com}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,94 +26,101 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Define the complete label structure for backup, with file and id annotations
+ * @SuppressWarnings(PHPMD.LongClassName)
  */
 class backup_techproject_activity_structure_step extends backup_activity_structure_step {
 
+    /**
+     * Define structure.
+     * @return mixed
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     */
     protected function define_structure() {
 
         // To know if we are including userinfo.
         $userinfo = $this->get_setting_value('userinfo');
 
         // Define each element separated.
-        $techproject = new backup_nested_element('techproject', array('id'), array(
+        $techproject = new backup_nested_element('techproject', ['id'], [
             'name', 'intro', 'introformat', 'projectstart', 'assessmentstart', 'projectend',
             'timecreated', 'timemodified', 'allowdeletewhenassigned', 'timeunit', 'costunit', 'guestsallowed',
             'guestscanuse', 'ungroupedsees', 'grade', 'teacherusescriteria', 'allownotifications',
             'autogradingenabled', 'autogradingweight', 'enablecvs', 'useriskcorrection', 'projectusesrequs',
-            'projectusesspecs', 'projectusesdelivs', 'projectusesvalidations', 'xslfilter', 'cssfilter'));
+            'projectusesspecs', 'projectusesdelivs', 'projectusesvalidations', 'xslfilter', 'cssfilter']);
 
         $globaldomains = new backup_nested_element('globaldomains');
-        $globalqualifier = new backup_nested_element('globalqualifier', array('id'), array(
-            'domain', 'code', 'label', 'description'));
+        $globalqualifier = new backup_nested_element('globalqualifier', ['id'], [
+            'domain', 'code', 'label', 'description']);
 
-        $heading = new backup_nested_element('heading', array('id'), array(
-            'groupid', 'title', 'abstract', 'rationale', 'environment', 'organisation', 'department'));
+        $heading = new backup_nested_element('heading', ['id'], [
+            'groupid', 'title', 'abstract', 'rationale', 'environment', 'organisation', 'department']);
 
         $requirements = new backup_nested_element('requirements');
-        $requirement = new backup_nested_element('requirement', array('id'), array(
+        $requirement = new backup_nested_element('requirement', ['id'], [
             'fatherid', 'ordering', 'groupid', 'userid', 'created',
-            'modified', 'lastuserid', 'abstract', 'description', 'descriptionformat', 'strength', 'heavyness'));
+            'modified', 'lastuserid', 'abstract', 'description', 'descriptionformat', 'strength', 'heavyness']);
 
         $specifications = new backup_nested_element('specifications');
-        $specification = new backup_nested_element('specification', array('id'), array(
+        $specification = new backup_nested_element('specification', ['id'], [
             'fatherid', 'ordering', 'groupid', 'userid',
             'created', 'modified', 'lastuserid', 'abstract', 'description', 'descriptionformat',
-            'priority', 'severity', 'complexity'));
+            'priority', 'severity', 'complexity']);
 
         $tasks = new backup_nested_element('tasks');
-        $task = new backup_nested_element('task', array('id'), array(
+        $task = new backup_nested_element('task', ['id'], [
             'fatherid', 'ordering', 'owner', 'assignee', 'groupid', 'userid',
             'created', 'modified', 'lastuserid', 'abstract', 'description',
             'descriptionformat', 'worktype', 'status', 'costrate', 'planned', 'done',
             'used', 'quoted', 'spent', 'risk', 'milestoneid', 'taskstartenable',
-            'taskstart', 'taskendenable', 'taskend'));
+            'taskstart', 'taskendenable', 'taskend']);
 
         $milestones = new backup_nested_element('milestones');
-        $milestone = new backup_nested_element('milestone', array('id'), array(
+        $milestone = new backup_nested_element('milestone', ['id'], [
             'ordering', 'groupid', 'userid', 'created', 'modified', 'lastuserid',
             'abstract', 'description', 'descriptionformat', 'covered', 'cost', 'timetocomplete', 'deadline',
-            'deadlineenable'));
+            'deadlineenable']);
 
         $deliverables = new backup_nested_element('deliverables');
-        $deliverable = new backup_nested_element('deliverable', array('id'), array(
+        $deliverable = new backup_nested_element('deliverable', ['id'], [
             'fatherid', 'ordering', 'groupid', 'userid', 'created', 'modified',
             'lastuserid', 'abstract', 'description', 'descriptionformat', 'status', 'milestoneid',
-            'localfile', 'url'));
+            'localfile', 'url']);
 
         $validations = new backup_nested_element('validations');
-        $validationsession = new backup_nested_element('validationsession', array('id'), array(
+        $validationsession = new backup_nested_element('validationsession', ['id'], [
             'groupid', 'datecreated', 'dateclosed', 'createdby', 'untracked',
-            'missing', 'buggy', 'toenhance', 'refused', 'accepted'));
+            'missing', 'buggy', 'toenhance', 'refused', 'accepted']);
 
         $validationsessions = new backup_nested_element('validationsessions');
-        $validationsession = new backup_nested_element('validationsession', array('id'), array(
-            'groupid', 'datecreated', 'dateclosed', 'createdby', 'untracked', 'missing', 'buggy', 'toenhance', 'refused', 'accepted'));
+        $validationsession = new backup_nested_element('validationsession', ['id'], [
+            'groupid', 'datecreated', 'dateclosed', 'createdby', 'untracked', 'missing', 'buggy', 'toenhance', 'refused', 'accepted']);
         $validationresults = new backup_nested_element('validationresults');
-        $validationresult = new backup_nested_element('validationresult', array('id'), array(
-            'groupid', 'reqid', 'validatorid', 'validationsessionid', 'lastchangedate', 'status', 'comment'));
+        $validationresult = new backup_nested_element('validationresult', ['id'], [
+            'groupid', 'reqid', 'validatorid', 'validationsessionid', 'lastchangedate', 'status', 'comment']);
 
         $links = new backup_nested_element('links');
         $spectoreqs = new backup_nested_element('spectoreqs');
-        $spectoreq = new backup_nested_element('spectoreq', array('id'), array('groupid', 'specid', 'reqid'));
+        $spectoreq = new backup_nested_element('spectoreq', ['id'], ['groupid', 'specid', 'reqid']);
         $tasktospecs = new backup_nested_element('tasktospecs');
-        $tasktospec = new backup_nested_element('tasktospec', array('id'), array('groupid', 'taskid', 'specid'));
+        $tasktospec = new backup_nested_element('tasktospec', ['id'], ['groupid', 'taskid', 'specid']);
         $tasktodelivs = new backup_nested_element('tasktodelivs');
-        $tasktodeliv = new backup_nested_element('tasktodeliv', array('id'), array('groupid', 'taskid', 'delivid'));
+        $tasktodeliv = new backup_nested_element('tasktodeliv', ['id'], ['groupid', 'taskid', 'delivid']);
         $taskdeps = new backup_nested_element('taskdeps');
-        $taskdep = new backup_nested_element('taskdep', array('id'), array('groupid', 'master', 'slave'));
+        $taskdep = new backup_nested_element('taskdep', ['id'], ['groupid', 'master', 'slave']);
 
         $domains = new backup_nested_element('domains');
-        $qualifier = new backup_nested_element('qualifier', array('id'), array('domain', 'code', 'label', 'description'));
+        $qualifier = new backup_nested_element('qualifier', ['id'], ['domain', 'code', 'label', 'description']);
 
         $assessments = new backup_nested_element('assessments');
-        $assessment = new backup_nested_element('assessment', array('id'), array('groupid', 'userid', 'itemid', 'itemclass',
-                                                                                 'criterion', 'grade'));
+        $assessment = new backup_nested_element('assessment', ['id'], ['groupid', 'userid', 'itemid', 'itemclass',
+                                                                                 'criterion', 'grade']);
 
         $criteria = new backup_nested_element('criteria');
-        $criterion = new backup_nested_element('criterion', array('id'), array('criterion', 'label', 'weight', 'isfree'));
+        $criterion = new backup_nested_element('criterion', ['id'], ['criterion', 'label', 'weight', 'isfree']);
 
         // Build the tree.
 
@@ -159,7 +166,7 @@ class backup_techproject_activity_structure_step extends backup_activity_structu
         $criteria->add_child($criterion);
 
         // Define sources.
-        $techproject->set_source_table('techproject', array('id' => backup::VAR_ACTIVITYID));
+        $techproject->set_source_table('techproject', ['id' => backup::VAR_ACTIVITYID]);
         $sql = "
             SELECT
                 *
@@ -168,25 +175,25 @@ class backup_techproject_activity_structure_step extends backup_activity_structu
             WHERE
                 'projectid' = :projectid
         ";
-        $globalqualifier->set_source_sql($sql, array('projectid' => array('sqlparam' => 0)));
+        $globalqualifier->set_source_sql($sql, ['projectid' => ['sqlparam' => 0]]);
 
         if ($userinfo) {
-            $heading->set_source_table('techproject_heading', array('projectid' => backup::VAR_ACTIVITYID));
-            $requirement->set_source_table('techproject_requirement', array('projectid' => backup::VAR_ACTIVITYID));
-            $specification->set_source_table('techproject_specification', array('projectid' => backup::VAR_ACTIVITYID));
-            $task->set_source_table('techproject_task', array('projectid' => backup::VAR_ACTIVITYID));
-            $milestone->set_source_table('techproject_milestone', array('projectid' => backup::VAR_ACTIVITYID));
-            $deliverable->set_source_table('techproject_deliverable', array('projectid' => backup::VAR_ACTIVITYID));
+            $heading->set_source_table('techproject_heading', ['projectid' => backup::VAR_ACTIVITYID]);
+            $requirement->set_source_table('techproject_requirement', ['projectid' => backup::VAR_ACTIVITYID]);
+            $specification->set_source_table('techproject_specification', ['projectid' => backup::VAR_ACTIVITYID]);
+            $task->set_source_table('techproject_task', ['projectid' => backup::VAR_ACTIVITYID]);
+            $milestone->set_source_table('techproject_milestone', ['projectid' => backup::VAR_ACTIVITYID]);
+            $deliverable->set_source_table('techproject_deliverable', ['projectid' => backup::VAR_ACTIVITYID]);
 
-            $spectoreq->set_source_table('techproject_spec_to_req', array('projectid' => backup::VAR_ACTIVITYID));
-            $tasktospec->set_source_table('techproject_task_to_spec', array('projectid' => backup::VAR_ACTIVITYID));
-            $tasktodeliv->set_source_table('techproject_task_to_deliv', array('projectid' => backup::VAR_ACTIVITYID));
-            $taskdep->set_source_table('techproject_task_dependency', array('projectid' => backup::VAR_ACTIVITYID));
+            $spectoreq->set_source_table('techproject_spec_to_req', ['projectid' => backup::VAR_ACTIVITYID]);
+            $tasktospec->set_source_table('techproject_task_to_spec', ['projectid' => backup::VAR_ACTIVITYID]);
+            $tasktodeliv->set_source_table('techproject_task_to_deliv', ['projectid' => backup::VAR_ACTIVITYID]);
+            $taskdep->set_source_table('techproject_task_dependency', ['projectid' => backup::VAR_ACTIVITYID]);
 
-            $assessment->set_source_table('techproject_assessment', array('projectid' => backup::VAR_ACTIVITYID));
+            $assessment->set_source_table('techproject_assessment', ['projectid' => backup::VAR_ACTIVITYID]);
 
-            $validationsession->set_source_table('techproject_valid_session', array('projectid' => backup::VAR_ACTIVITYID));
-            $params = array('projectid' => backup::VAR_ACTIVITYID, 'validationsessionid' => backup::VAR_PARENTID);
+            $validationsession->set_source_table('techproject_valid_session', ['projectid' => backup::VAR_ACTIVITYID]);
+            $params = ['projectid' => backup::VAR_ACTIVITYID, 'validationsessionid' => backup::VAR_PARENTID];
             $validationresult->set_source_table('techproject_valid_state', $params);
 
             // We need take default and local qualifiers.
@@ -199,10 +206,10 @@ class backup_techproject_activity_structure_step extends backup_activity_structu
                     projectid = :projectid OR
                     projectid = 0
             ";
-            $qualifier->set_source_sql($sql, array('projectid' => backup::VAR_ACTIVITYID));
+            $qualifier->set_source_sql($sql, ['projectid' => backup::VAR_ACTIVITYID]);
 
         } else {
-            $qualifier->set_source_table('techproject_qualifier', array('projectid' => array('sqlparam' => 0)));
+            $qualifier->set_source_table('techproject_qualifier', ['projectid' => ['sqlparam' => 0]]);
         }
 
         // Define id annotations.

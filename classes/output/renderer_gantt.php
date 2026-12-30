@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Renderer gantt of the mod_techproject plugin.
+ *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 namespace mod_techproject\output;
@@ -31,8 +33,16 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot.'/mod/techproject/renderer.php');
 
+/**
+ * Gantt renderer class.
+ */
 class gantt_renderer extends \mod_techproject_renderer {
 
+    /**
+     * Standard initialization.
+     * @param int $ganttid
+     * @return mixed
+     */
     public function init($ganttid) {
 
         $str = '<center>';
@@ -48,6 +58,10 @@ class gantt_renderer extends \mod_techproject_renderer {
         return $str;
     }
 
+    /**
+     * Finish.
+     * @return mixed
+     */
     public function finish() {
         $str = "};\n";
         $str .= "/*]]>*/\n</script>\n";
@@ -55,6 +69,16 @@ class gantt_renderer extends \mod_techproject_renderer {
         return $str;
     }
 
+    /**
+     * All tasks.
+     * @param mixed $parent
+     * @param mixed $project
+     * @param object $group
+     * @param mixed $unscheduled
+     * @param array $assignees
+     * @param array $tasks
+     * @return mixed
+     */
     public function all_tasks(&$parent, &$project, $group, &$unscheduled, &$assignees, &$tasks) {
         global $DB;
 
@@ -67,7 +91,7 @@ class gantt_renderer extends \mod_techproject_renderer {
         }
 
         $select = " projectid = ? AND groupid = ? and fatherid = ? ";
-        $tasks = $DB->get_records_select('techproject_task', $select, array($project->id, $group, $parentid), "assignee,taskstart");
+        $tasks = $DB->get_records_select('techproject_task', $select, [$project->id, $group, $parentid], "assignee,taskstart");
         if ($tasks) {
             foreach ($tasks as $t) {
 
@@ -87,7 +111,7 @@ class gantt_renderer extends \mod_techproject_renderer {
                 }
 
                 $str .= $this->task($t);
-                $ltasks = array();
+                $ltasks = [];
                 $str .= $this->all_tasks($t, $project, $group, $unscheduled, $assignees, $ltasks);
             }
         }
@@ -95,6 +119,11 @@ class gantt_renderer extends \mod_techproject_renderer {
         return $str;
     }
 
+    /**
+     * Task.
+     * @param mixed $task
+     * @return mixed
+     */
     public function task(&$task) {
         global $DB;
 
@@ -103,9 +132,9 @@ class gantt_renderer extends \mod_techproject_renderer {
         $duration = ceil(($task->taskend - $task->taskstart) / DAYSECS * 8);
         $done = $task->done;
         $task->predecessor = 0;
-        $user = $DB->get_record('user', array('id' => $task->assignee));
+        $user = $DB->get_record('user', ['id' => $task->assignee]);
         $assignee = ($user) ? fullname($user) : '';
-        $user = $DB->get_record('user', array('id' => $task->owner));
+        $user = $DB->get_record('user', ['id' => $task->owner]);
         $owner = ($user) ? fullname($user) : '';
 
         if ($task->fatherid == 0) {
@@ -122,6 +151,11 @@ class gantt_renderer extends \mod_techproject_renderer {
         return $str;
     }
 
+    /**
+     * Control.
+     * @param array $leadtasks
+     * @return mixed
+     */
     public function control($leadtasks) {
         global $CFG;
 
@@ -177,6 +211,11 @@ class gantt_renderer extends \mod_techproject_renderer {
         return $str;
     }
 
+    /**
+     * Format date.
+     * @param int $timestamp
+     * @return string
+     */
     protected function format_date($timestamp) {
         $y = date("Y", $timestamp);
         $m = date("m", $timestamp);
@@ -186,6 +225,11 @@ class gantt_renderer extends \mod_techproject_renderer {
         return "$y, $m, $d";
     }
 
+    /**
+     * Gantt.
+     * @param int $ganttid
+     * @return mixed
+     */
     public function gantt($ganttid) {
         $str = "<script type=\"text/javascript\">";
         $str .= "createChartControl('$ganttid');\n";

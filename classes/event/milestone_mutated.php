@@ -28,6 +28,9 @@ namespace mod_techproject\event;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Milestone mutated class.
+ */
 class milestone_mutated extends \core\event\base {
     /**
      * Create instance of event.
@@ -40,12 +43,12 @@ class milestone_mutated extends \core\event\base {
      * @return milestone_updated
      */
     public static function create_from_milestone(\stdClass $techproject, \context_module $context, $idlist, $groupid) {
-        $data = array(
+        $data = [
             'contextid' => $context->id,
             'objectid' => $techproject->id,
-            'other' => array('idlist' => $idlist,
-                'groupid' => $groupid),
-        );
+            'other' => ['idlist' => $idlist,
+                'groupid' => $groupid],
+        ];
         /** @var milestone_mutated $event */
         $event = self::create($data);
         $event->add_record_snapshot('techproject', $techproject);
@@ -58,7 +61,7 @@ class milestone_mutated extends \core\event\base {
      * @return string
      */
     public function get_description() {
-        return "The milestones $this->idlist in techproject " . $this->contextinstanceid . " has been mut  ated (moved/copied).";
+        return "The milestones $this->idlist in techproject ".$this->contextinstanceid." has been mut  ated (moved/copied).";
     }
 
     /**
@@ -76,11 +79,11 @@ class milestone_mutated extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/mod/techproject/view.php', array(
+        return new \moodle_url('/mod/techproject/view.php', [
             'id' => $this->contextinstanceid,
             'view' => 'milestones',
-            'group' => $this->other['groupid']
-        ));
+            'group' => $this->other['groupid'],
+        ]);
     }
 
     /**

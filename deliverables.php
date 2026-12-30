@@ -15,13 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package mod-techproject
- * @category mod
+ * Deliverables of the mod_techproject plugin.
+ *
+ * @package mod_techproject
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -85,7 +86,7 @@ if ($work == 'add' || $work == 'update') {
     echo '<input type="hidden" name="id" value="'.$cm->id.'" />';
     echo '<input type="hidden" name="work" value="groupcmd" />';
 
-    $params = array('id' => $cm->id, 'work' => 'add', 'fatherid' => 0);
+    $params = ['id' => $cm->id, 'work' => 'add', 'fatherid' => 0];
     $linkurl = new moodle_url('/mod/techproject/view.php', $params);
     if ($USER->editmode == 'on' && has_capability('mod/techproject:changedelivs', $context)) {
         echo '<br/><a href="'.$linkurl.'">'.get_string('adddeliv', 'techproject').'</a>&nbsp; ';

@@ -18,11 +18,11 @@
  * Gant chart for the project.
  *
  * @package mod_techproject
- * @category mod
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @contributors LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
- * @date 2008/03/03
+ * Contributors: LUU Tao Meng, So Gerard (parts of treelib.php), Guillaume Magnien, Olivier Petit
+ * Date 2008/03/03
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -40,9 +40,9 @@ echo "<script type=\"text/javascript\" src=\"{$CFG->wwwroot}/mod/techproject/js/
 
 echo $OUTPUT->heading(get_string('ganttchart', 'techproject'));
 
-$unscheduledtasks = array();
-$assignees = array();
-$leadtasks = array();
+$unscheduledtasks = [];
+$assignees = [];
+$leadtasks = [];
 $gantt = false;
 $parent = null;
 

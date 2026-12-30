@@ -17,17 +17,17 @@
 /**
  * A general library for XML related things.
  *
- * @package extralibs
- * @category third-party libs
+ * @package mod_techproject
  * @author Valery Fremaux (France) (admin@www.ethnoinformatique.fr)
- * @date 2008/03/03
- * @version phase1
+ * Date 2008/03/03
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright  2013 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 if (!function_exists('recordstoxml')) {
     /**
@@ -44,9 +44,10 @@ if (!function_exists('recordstoxml')) {
      * @param boolean $translate if true, all fields value are passed thru the get_string() translating call
      * @param string $stylesheet may mention a stylesheet call to the document header, if header is enabled
      * @return a string XML formatted, with or without XML heading entity
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
      */
     function recordstoxml(&$array, $baseelement, $subrecords = '', $withheader = true, $translate = false, $stylesheet = '') {
-        global $strings;
 
         $baseelement = strtolower($baseelement); // Calibrates the base name.
         $xml = ($withheader) ? "<?xml version=\"1.0\"  encoding=\"UTF-8\" ?>\n{$stylesheet}\n<rootnode>\n" : '';
@@ -74,7 +75,7 @@ if (!function_exists('recordstoxml')) {
                 }
                 $ix++;
             }
-            $subrecords = "\t" . str_replace("\n", "\n\t", $subrecords); // Give one indent more.
+            $subrecords = "\t".str_replace("\n", "\n\t", $subrecords); // Give one indent more.
             $subrecords = substr($subrecords, 0, strlen($subrecords) - 1); // Chops last \t.
             $xml .= $subrecords;
         }
