@@ -44,7 +44,6 @@ function xmldb_techproject_upgrade($oldversion = 0) {
     $field = new xmldb_field('intro', XMLDB_TYPE_TEXT, null, null, null, null, null);
 
     if (!$dbman->field_exists($table, $field)) {
-
         $field = new xmldb_field('description', XMLDB_TYPE_TEXT, null, null, null, null, null, 'name');
         $dbman->rename_field($table, $field, 'intro', false);
 

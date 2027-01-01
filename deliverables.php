@@ -38,7 +38,6 @@ if ($work == 'add' || $work == 'update') {
     include($CFG->dirroot.'/mod/techproject/edit_deliverable.php');
 
     // Group operation form *********************************************************.
-
 } else if ($work == 'groupcmd') {
     echo $pagebuffer;
     $ids = required_param_array('ids', PARAM_INT);
@@ -73,7 +72,6 @@ if ($work == 'add' || $work == 'update') {
     echo '<input type="button" name="cancel_btn" value="'.get_string('cancel').'" onclick="cancel()" />';
     echo '</form>';
     echo '</center>';
-
 } else {
     if ($work) {
          include($CFG->dirroot.'/mod/techproject/deliverables.controller.php');

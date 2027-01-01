@@ -97,5 +97,4 @@ class milestone_deleted extends \core\event\base {
         $this->data['edulevel'] = self::LEVEL_PARTICIPATING;
         $this->data['objecttable'] = 'techproject_milestone';
     }
-
 }

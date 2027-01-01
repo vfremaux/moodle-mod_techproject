@@ -54,29 +54,25 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
     $errorsbadcounts = 0;
 
     switch ($type) {
-        case 'requs': {
+        case 'requs':
             $tablename = 'techproject_requirement';
             $view = 'requirements';
             break;
-        }
 
-        case 'specs': {
+        case 'specs':
             $tablename = 'techproject_specification';
             $view = 'specifications';
             break;
-        }
 
-        case 'tasks': {
+        case 'tasks':
             $tablename = 'techproject_task';
             $view = 'tasks';
             break;
-        }
 
-        case 'deliv': {
+        case 'deliv':
             $tablename = 'techproject_deliverable';
             $view = 'deliverables';
             break;
-        }
 
         default:
             throw new moodle_exception('errorunknownimporttype', 'techproject');
@@ -101,7 +97,6 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
         echo "<pre>";
         $errorsbadcounts = 0;
         foreach ($data as $line) {
-
             if ($titleline == true) {
                 $titleline = false;
                 continue;
@@ -141,28 +136,24 @@ function techproject_import_entity($techprojectid, $cmid, $data, $type, $groupid
             $DB->delete_records($tablename, ['projectid' => $techprojectid]);
             // Purge crossmappings.
             switch ($type) {
-                case 'requs': {
+                case 'requs':
                     $DB->delete_records('techproject_spec_to_req', ['projectid' => $techprojectid]);
                     break;
-                }
 
-                case 'specs': {
+                case 'specs':
                     $DB->delete_records('techproject_spec_to_req', ['projectid' => $techprojectid]);
                     $DB->delete_records('techproject_task_to_spec', ['projectid' => $techprojectid]);
                     break;
-                }
 
-                case 'tasks': {
+                case 'tasks':
                     $DB->delete_records('techproject_task_to_spec', ['projectid' => $techprojectid]);
                     $DB->delete_records('techproject_task_to_deliv', ['projectid' => $techprojectid]);
                     $DB->delete_records('techproject_task_dependency', ['projectid' => $techprojectid]);
                     break;
-                }
 
-                case 'deliv': {
+                case 'deliv':
                     $DB->delete_records('techproject_task_to_deliv', ['projectid' => $techprojectid]);
                     break;
-                }
             }
             $idmap = [];
             $parentordering = [];

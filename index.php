@@ -85,7 +85,7 @@ $strgrade  = get_string('grade');
 $strprojectend = get_string('projectend', 'techproject');
 $strweek  = get_string('week');
 $strtopic  = get_string('topic');
-$table = new stdClass;
+$table = new stdClass();
 
 if ($course->format == 'weeks') {
     $table->head  = [$strweek, $strname, $strgrade, $strprojectend];

@@ -35,12 +35,10 @@ defined('MOODLE_INTERNAL') || die();
  */
 
 switch ($action) {
-
-    case 'add': {
+    case 'add':
         // Adds a new domain ***************************.
         require_once('forms/form_domain.class.php');
         if ($data = data_submitted()) {
-
             $params = ['id' => $id, 'view' => 'domains_'.$domain, 'what' => 'add', 'view' => 'domains_'.$domain];
             $returnurl = new moodle_url('/mod/techproject/view.php', $params);
 
@@ -66,7 +64,7 @@ switch ($action) {
                 }
             }
         } else {
-            $default = new StdClass;
+            $default = new StdClass();
             $default->code = 'XXX';
             $default->label = '';
             $default->description = '';
@@ -78,9 +76,8 @@ switch ($action) {
             die();
         }
         break;
-    }
 
-    case 'update': {
+    case 'update':
         // Updates a domain value **************************************.
         $domainid = required_param('domainid', PARAM_INT);
 
@@ -109,12 +106,10 @@ switch ($action) {
             die;
         }
         break;
-    }
 
-    case 'delete': {
+    case 'delete':
         // Deletes domain value **************************************.
         $domainid = required_param('domainid', PARAM_INT);
         $DB->delete_records('techproject_qualifier', ['id' => $domainid]);
         break;
-    }
 }

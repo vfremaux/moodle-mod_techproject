@@ -34,4 +34,3 @@ defined('MOODLE_INTERNAL') || die();
 $label = get_string('configpreserveglobalqualifiers', 'techproject');
 $desc = get_string('configpreserveglobalqualifiers_desc', 'techproject');
 $settings->add(new admin_setting_configcheckbox('techproject/preserveglobalqualifiers', $label, $desc, 1));
-

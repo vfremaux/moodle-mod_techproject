@@ -36,7 +36,6 @@ require_once($CFG->dirroot.'/mod/techproject/backup/moodle2/backup_techproject_s
  * complete backup of the activity
  */
 class backup_techproject_activity_task extends backup_activity_task {
-
     /**
      * Define (add) particular settings this activity can have
      */

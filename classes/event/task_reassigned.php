@@ -32,7 +32,6 @@ namespace mod_techproject\event;
  * Task reassigned class.
  */
 class task_reassigned extends \core\event\base {
-
     /**
      * Create instance of event.
      *

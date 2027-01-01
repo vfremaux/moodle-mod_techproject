@@ -33,7 +33,6 @@
  * @SuppressWarnings(PHPMD.LongClassName)
  */
 class restore_techproject_activity_structure_step extends restore_activity_structure_step {
-
     /**
      * Define structure.
      * @return mixed

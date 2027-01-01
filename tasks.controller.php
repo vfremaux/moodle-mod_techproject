@@ -32,7 +32,6 @@ defined('MOODLE_INTERNAL') || die();
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 if ($work == 'dodelete') {
-
     $taskid = required_param('taskid', PARAM_INT);
     // Save record for further cleanups.
     $oldtask = $DB->get_record('techproject_task', ['id' => $taskid]);
@@ -65,7 +64,6 @@ if ($work == 'dodelete') {
     $DB->delete_records('techproject_task_dependency', $params);
     $params = ['projectid' => $project->id, 'groupid' => $currentgroupid, 'slave' => $taskid];
     $DB->delete_records('techproject_task_dependency', $params);
-
 } else if ($work == 'domarkasdone') {
     // Mark as 100% done ************************.
 
@@ -79,7 +77,6 @@ if ($work == 'dodelete') {
             $DB->update_record('techproject_task', $object);
         }
     }
-
 } else if ($work == 'recalc') {
     // Full fills a task with planned values and 100% done indicator.
     techproject_tree_propagate_down($project, 'techproject_task', 'done', 0, '~');
@@ -87,12 +84,9 @@ if ($work == 'dodelete') {
     techproject_tree_propagate_down($project, 'techproject_task', 'quoted', 0, '+');
     techproject_tree_propagate_down($project, 'techproject_task', 'used', 0, '+');
     techproject_tree_propagate_down($project, 'techproject_task', 'spent', 0, '+');
-
 } else if ($work == 'fullfill') {
-
     $ids = required_param_array('ids', PARAM_INT);
     if (is_array($ids)) {
-
         $task = $DB->get_record('techproject_task', ['id' => $anitem]);
 
         foreach ($ids as $anitem) {
@@ -105,48 +99,41 @@ if ($work == 'dodelete') {
             $DB->update_record('techproject_task', $object);
         }
     }
-
 } else if ($work == 'domove' || $work == 'docopy') {
-
     $ids = required_param_array('ids', PARAM_INT);
     $to = required_param('to', PARAM_ALPHA);
     $autobind = false;
     $bindtable = '';
 
     switch ($to) {
-        case 'requs': {
+        case 'requs':
             $table2 = 'techproject_requirement';
             $redir = 'requirement';
             break;
-        }
 
-        case 'specs': {
+        case 'specs':
             $table2 = 'techproject_specification';
             $redir = 'specification';
             break;
-        }
 
-        case 'specswb': {
+        case 'specswb':
             $table2 = 'techproject_specification';
             $redir = 'specification';
             $autobind = true;
             $bindtable = 'techproject_spec_to_task';
             break;
-        }
 
-        case 'deliv': {
+        case 'deliv':
             $table2 = 'techproject_deliverable';
             $redir = 'deliverable';
             break;
-        }
 
-        case 'delivwb': {
+        case 'delivwb':
             $table2 = 'techproject_deliverable';
             $redir = 'deliverable';
             $autobind = true;
             $bindtable = 'techproject_task_to_deliv';
             break;
-        }
     }
 
     $fields = 'description,format,abstract,projectid,groupid,ordering';
@@ -163,14 +150,10 @@ if ($work == 'dodelete') {
         $redirurl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirurl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
-
 } else if ($work == 'domarkastemplate') {
-
     $taskid = required_param('taskid', PARAM_INT);
     $SESSION->techproject->tasktemplateid = $taskid;
-
 } else if ($work == 'doapplytemplate') {
-
     $taskids = required_param('ids', PARAM_INT);
     $templateid = $SESSION->techproject->tasktemplateid;
     $ignoreroot = ! optional_param('applyroot', false, PARAM_BOOL);
@@ -181,10 +164,8 @@ if ($work == 'dodelete') {
 }
 
 if ($work == 'dodeleteitems') {
-
     $ids = required_param_array('ids', PARAM_INT);
     foreach ($ids as $anitem) {
-
         // Save record for further cleanups and propagation.
         $oldtask = $DB->get_record('techproject_task', ['id' => $anitem]);
         $childs = $DB->get_records('techproject_task', ['fatherid' => $anitem]);
@@ -235,7 +216,7 @@ if ($work == 'dodeleteitems') {
         // Must rebind child dependencies to father.
         if ($oldtask->fatherid != 0 && $childs) {
             foreach ($childs as $achild) {
-                $adependency = new StdClass;
+                $adependency = new StdClass();
                 $adependency->id        = 0;
                 $adependency->projectid = $project->id;
                 $adependency->groupid   = $currentgroupid;
@@ -249,9 +230,7 @@ if ($work == 'dodeleteitems') {
         $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
-
 } else if ($work == 'doclearall') {
-
     // Delete all related records. POWERFUL AND DANGEROUS COMMAND.
     // Deletes for the current group.
     $DB->delete_records('techproject_task', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
@@ -260,9 +239,7 @@ if ($work == 'dodeleteitems') {
     $DB->delete_records('techproject_task_dependency', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
     $event = \mod_techproject\event\task_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
-
 } else if ($work == 'doexport') {
-
     $ids = required_param_array('ids', PARAM_INT);
     $idlist = implode("','", $ids);
     $select = "
@@ -284,19 +261,13 @@ if ($work == 'dodeleteitems') {
     $viewurl = new moodle_url('/mod/techproject/view.php', ['view' => 'tasks', 'id' => $cm->id]);
     echo $OUTPUT->continue_button($viewurl);
     return;
-
 } else if ($work == 'up') {
-
     $taskid = required_param('taskid', PARAM_INT);
     techproject_tree_up($project, $currentgroupid, $taskid, 'techproject_task');
-
 } else if ($work == 'down') {
-
     $taskid = required_param('taskid', PARAM_INT);
     techproject_tree_down($project, $currentgroupid, $taskid, 'techproject_task');
-
 } else if ($work == 'left') {
-
     $taskid = required_param('taskid', PARAM_INT);
     techproject_tree_left($project, $currentgroupid, $taskid, 'techproject_task');
     techproject_tree_propagate_up('techproject_task', 'done', $taskid, '~');
@@ -304,10 +275,7 @@ if ($work == 'dodeleteitems') {
     techproject_tree_propagate_up('techproject_task', 'quoted', $taskid, '+');
     techproject_tree_propagate_up('techproject_task', 'used', $taskid, '+');
     techproject_tree_propagate_up('techproject_task', 'spent', $taskid, '+');
-
 } else if ($work == 'right') {
-
     $taskid = required_param('taskid', PARAM_INT);
     techproject_tree_right($project, $currentgroupid, $taskid, 'techproject_task');
-
 }

@@ -36,7 +36,6 @@ require_once($CFG->libdir.'/formslib.php');
  * Domain Form class.
  */
 class Domain_Form extends moodleform {
-
     /** @var mixed Domainvalue. */
     protected $domainvalue;
 

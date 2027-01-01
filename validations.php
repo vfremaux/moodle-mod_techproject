@@ -53,7 +53,7 @@ if ($work == 'new') {
             $DB->update_record('techproject_valid_session', $unclosed);
         }
     }
-    $validation = new StdClass;
+    $validation = new StdClass();
     $validation->groupid = $currentgroupid;
     $validation->projectid = $project->id;
     $validation->createdby = $USER->id;
@@ -123,7 +123,7 @@ if ($work == 'new') {
     // Second stage.
     $DB->update_record('techproject_valid_session', $validation);
 } else if ($work == 'close') {
-    $validation = new StdClass;
+    $validation = new StdClass();
     $validation->id = required_param('validid', PARAM_INT);
     $validation->dateclosed = time();
 
@@ -155,4 +155,3 @@ if (has_capability('mod/techproject:managevalidations', context_module::instance
 
     echo '</center></p>';
 }
-

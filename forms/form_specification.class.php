@@ -36,7 +36,6 @@ require_once($CFG->libdir.'/formslib.php');
  * Specification Form class.
  */
 class Specification_Form extends moodleform {
-
     /** @var mixed Mode. */
     protected $mode;
 
@@ -64,7 +63,7 @@ class Specification_Form extends moodleform {
         if ($specid) {
             $this->current = $DB->get_record('techproject_specification', ['id' => $specid]);
         } else {
-            $this->current = new StdClass;
+            $this->current = new StdClass();
             $this->current->id = 0;
         }
         parent::__construct($action);
@@ -159,10 +158,24 @@ class Specification_Form extends moodleform {
         $context = context_module::instance($this->project->cmid);
 
         $draftideditor = file_get_submitted_draft_itemid('description_editor');
-        $currenttext = file_prepare_draft_area($draftideditor, $context->id, 'mod_techproject', 'description_editor', $defaults->id,
-                                               ['subdirs' => true], $defaults->description);
-        $defaults = file_prepare_standard_editor($defaults, 'description', $this->editoroptions, $context, 'mod_techproject',
-                                                 'specificationdescription', $defaults->id);
+        $currenttext = file_prepare_draft_area(
+            $draftideditor,
+            $context->id,
+            'mod_techproject',
+            'description_editor',
+            $defaults->id,
+            ['subdirs' => true],
+            $defaults->description
+        );
+        $defaults = file_prepare_standard_editor(
+            $defaults,
+            'description',
+            $this->editoroptions,
+            $context,
+            'mod_techproject',
+            'specificationdescription',
+            $defaults->id
+        );
         $defaults->description = ['text' => $currenttext,
                                        'format' => $defaults->descriptionformat,
                                        'itemid' => $draftideditor];

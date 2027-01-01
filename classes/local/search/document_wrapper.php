@@ -48,7 +48,6 @@ require_once($CFG->dirroot.'/mod/techproject/lib.php');
  * Document wrapper class
  */
 class document_wrapper extends document_wrapper_base {
-
     /**
      * constructs a valid link to a description detail
      * @param int $instanceid
@@ -158,38 +157,33 @@ class document_wrapper extends document_wrapper_base {
         global $DB;
 
         switch ($itemtype) {
-            case 'requirement': {
+            case 'requirement':
                 $entry = $DB->get_record('techproject_requirement', ['id' => $id]);
                 $entry->author = '';
                 break;
-            }
 
-            case 'specification': {
+            case 'specification':
                 $entry = $DB->get_record('techproject_specification', ['id' => $id]);
                 $entry->author = '';
                 break;
-            }
 
-            case 'milestone': {
+            case 'milestone':
                 $entry = $DB->get_record('techproject_milestone', ['id' => $id]);
                 $entry->author = '';
                 break;
-            }
 
-            case 'deliverable': {
+            case 'deliverable':
                 $entry = $DB->get_record('techproject_deliverable', ['id' => $id]);
                 $entry->author = '';
                 break;
-            }
 
-            case 'task': {
+            case 'task':
                 $entry = $DB->get_record('techproject_task', ['id' => $id]);
                 if ($entry->assignee) {
                     $user = $DB->get_record('user', ['id' => $entry->assignee]);
                     $entry->author = $user->firstname.' '.$user->lastname;
                 }
                 break;
-            }
         }
         $techprojectcourse = $DB->get_field('techproject', 'course', ['id' => $entry->projectid]);
         $coursemodule = $DB->get_field('modules', 'id', ['name' => 'techproject']);

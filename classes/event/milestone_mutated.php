@@ -96,5 +96,4 @@ class milestone_mutated extends \core\event\base {
         $this->data['edulevel'] = self::LEVEL_PARTICIPATING;
         $this->data['objecttable'] = 'techproject';
     }
-
 }

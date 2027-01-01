@@ -35,4 +35,3 @@ defined('MOODLE_INTERNAL') || die();
 echo $pagebuffer;
 
 echo $OUTPUT->box(get_string('notimplementedyet', 'techproject'), 'center', '50%');
-

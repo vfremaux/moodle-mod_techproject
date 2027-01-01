@@ -58,9 +58,7 @@ if ($work == 'dodelete') {
     $DB->execute($query);
     $event = \mod_techproject\event\milestone_deleted::create_from_milestone($project, $context, $oldrecord, $currentgroupid);
     $event->trigger();
-
 } else if ($work == 'doclearall') {
-
     // Delete all records. POWERFUL AND DANGEROUS COMMAND.
     $DB->delete_records('techproject_milestone', ['projectid' => $project->id]);
 
@@ -89,19 +87,13 @@ if ($work == 'dodelete') {
     $DB->execute($query);
     $event = \mod_techproject\event\milestone_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
-
 } else if ($work == 'up') {
-
     $milestoneid = required_param('milestoneid', PARAM_INT);
     techproject_tree_up($project, $currentgroupid, $milestoneid, 'techproject_milestone', 0);
-
 } else if ($work == 'down') {
-
     $milestoneid = required_param('milestoneid', PARAM_INT);
     techproject_tree_down($project, $currentgroupid, $milestoneid, 'techproject_milestone', 0);
-
 } else if ($work == 'sortbydate') {
-
     $select = "projectid = ? AND groupid = ?";
     $milestones = array_values($DB->get_records_select('techproject_milestone', $select, [$project->id, $currentgroupid]));
 

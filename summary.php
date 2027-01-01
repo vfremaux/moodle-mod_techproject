@@ -120,10 +120,8 @@ $projectheading->countdeliv = count($leafdelivs);
 // Counting requirements uncovered.
 
 if (has_capability('mod/techproject:viewpreproductionentities', $context)) {
-
     if (isset($leafrequlist)) {
-
-        list($insql, $inparams) = $DB->get_in_or_equal($leafrequlist);
+        [$insql, $inparams] = $DB->get_in_or_equal($leafrequlist);
 
         $sql = "
            SELECT
@@ -153,8 +151,7 @@ if (has_capability('mod/techproject:viewpreproductionentities', $context)) {
     // Counting specs uncovered.
 
     if (isset($leafspeclist)) {
-
-        list($insql, $inparams) = $DB->get_in_or_equal($leafspeclist);
+        [$insql, $inparams] = $DB->get_in_or_equal($leafspeclist);
 
         $query = "
            SELECT

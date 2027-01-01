@@ -97,5 +97,4 @@ class task_deleted extends \core\event\base {
         $this->data['edulevel'] = self::LEVEL_TEACHING;
         $this->data['objecttable'] = 'techproject_task';
     }
-
 }

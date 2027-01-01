@@ -108,8 +108,7 @@ $linktable[3] = [];
 
 if ($object) {
     switch ($objectclass) {
-
-        case 'requirement': {
+        case 'requirement':
             $linktabletitle[0] = get_string('sublinks', 'techproject');
             $linktable[0] = techproject_detail_make_sub_table($objectclass, $object, $cm->id);
             // Getting related specifications.
@@ -136,9 +135,8 @@ if ($object) {
                 $linktable[1][] = get_string('nospecassigned', 'techproject');
             }
             break;
-        }
 
-        case 'specification': {
+        case 'specification':
             $linktabletitle[0] = get_string('sublinks', 'techproject');
             $linktable[0] = techproject_detail_make_sub_table($objectclass, $object, $cm->id);
             // Getting related requirements.
@@ -188,9 +186,8 @@ if ($object) {
                 $linktable[1][] = get_string('notaskassigned', 'techproject');
             }
             break;
-        }
 
-        case 'task': {
+        case 'task':
             $linktabletitle[0] = get_string('sublinks', 'techproject');
             $linktable[0] = techproject_detail_make_sub_table($objectclass, $object, $cm->id);
 
@@ -243,10 +240,9 @@ if ($object) {
                 $linktable[3][] = get_string('nodelivassigned', 'techproject');
             }
             break;
-        }
 
         case 'milestone':
-        case 'deliverable': {
+        case 'deliverable':
             $linktabletitle[0] = get_string('sublinks', 'techproject');
             $linktable[0] = techproject_detail_make_sub_table($objectclass, $object, $cm->id);
 
@@ -275,7 +271,6 @@ if ($object) {
                 $linktable[3][] = get_string('notaskassigned', 'techproject');
             }
             break;
-        }
     }
 } else {
     echo $OUTPUT->box(get_string('invalidobject', 'techproject'), 'center', '80%');

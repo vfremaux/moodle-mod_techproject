@@ -51,28 +51,43 @@ if ($work == 'doexport') {
 // Header editing form ********************************************************.
 
 if ($work == 'edit') {
-
     if ($mform->is_cancelled()) {
         redirect($url);
     }
 
     if ($heading = $mform->get_data()) {
-
         $abstractdraftideditor = file_get_submitted_draft_itemid('abstract_editor');
-        $heading->abstract_editor['text'] = file_save_draft_area_files($abstractdraftideditor, $context->id, 'mod_techproject',
-                                                                       'abstract', $heading->id, ['subdirs' => true],
-                                                                       $heading->abstract_editor['text']);
+        $heading->abstract_editor['text'] = file_save_draft_area_files(
+            $abstractdraftideditor,
+            $context->id,
+            'mod_techproject',
+            'abstract',
+            $heading->id,
+            ['subdirs' => true],
+            $heading->abstract_editor['text']
+        );
 
         $rationaledraftideditor = file_get_submitted_draft_itemid('rationale_editor');
-        $heading->rationale_editor['text'] = file_save_draft_area_files($rationaledraftideditor, $context->id, 'mod_techproject',
-                                                                        'rationale', $heading->id, ['subdirs' => true],
-                                                                        $heading->rationale_editor['text']);
+        $heading->rationale_editor['text'] = file_save_draft_area_files(
+            $rationaledraftideditor,
+            $context->id,
+            'mod_techproject',
+            'rationale',
+            $heading->id,
+            ['subdirs' => true],
+            $heading->rationale_editor['text']
+        );
 
         $environmentdraftideditor = file_get_submitted_draft_itemid('environment_editor');
-        $heading->environment_editor['text'] = file_save_draft_area_files($environmentdraftideditor, $context->id,
-                                                                          'mod_techproject', 'environment', $heading->id,
-                                                                          ['subdirs' => true],
-                                                                          $heading->environment_editor['text']);
+        $heading->environment_editor['text'] = file_save_draft_area_files(
+            $environmentdraftideditor,
+            $context->id,
+            'mod_techproject',
+            'environment',
+            $heading->id,
+            ['subdirs' => true],
+            $heading->environment_editor['text']
+        );
 
         $heading->id = $heading->headingid;
         $heading->projectid = $project->id;
@@ -84,12 +99,33 @@ if ($work == 'edit') {
         $heading->organisation = $heading->organisation;
         $heading->department = $heading->department;
 
-        $heading = file_postupdate_standard_editor($heading, 'abstract', $mform->editoroptions, $context, 'mod_techproject',
-                                                   'abstract', $heading->id);
-        $heading = file_postupdate_standard_editor($heading, 'rationale', $mform->editoroptions, $context, 'mod_techproject',
-                                                   'rationale', $heading->id);
-        $heading = file_postupdate_standard_editor($heading, 'environment', $mform->editoroptions, $context, 'mod_techproject',
-                                                   'environment', $heading->id);
+        $heading = file_postupdate_standard_editor(
+            $heading,
+            'abstract',
+            $mform->editoroptions,
+            $context,
+            'mod_techproject',
+            'abstract',
+            $heading->id
+        );
+        $heading = file_postupdate_standard_editor(
+            $heading,
+            'rationale',
+            $mform->editoroptions,
+            $context,
+            'mod_techproject',
+            'rationale',
+            $heading->id
+        );
+        $heading = file_postupdate_standard_editor(
+            $heading,
+            'environment',
+            $mform->editoroptions,
+            $context,
+            'mod_techproject',
+            'environment',
+            $heading->id
+        );
 
         $DB->update_record('techproject_heading', $heading);
         redirect($url);
@@ -109,7 +145,6 @@ if ($work == 'edit') {
 
     $mform->set_data($projectheading);
     $mform->display();
-
 } else {
     // Start ouptuting here.
     echo $pagebuffer;

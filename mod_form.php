@@ -55,7 +55,6 @@ require_once($CFG->dirroot.'/mod/techproject/locallib.php');
  * Mod techproject mod form class.
  */
 class mod_techproject_mod_form extends moodleform_mod {
-
     /**
      * Form definition.
      * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
@@ -184,4 +183,3 @@ class mod_techproject_mod_form extends moodleform_mod {
         return $errors;
     }
 }
-

@@ -116,16 +116,27 @@ if ($tasks = $DB->get_records_sql($sql)) {
             $params = ['code' => $atask->taskpriority, 'domain' => 'priority', 'projectid' => 0];
             $atask->priority = $DB->get_record('techproject_qualifier', $params);
         }
-        if (($viewmode == 'onlyleaves' || $viewmode == 'onlyslaves') &&
-                techproject_count_subs('techproject_task', $atask->id) != 0) {
+        if (
+            ($viewmode == 'onlyleaves' || $viewmode == 'onlyslaves') &&
+                techproject_count_subs('techproject_task', $atask->id) != 0
+        ) {
             continue;
         }
-        if ($viewmode == 'onlymasters' &&
-                $DB->count_records('techproject_task_dependency', ['slave' => $atask->id]) != 0) {
+        if (
+            $viewmode == 'onlymasters' &&
+                $DB->count_records('techproject_task_dependency', ['slave' => $atask->id]) != 0
+        ) {
             continue;
         }
-        techproject_print_single_task($atask, $project, $currentgroupid, $cm->id, count($tasks), 'HEAD',
-                                      'SHORT_WITH_ASSIGNEE_ORDERED');
+        techproject_print_single_task(
+            $atask,
+            $project,
+            $currentgroupid,
+            $cm->id,
+            count($tasks),
+            'HEAD',
+            'SHORT_WITH_ASSIGNEE_ORDERED'
+        );
     }
 }
 // Get unassigned tasks.
@@ -155,16 +166,28 @@ if ($unassignedtasks = $DB->get_records_sql($sql, [$project->id, $currentgroupid
         'techproject'
     ).' '.$OUTPUT->help_icon('unspecifiedtasks', 'techproject', false));
     foreach ($unassignedtasks as $atask) {
-        if (($viewmode == 'onlyleaves' || $viewmode == 'onlyslaves') &&
-                techproject_count_subs('techproject_task', $atask->id) != 0) {
+        if (
+            ($viewmode == 'onlyleaves' || $viewmode == 'onlyslaves') &&
+                techproject_count_subs('techproject_task', $atask->id) != 0
+        ) {
             continue;
         }
-        if (($viewmode == 'onlymasters') &&
-                $DB->count_records('techproject_task_dependency', ['slave' => $atask->id]) != 0) {
+        if (
+            ($viewmode == 'onlymasters') &&
+                $DB->count_records('techproject_task_dependency', ['slave' => $atask->id]) != 0
+        ) {
             continue;
         }
-        techproject_print_single_task($atask, $project, $currentgroupid, $cm->id, count($unassignedtasks), 'SHORT', 'dithered',
-                                      'SHORT_WITHOUT_TYPE_NOEDIT');
+        techproject_print_single_task(
+            $atask,
+            $project,
+            $currentgroupid,
+            $cm->id,
+            count($unassignedtasks),
+            'SHORT',
+            'dithered',
+            'SHORT_WITHOUT_TYPE_NOEDIT'
+        );
     }
 }
 if (($tasks || $unassignedtasks) && $USER->editmode == 'on' && has_capability('mod/techproject:changetasks', $context)) {

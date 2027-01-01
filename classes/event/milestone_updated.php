@@ -101,5 +101,4 @@ class milestone_updated extends \core\event\base {
         $this->data['edulevel'] = self::LEVEL_TEACHING;
         $this->data['objecttable'] = 'techproject_milestone';
     }
-
 }

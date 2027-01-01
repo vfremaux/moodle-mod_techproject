@@ -245,7 +245,7 @@ function techproject_notify_new_milestone(&$project, $cmid, &$milestone, $curren
         foreach ($managers as $manager) {
             techproject_complete_user($manager);
             $subject = $COURSE->shortname.' - '.get_string('notifynewmile', 'techproject');
-            email_to_user ($manager, $USER, $subject, html_to_text($message), $message);
+            email_to_user($manager, $USER, $subject, html_to_text($message), $message);
         }
     }
 }
@@ -285,7 +285,7 @@ function techproject_notify_task_unassign(&$project, &$task, $oldassigneeid, $cu
         'DONE' => $task->done,
     ], 'techproject');
     $subject = $COURSE->shortname.' - '.get_string('notifyreleasedtask', 'techproject');
-    email_to_user ($oldassignee, $owner, $subject, html_to_text($message), $message);
+    email_to_user($oldassignee, $owner, $subject, html_to_text($message), $message);
 }
 
 /**

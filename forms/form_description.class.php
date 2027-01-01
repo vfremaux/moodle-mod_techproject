@@ -37,7 +37,6 @@ require_once($CFG->libdir.'/formslib.php');
  * Description Form class.
  */
 class Description_Form extends moodleform {
-
     /** @var mixed Project. */
     protected $project;
     /** @var mixed Mode. */
@@ -114,28 +113,70 @@ class Description_Form extends moodleform {
         $context = context_module::instance($this->project->cmid);
 
         $abstractdraftideditor = file_get_submitted_draft_itemid('abstract_editor');
-        $currenttext = file_prepare_draft_area($abstractdraftideditor, $context->id, 'mod_techproject', 'abstract_editor',
-                                               $defaults->id, ['subdirs' => true], $defaults->abstract);
-        $defaults = file_prepare_standard_editor($defaults, 'abstract', $this->editoroptions, $context, 'mod_techproject',
-                                                 'abstract', $defaults->id);
+        $currenttext = file_prepare_draft_area(
+            $abstractdraftideditor,
+            $context->id,
+            'mod_techproject',
+            'abstract_editor',
+            $defaults->id,
+            ['subdirs' => true],
+            $defaults->abstract
+        );
+        $defaults = file_prepare_standard_editor(
+            $defaults,
+            'abstract',
+            $this->editoroptions,
+            $context,
+            'mod_techproject',
+            'abstract',
+            $defaults->id
+        );
         $defaults->abstract = ['text' => $currenttext,
                                     'format' => $defaults->format,
                                     'itemid' => $abstractdraftideditor];
 
         $rationaledraftideditor = file_get_submitted_draft_itemid('rationale_editor');
-        $currenttext = file_prepare_draft_area($rationaledraftideditor, $context->id, 'mod_techproject', 'rationale_editor',
-                                               $defaults->id, ['subdirs' => true], $defaults->rationale);
-        $defaults = file_prepare_standard_editor($defaults, 'rationale', $this->editoroptions, $context, 'mod_techproject',
-                                                 'rationale', $defaults->id);
+        $currenttext = file_prepare_draft_area(
+            $rationaledraftideditor,
+            $context->id,
+            'mod_techproject',
+            'rationale_editor',
+            $defaults->id,
+            ['subdirs' => true],
+            $defaults->rationale
+        );
+        $defaults = file_prepare_standard_editor(
+            $defaults,
+            'rationale',
+            $this->editoroptions,
+            $context,
+            'mod_techproject',
+            'rationale',
+            $defaults->id
+        );
         $defaults->rationale = ['text' => $currenttext,
                                      'format' => $defaults->format,
                                      'itemid' => $rationaledraftideditor];
 
         $environmentdraftideditor = file_get_submitted_draft_itemid('environment_editor');
-        $currenttext = file_prepare_draft_area($environmentdraftideditor, $context->id, 'mod_techproject', 'environment_editor',
-                                               $defaults->id, ['subdirs' => true], $defaults->environment);
-        $defaults = file_prepare_standard_editor($defaults, 'environment', $this->editoroptions, $context, 'mod_techproject',
-                                                 'environment', $defaults->id);
+        $currenttext = file_prepare_draft_area(
+            $environmentdraftideditor,
+            $context->id,
+            'mod_techproject',
+            'environment_editor',
+            $defaults->id,
+            ['subdirs' => true],
+            $defaults->environment
+        );
+        $defaults = file_prepare_standard_editor(
+            $defaults,
+            'environment',
+            $this->editoroptions,
+            $context,
+            'mod_techproject',
+            'environment',
+            $defaults->id
+        );
         $defaults->environment = ['text' => $currenttext,
                                        'format' => $defaults->format,
                                        'itemid' => $environmentdraftideditor];

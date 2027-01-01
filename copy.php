@@ -79,7 +79,6 @@ if ($work == 'docopy') {
             $DB->delete_records("techproject_$entitytable", ['projectid' => $project->id, 'groupid' => $to]);
             $select = "projectid = ? AND groupid = ?";
             if ($records = $DB->get_records_select("techproject_$entitytable", $select, [$project->id, $from])) {
-
                 // Copying each record into target recordset.
                 if ($detail) {
                     echo '<br/>';
@@ -132,7 +131,7 @@ if ($work == 'docopy') {
         global $DB;
 
         $result = 1;
-        list($insql, $params) = $DB->get_in_or_equal($recordset, SQL_PARAMS_NAMED);
+        [$insql, $params] = $DB->get_in_or_equal($recordset, SQL_PARAMS_NAMED);
         foreach (array_keys($translations) as $unfixedvalue) {
             $query = "
                 UPDATE
@@ -175,59 +174,141 @@ if ($work == 'docopy') {
         // Do fix some foreign keys.
         echo '<tr><td align="left">'.get_string('fixingforeignkeys', 'techproject').'...</td><td align="right">';
         if (array_key_exists('spec_to_req', $copied) && count(array_values(@$copied['spec_to_req']))) {
-            techproject_fix_foreign_keys($project, $atarget, 'spec_to_req', 'specid', $copied['specification'],
-                                         array_values($copied['spec_to_req']));
-            techproject_fix_foreign_keys($project, $atarget, 'spec_to_req', 'reqid', $copied['requirement'],
-                                         array_values($copied['spec_to_req']));
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'spec_to_req',
+                'specid',
+                $copied['specification'],
+                array_values($copied['spec_to_req'])
+            );
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'spec_to_req',
+                'reqid',
+                $copied['requirement'],
+                array_values($copied['spec_to_req'])
+            );
         }
         if (array_key_exists('task_to_spec', $copied) && count(array_values(@$copied['task_to_spec']))) {
-            techproject_fix_foreign_keys($project, $atarget, 'task_to_spec', 'taskid', $copied['task'],
-                                         array_values($copied['task_to_spec']));
-            techproject_fix_foreign_keys($project, $atarget, 'task_to_spec', 'specid', $copied['specification'],
-                                         array_values($copied['task_to_spec']));
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'task_to_spec',
+                'taskid',
+                $copied['task'],
+                array_values($copied['task_to_spec'])
+            );
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'task_to_spec',
+                'specid',
+                $copied['specification'],
+                array_values($copied['task_to_spec'])
+            );
         }
         if (array_key_exists('task_to_deliv', $copied) && count(array_values(@$copied['task_to_deliv']))) {
-            techproject_fix_foreign_keys($project, $atarget, 'task_to_deliv', 'taskid', $copied['task'],
-                                         array_values($copied['task_to_deliv']));
-            techproject_fix_foreign_keys($project, $atarget, 'task_to_deliv', 'delivid', $copied['deliverable'],
-                                         array_values($copied['task_to_deliv']));
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'task_to_deliv',
+                'taskid',
+                $copied['task'],
+                array_values($copied['task_to_deliv'])
+            );
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'task_to_deliv',
+                'delivid',
+                $copied['deliverable'],
+                array_values($copied['task_to_deliv'])
+            );
         }
         if (array_key_exists('task_dependency', $copied) && count(array_values(@$copied['task_dependency']))) {
-            techproject_fix_foreign_keys($project, $atarget, 'task_dependency', 'master', $copied['task'],
-                                         array_values($copied['task_dependency']));
-            techproject_fix_foreign_keys($project, $atarget, 'task_dependency', 'slave', $copied['task'],
-                                         array_values($copied['task_dependency']));
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'task_dependency',
+                'master',
+                $copied['task'],
+                array_values($copied['task_dependency'])
+            );
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'task_dependency',
+                'slave',
+                $copied['task'],
+                array_values($copied['task_dependency'])
+            );
         }
-        if (array_key_exists('milestone', $copied) &&
+        if (
+            array_key_exists('milestone', $copied) &&
                 array_key_exists('task', $copied) &&
                         count(array_values(@$copied['task'])) &&
-                                count(array_values(@$copied['milestone']))) {
-            techproject_fix_foreign_keys($project, $atarget, 'task', 'milestoneid', $copied['milestone'],
-                                         array_values($copied['task']));
+                                count(array_values(@$copied['milestone']))
+        ) {
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'task',
+                'milestoneid',
+                $copied['milestone'],
+                array_values($copied['task'])
+            );
         }
-        if (array_key_exists('milestone', $copied) &&
+        if (
+            array_key_exists('milestone', $copied) &&
                 array_key_exists('deliverable', $copied) &&
                         count(array_values(@$copied['deliverable'])) &&
-                                count(array_values(@$copied['milestone']))) {
-            techproject_fix_foreign_keys($project, $atarget, 'deliverable', 'milestoneid', $copied['milestone'],
-                                         array_values($copied['deliverable']));
+                                count(array_values(@$copied['milestone']))
+        ) {
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'deliverable',
+                'milestoneid',
+                $copied['milestone'],
+                array_values($copied['deliverable'])
+            );
         }
 
         // Fixing fatherid values.
         if (array_key_exists('specification', $copied)) {
-            techproject_fix_foreign_keys($project, $atarget, 'specification', 'fatherid',
-                                         $copied['specification'], array_values($copied['specification']));
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'specification',
+                'fatherid',
+                $copied['specification'],
+                array_values($copied['specification'])
+            );
         }
         if (array_key_exists('requirement', $copied)) {
-            techproject_fix_foreign_keys($project, $atarget, 'requirement', 'fatherid',
-                                         $copied['requirement'], array_values($copied['requirement']));
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'requirement',
+                'fatherid',
+                $copied['requirement'],
+                array_values($copied['requirement'])
+            );
         }
         if (array_key_exists('task', $copied)) {
             techproject_fix_foreign_keys($project, $atarget, 'task', 'fatherid', $copied['task'], array_values($copied['task']));
         }
         if (array_key_exists('deliverable', $copied)) {
-            techproject_fix_foreign_keys($project, $atarget, 'deliverable', 'fatherid',
-                                         $copied['deliverable'], array_values($copied['deliverable']));
+            techproject_fix_foreign_keys(
+                $project,
+                $atarget,
+                'deliverable',
+                'fatherid',
+                $copied['deliverable'],
+                array_values($copied['deliverable'])
+            );
         }
 
         // Must delete all grades in copied group.
@@ -250,7 +331,6 @@ if ($work == 'what') {
         $errormessage = get_string('cannotselfcopy', 'techproject');
         $work = 'setup';
     } else {
-
         echo '<center>';
 
         echo $OUTPUT->heading(get_string('copywhat', 'techproject'));

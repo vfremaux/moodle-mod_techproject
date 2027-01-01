@@ -37,7 +37,6 @@ $pagebuffer .= '<script type="text/javascript" src="'.$CFG->wwwroot.'/mod/techpr
 if ($work == 'add' || $work == 'update') {
     include($CFG->dirroot.'/mod/techproject/edit_milestone.php');
     // Clear all *********************************************************.
-
 } else if ($work == 'clearall') {
     echo $pagebuffer;
     echo '<center>';

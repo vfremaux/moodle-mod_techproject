@@ -60,7 +60,6 @@ $sql = "
 ";
 
 if ($tasks = $DB->get_records_sql($sql)) {
-
     echo '
         <script type="text/javascript">
         function sendgroupdata(){
@@ -117,7 +116,6 @@ if ($tasks = $DB->get_records_sql($sql)) {
     echo '</p>';
 
     echo '</form>';
-
 } else {
     echo $OUTPUT->box(get_string('notasks', 'techproject'), 'center', '70%');
 }

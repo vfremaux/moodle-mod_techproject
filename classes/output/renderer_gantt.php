@@ -37,7 +37,6 @@ require_once($CFG->dirroot.'/mod/techproject/renderer.php');
  * Gantt renderer class.
  */
 class gantt_renderer extends \mod_techproject_renderer {
-
     /**
      * Standard initialization.
      * @param int $ganttid
@@ -94,7 +93,6 @@ class gantt_renderer extends \mod_techproject_renderer {
         $tasks = $DB->get_records_select('techproject_task', $select, [$project->id, $group, $parentid], "assignee,taskstart");
         if ($tasks) {
             foreach ($tasks as $t) {
-
                 // This version computes implicit dates based on parent or on project for lead tasks.
                 if (!$t->taskstartenable && !$t->taskendenable) {
                     if ($t->fatherid == 0) {

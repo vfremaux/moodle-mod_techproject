@@ -171,12 +171,12 @@ function techproject_phase($project, $style = '') {
         deadlineenable = 1
     ";
     $dated = $DB->get_records_sql($sql, [$project->id, $currentgroupid]);
-    $adated = new StdClass;
+    $adated = new StdClass();
     $adated->id = 'projectstart';
     $adated->phasedate = $project->projectstart;
     $adated->ordering = 0;
     $dated[] = $adated;
-    $adated = new StdClass;
+    $adated = new StdClass();
     $adated->id = 'projectend';
     $adated->phasedate = $project->projectend;
     $adated->ordering = count($dated) + 1;
@@ -326,10 +326,26 @@ function techproject_print_single_specification($specification, $project, $group
 
     // Assigned tasks by subspecs count.
     $speclist = str_replace(",", "','", techproject_get_subtree_list('techproject_specification', $specification->id));
-    $taskcount = techproject_print_entitycount('techproject_specification', 'techproject_task_to_spec', $project->id, $group,
-                                               'spec', 'task', $specification->id, $speclist);
-    $reqcount = techproject_print_entitycount('techproject_specification', 'techproject_spec_to_req', $project->id, $group,
-                                              'spec', 'req', $specification->id, $speclist);
+    $taskcount = techproject_print_entitycount(
+        'techproject_specification',
+        'techproject_task_to_spec',
+        $project->id,
+        $group,
+        'spec',
+        'task',
+        $specification->id,
+        $speclist
+    );
+    $reqcount = techproject_print_entitycount(
+        'techproject_specification',
+        'techproject_spec_to_req',
+        $project->id,
+        $group,
+        'spec',
+        'req',
+        $specification->id,
+        $speclist
+    );
 
     // Completion count.
     $sql = "
@@ -392,8 +408,14 @@ function techproject_print_single_specification($specification, $project, $group
     $severity = "<span class=\"scale{$severityoption->id}\" title=\"{$severityoption->label}\">{$severityoption->label}</span>";
     $innertable->data[] = [get_string('severity', 'techproject'), $severity];
     $parms = techproject_print_project_table($innertable, true);
-    $description = file_rewrite_pluginfile_urls($specification->description, 'pluginfile.php', $context->id, 'mod_techproject',
-                                                'specificationdescription', $specification->id);
+    $description = file_rewrite_pluginfile_urls(
+        $specification->description,
+        'pluginfile.php',
+        $context->id,
+        'mod_techproject',
+        'specificationdescription',
+        $specification->id
+    );
 
     if (!$fullsingle || $fullsingle === 'HEAD') {
         $initialdisplay = 'none';
@@ -448,7 +470,7 @@ function techproject_print_single_specification($specification, $project, $group
         $link[] = '<a href="'.$templateurl.'#node'.$specification->id.'">'.$pix.'</a>';
 
         techproject_add_entity_tree_controls($cmid, 'specification', 'spec', $specification, $setsize, $link);
-        $table->data[] = [$indent.implode (' ', $link)];
+        $table->data[] = [$indent.implode(' ', $link)];
         $table->rowclass[] = 'controls';
     }
 
@@ -595,8 +617,16 @@ function techproject_print_single_requirement($requirement, $project, $group, $c
 
     // Assigned by subrequs count.
     $reqlist = str_replace(",", "','", techproject_get_subtree_list('techproject_requirement', $requirement->id));
-    $speccount = techproject_print_entitycount('techproject_requirement', 'techproject_spec_to_req', $project->id, $group,
-                                               'req', 'spec', $requirement->id, $reqlist);
+    $speccount = techproject_print_entitycount(
+        'techproject_requirement',
+        'techproject_spec_to_req',
+        $project->id,
+        $group,
+        'req',
+        'spec',
+        $requirement->id,
+        $reqlist
+    );
     $checkbox = ($canedit) ? '<input type="checkbox" id="sel'.$requirement->id.'" name="ids[]" '
         .'value="'.$requirement->id.'" /> ' : '';
 
@@ -642,8 +672,14 @@ function techproject_print_single_requirement($requirement, $project, $group, $c
     $strength = "<span class=\"scale{$strengthoption->id}\" title=\"{$strengthoption->label}\">{$strengthoption->label}</span>";
     $innertable->data[] = [get_string('strength', 'techproject'), $strength];
     $parms = techproject_print_project_table($innertable, true);
-    $description = file_rewrite_pluginfile_urls($requirement->description, 'pluginfile.php', $context->id, 'mod_techproject',
-                                                'requirementdescription', $requirement->id);
+    $description = file_rewrite_pluginfile_urls(
+        $requirement->description,
+        'pluginfile.php',
+        $context->id,
+        'mod_techproject',
+        'requirementdescription',
+        $requirement->id
+    );
 
     if (!$fullsingle || $fullsingle === 'HEAD') {
         $initialdisplay = 'none';
@@ -839,10 +875,24 @@ function techproject_print_single_task($task, $project, $group, $cmid, $setsize,
     $tasklevel = count(explode('.', $numtask)) - 1;
     $indent = (!$fullsingle) ? str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;', $tasklevel) : '';
 
-    $taskcount = techproject_print_entitycount('techproject_task', 'techproject_task_to_spec', $project->id, $group,
-                                               'task', 'spec', $task->id);
-    $delivcount = techproject_print_entitycount('techproject_task', 'techproject_task_to_deliv', $project->id, $group,
-                                                'task', 'deliv', $task->id);
+    $taskcount = techproject_print_entitycount(
+        'techproject_task',
+        'techproject_task_to_spec',
+        $project->id,
+        $group,
+        'task',
+        'spec',
+        $task->id
+    );
+    $delivcount = techproject_print_entitycount(
+        'techproject_task',
+        'techproject_task_to_deliv',
+        $project->id,
+        $group,
+        'task',
+        'deliv',
+        $task->id
+    );
     $checkbox = ($canedit) ? '<input type="checkbox" id="sel'.$task->id.'" name="ids[]" value="'.$task->id.'" /> ' : '';
 
     $over = ($task->planned && $task->planned < $task->used) ? floor((($task->used - $task->planned) / $task->planned) * 60) : 0;
@@ -945,8 +995,14 @@ function techproject_print_single_task($task, $project, $group, $cmid, $setsize,
     $innertable->data[] = [get_string('mastertasks', 'techproject'), $hasmasters];
     $innertable->data[] = [get_string('slavetasks', 'techproject'), $hasslaves];
     $parms = techproject_print_project_table($innertable, true);
-    $description = file_rewrite_pluginfile_urls($task->description, 'pluginfile.php', $context->id, 'mod_techproject',
-                                                'taskdescription', $task->id);
+    $description = file_rewrite_pluginfile_urls(
+        $task->description,
+        'pluginfile.php',
+        $context->id,
+        'mod_techproject',
+        'taskdescription',
+        $task->id
+    );
 
     if (!$fullsingle || $fullsingle === 'HEAD') {
         $initialdisplay = 'none';
@@ -1034,7 +1090,7 @@ function techproject_print_milestones($project, $group, $numstage, $cmid) {
     $canedit = $USER->editmode == 'on' && has_capability('mod/techproject:changemiles', $context);
 
     $select = "projectid = ? AND groupid = ? ";
-    if ($milestones = $DB->get_records_select('techproject_milestone', $select, [$project->id, $group], 'ordering ASC' )) {
+    if ($milestones = $DB->get_records_select('techproject_milestone', $select, [$project->id, $group], 'ordering ASC')) {
         $i = 1;
         foreach ($milestones as $milestone) {
             echo '<div class="entitynode nodelevel0">';
@@ -1142,8 +1198,14 @@ function techproject_print_milestones($project, $group, $numstage, $cmid) {
             $row .= '</tr>';
             $rows[] = $row;
 
-            $description = file_rewrite_pluginfile_urls($milestone->description, 'pluginfile.php', $context->id, 'mod_techproject',
-                                                        'milestonedescription', $milestone->id);
+            $description = file_rewrite_pluginfile_urls(
+                $milestone->description,
+                'pluginfile.php',
+                $context->id,
+                'mod_techproject',
+                'milestonedescription',
+                $milestone->id
+            );
             $row = '<tr>';
             $row .= '<td class="projectdata description" valign="top" colspan="2">';
             $row .= format_string(format_text($description, $milestone->descriptionformat));
@@ -1349,8 +1411,15 @@ function techproject_print_single_deliverable($deliverable, $project, $group, $c
     $pix = $OUTPUT->pix_icon("p/{$milestonepix}", @$deliverable->milestoneabstract, 'techproject');
     $milestone = ($deliverable->milestoneid) ? $pix : '';
 
-    $taskcount = techproject_print_entitycount('techproject_deliverable', 'techproject_task_to_deliv', $project->id, $group, 'deliv',
-                                               'task', $deliverable->id);
+    $taskcount = techproject_print_entitycount(
+        'techproject_deliverable',
+        'techproject_task_to_deliv',
+        $project->id,
+        $group,
+        'deliv',
+        'task',
+        $deliverable->id
+    );
     $checkbox = ($canedit) ? '<input type="checkbox" name="ids[]" value="'.$deliverable->id.'" />' : '';
 
     if (!$fullsingle) {
@@ -1365,8 +1434,14 @@ function techproject_print_single_deliverable($deliverable, $project, $group, $c
         $files = $fs->get_area_files($context->id, 'mod_techproject', 'deliverable', $deliverable->id, false);
         if ($files) {
             $storedfile = array_pop($files);
-            $localfileurl = moodle_url::make_pluginfile_url($context->id, 'mod_techproject', 'deliverable', $deliverable->id,
-                                                            $storedfile->get_filepath(), $storedfile->get_filename());
+            $localfileurl = moodle_url::make_pluginfile_url(
+                $context->id,
+                'mod_techproject',
+                'deliverable',
+                $deliverable->id,
+                $storedfile->get_filepath(),
+                $storedfile->get_filename()
+            );
             $abstract = '<a href="'.$localfileurl.'" target="_blank">'.$deliverable->abstract.'</a>';
         } else {
             $abstract = format_string($deliverable->abstract);
@@ -1402,8 +1477,14 @@ function techproject_print_single_deliverable($deliverable, $project, $group, $c
     $innertable->data[] = [get_string('status', 'techproject'), $statusoption->label];
     $innertable->data[] = [get_string('fromtasks', 'techproject'), $taskcount];
     $parms = techproject_print_project_table($innertable, true);
-    $description = file_rewrite_pluginfile_urls($deliverable->description, 'pluginfile.php', $context->id, 'mod_techproject',
-                                                'deliverabledescription', $deliverable->id);
+    $description = file_rewrite_pluginfile_urls(
+        $deliverable->description,
+        'pluginfile.php',
+        $context->id,
+        'mod_techproject',
+        'deliverabledescription',
+        $deliverable->id
+    );
 
     if (!$fullsingle || $fullsingle === 'HEAD') {
         $initialdisplay = 'none';
@@ -1448,7 +1529,7 @@ function techproject_print_single_deliverable($deliverable, $project, $group, $c
         $link[] = '<a href="'.$deleteurl.'">'.$pix.'</a>';
 
         techproject_add_entity_tree_controls($cmid, 'deliverable', 'deliv', $deliverable, $setsize, $link);
-        $table->data[] = [$indent.implode (' ' , $link)];
+        $table->data[] = [$indent.implode(' ', $link)];
         $table->rowclass[] = 'controls';
     }
 
@@ -1470,7 +1551,7 @@ function techproject_print_heading(&$project, $group) {
 
     // If missing create one.
     if (!$projectheading) {
-        $projectheading = new StdClass;
+        $projectheading = new StdClass();
         $projectheading->id = 0;
         $projectheading->projectid = $project->id;
         $projectheading->groupid = $group;
@@ -1796,7 +1877,6 @@ function techproject_print_project_table($table, $return = false) {
         $countcols = count($table->head);
         $output .= '<tr>';
         foreach ($table->head as $key => $heading) {
-
             if (!isset($size[$key])) {
                 $size[$key] = '';
             }
@@ -2287,7 +2367,6 @@ function techproject_get_domain($domain, $id, $how = false, $scope = 0, $sortby 
     global $DB;
 
     if (empty($id)) {
-
         // Internationalize if needed (for array walks).
         if (!function_exists('format_string_walk')) {
             /**
@@ -2302,13 +2381,15 @@ function techproject_get_domain($domain, $id, $how = false, $scope = 0, $sortby 
 
         if ($how == 'menu') {
             $select = " projectid = ? AND domain = ? ";
-            if ($records = $DB->get_records_select_menu(
-                'techproject_qualifier',
-                $select,
-                [$scope, $domain],
-                $sortby,
-                'id, label'
-            )) {
+            if (
+                $records = $DB->get_records_select_menu(
+                    'techproject_qualifier',
+                    $select,
+                    [$scope, $domain],
+                    $sortby,
+                    'id, label'
+                )
+            ) {
                 array_walk($records, 'format_string_walk');
                 return $records;
             } else {
@@ -2452,8 +2533,15 @@ function techproject_print_validations($project, $groupid, $fatherid, $cmid) {
  * @param fullsingle true if prints a single isolated element
  * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
-function techproject_print_single_entity_validation(&$validationsessions, &$entity, &$project, $group, $cmid,
-                                                    $countentities, $entityname) {
+function techproject_print_single_entity_validation(
+    &$validationsessions,
+    &$entity,
+    &$project,
+    $group,
+    $cmid,
+    $countentities,
+    $entityname
+) {
     global $USER, $DB, $OUTPUT;
 
     static $classswitch = 'even';
@@ -2639,21 +2727,18 @@ function milestone_check_constraints($project, $milestone) {
     global $DB;
 
     $control = null;
-    switch($project->timeunit) {
-        case HOURS: {
+    switch ($project->timeunit) {
+        case HOURS:
             $plannedtime = 3600;
             break;
-        }
 
-        case HALFDAY: {
+        case HALFDAY:
             $plannedtime = 3600 * 12;
             break;
-        }
 
-        case DAY: {
+        case DAY:
             $plannedtime = 3600 * 24;
             break;
-        }
 
         default:
             $plannedtime = 0;
@@ -2697,21 +2782,18 @@ function task_check_constraints($project, $task) {
     global $DB;
 
     $control = null;
-    switch($project->timeunit) {
-        case HOURS: {
+    switch ($project->timeunit) {
+        case HOURS:
             $plannedtime = 3600;
             break;
-        }
 
-        case HALFDAY: {
+        case HALFDAY:
             $plannedtime = 3600 * 12;
             break;
-        }
 
-        case DAY: {
+        case DAY:
             $plannedtime = 3600 * 24;
             break;
-        }
         default:
             $plannedtime = 0;
     }
@@ -2730,11 +2812,9 @@ function task_check_constraints($project, $task) {
                 'techproject'
             ).'<br/>'.userdate($milestone->deadline);
         }
-
     } else if ($task->taskstartenable && ($task->taskstart + $plannedtime > $project->projectend)) {
         // Task too late (absolute).
         $control['taskstartdate'] = get_string('tasktoolate', 'techproject').'<br/>'.userdate($project->projectend);
-
     } else if ($task->taskendenable && $task->milestoneid) {
         // Checking too late end.
         $milestone = $DB->get_record('techproject_milestone', ['projectid' => $project->id, 'id' => $task->milestoneid]);
@@ -2747,7 +2827,6 @@ function task_check_constraints($project, $task) {
     } else if ($task->taskendenable && $task->taskend > $project->projectend) {
         // Checking too late end.
         $control['taskenddate'] = get_string('taskfinishestoolate', 'techproject').'<br/>'.userdate($project->projectend);
-
     } else if ($task->taskendenable && $task->taskstartenable && $task->taskend <= $task->taskstart) {
         // Checking switched end and start.
         $control['taskenddate'] = get_string('taskfinishesbeforeitstarts', 'techproject');
@@ -2819,10 +2898,8 @@ function techproject_print_localfile($deliverable, $cmid, $type = null, $align =
                 $output .= '<a href="'.$path.'">'.$iconimage.'</a> ';
                 $output .= '<a href="'.$path.'">'.s($filename).'</a>';
                 $output .= '<br />';
-
             } else if ($type == 'text') {
                 $output .= "$strattachment ".s($filename).":\n$path\n";
-
             } else {
                 if (in_array($mimetype, ['image/gif', 'image/jpeg', 'image/png'])) {
                     // Image attachments don't get printed as links.

@@ -37,7 +37,6 @@ require_once($CFG->libdir.'/formslib.php');
  * Import Form class.
  */
 class Import_Form extends moodleform {
-
     /** @var array Fileoptions. */
     protected $fileoptions;
 
@@ -74,7 +73,6 @@ class Import_Form extends moodleform {
         $mform->addHelpButton('entityfile', 'importdata', 'techproject');
 
         if (has_capability('mod/techproject:manage', $this->_customdata['context'])) {
-
             $mform->addElement('header', 'exporthdr', get_string('exports', 'techproject'));
 
             $group[] = $mform->createElement('filepicker', 'xslfile', get_string('xslfile', 'techproject'), $this->fileoptions);
@@ -85,7 +83,6 @@ class Import_Form extends moodleform {
             $group[] = $mform->createElement('filepicker', 'cssfile', get_string('cssfile', 'techproject'), $this->fileoptions);
             $group[] = $mform->createElement('advcheckbox', 'clearcssfile', '', get_string('clearcustomcsssheet', 'techproject'));
             $mform->addGroup($group, 'xslfilegroup', get_string('loadcustomcsssheet', 'techproject'), [' '], false);
-
         }
 
         $mform->addElement('submit', 'doexportall', get_string('exportallforcurrentgroup', 'techproject'));

@@ -169,7 +169,7 @@ function techproject_tree_updateordering($id, $table, $istree) {
     if ($nextsubs = $DB->get_records_sql($sql)) {
         $ordering = $res->ordering + 1;
         foreach ($nextsubs as $asub) {
-            $object = new StdClass;
+            $object = new StdClass();
             $object->id = $asub->id;
             $object->ordering = $ordering;
             $DB->update_record($table, $object);
@@ -239,13 +239,13 @@ function techproject_tree_down(&$project, $group, $id, $table, $istree = 1) {
         $select = " projectid = ? AND groupid = ? AND ordering = ? $treeclause";
         if ($resid = $DB->get_field_select($table, 'id', $select, [$project->id, $group, $newordering])) {
             // Swapping.
-            $object = new StdClass;
+            $object = new StdClass();
             $object->id = $resid;
             $object->ordering = $res->ordering;
             $DB->update_record("$table", $object);
         }
 
-        $object = new StdClass;
+        $object = new StdClass();
         $object->id = $id;
         $object->ordering = $newordering;
         $DB->update_record("$table", $object);
@@ -401,7 +401,7 @@ function techproject_tree_right(&$project, $group, $id, $table) {
     // Get the acualized ordering.
     $ordering = $DB->get_field($table, 'ordering', ['id' => $id]);
 
-    if ( 1 < $ordering ) {
+    if (1 < $ordering) {
         $orderingbis = $ordering - 1;
 
         $sql = "
@@ -448,7 +448,7 @@ function techproject_tree_right(&$project, $group, $id, $table) {
         $newordering = $maxordering + 1;
 
         // Assigning father's id.
-        $object = new StdClass;
+        $object = new StdClass();
         $object->id = $id;
         $object->fatherid = $newfatherid;
         $object->ordering = $newordering;
@@ -612,15 +612,13 @@ function techproject_tree_propagate_up($table, $field, $id, $function = '~', $by
         if ($res = $DB->get_records_menu($table, ['fatherid' => $fatherid], 'id', "id,$field")) {
             // Calculate mathematic mean.
             switch ($function) {
-                case '~': {
+                case '~':
                     $fieldvalue = round(array_sum(array_values($res)) / count(array_keys($res)));
                     break;
-                }
 
-                case '+': {
+                case '+':
                     $fieldvalue = round(array_sum(array_values($res)));
                     break;
-                }
             }
             // Make a "father object".
             $thefather = new StdClass();
@@ -657,15 +655,13 @@ function techproject_tree_propagate_down(&$project, $table, $field, $fatherid = 
             $select = " fatherid = ? AND projectid = ? ";
             $res = $DB->get_records_select_menu($table, $select, [$fatherid, $project->id], 'id', "id, $field");
             switch ($function) {
-                case '~': {
+                case '~':
                     $fieldvalue = round(array_sum(array_values($res)) / count(array_keys($res)));
                     break;
-                }
 
-                case '+': {
+                case '+':
                     $fieldvalue = round(array_sum(array_values($res)));
                     break;
-                }
             }
             $object = new StdClass();
             $object->id = $fatherid;
@@ -715,8 +711,14 @@ function techproject_tree_get_upper_branch($table, $id, $includestart = false, $
  * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
-function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'description,descriptionformat,abstract,projectid,groupid,ordering',
-                                   $autobind = false, $bindtable = '') {
+function techproject_tree_copy_set(
+    $set,
+    $fromtable,
+    $totable,
+    $fields = 'description,descriptionformat,abstract,projectid,groupid,ordering',
+    $autobind = false,
+    $bindtable = ''
+) {
     global $DB, $USER;
 
     if (count($set) == 0) {
@@ -812,7 +814,7 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
             $insertid = $DB->insert_record($table, $insertedobject);
             if ($autobind) {
                 switch ($bindtable) {
-                    case 'techproject_spec_to_req': {
+                    case 'techproject_spec_to_req':
                         if ($table == 'techproject_specification') {
                             $t1 = 'reqid';
                             $t2 = 'specid';
@@ -821,9 +823,8 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
                             $t2 = 'reqid';
                         }
                         break;
-                    }
 
-                    case 'techproject_task_to_spec': {
+                    case 'techproject_task_to_spec':
                         if ($table == 'techproject_specification') {
                             $t1 = 'taskid';
                             $t2 = 'specid';
@@ -832,9 +833,8 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
                             $t2 = 'taskid';
                         }
                         break;
-                    }
 
-                    case 'techproject_task_to_deliv': {
+                    case 'techproject_task_to_deliv':
                         if ($table == 'techproject_deliverable') {
                             $t1 = 'taskid';
                             $t2 = 'delivid';
@@ -843,7 +843,6 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
                             $t2 = 'taskid';
                         }
                         break;
-                    }
                 }
                 $bind = new StdClass();
                 $bind->projectid = $projectid;
@@ -892,7 +891,6 @@ function techproject_tree_copy_set($set, $fromtable, $totable, $fields = 'descri
     }
 
     insert_tree($currentprojectid, $currentgroupid, $totable, $items, $autobind, $bindtable);
-
 }
 
 /**

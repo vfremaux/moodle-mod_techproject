@@ -39,7 +39,7 @@ if (!has_capability('mod/techproject:manage', $context)) {
 }
 
 if ($work == 'update') {
-    $criterion = new StdClass;
+    $criterion = new StdClass();
     $criterion->id = required_param('itemid', PARAM_INT);
     $criterion->projectid = $project->id;
     $criterion->criterion = required_param('criterion', PARAM_ALPHANUM);
@@ -52,7 +52,7 @@ if ($work == 'update') {
         $DB->insert_record('techproject_criterion', $criterion);
     }
 } else if ($work == 'doconfirmdelete') {
-    $criterion = new StdClass;
+    $criterion = new StdClass();
     $criterion->id = required_param('item', PARAM_INT);
     $criterion->isfree = optional_param('isfree', 0, PARAM_INT);
     if ($DB->get_record('techproject_criterion', ['id' => $criterion->id])) {
@@ -62,7 +62,7 @@ if ($work == 'update') {
     }
 }
 if ($work == 'dodelete') {
-    $criterion = new StdClass;
+    $criterion = new StdClass();
     $criterion->id = required_param('item', PARAM_INT);
     $criterion->isfree = optional_param('isfree', 0, PARAM_INT);
     echo $OUTPUT->heading(get_string('confirmdeletecriteria', 'techproject'));
@@ -74,7 +74,6 @@ if ($work == 'dodelete') {
     echo '</center>';
 
     // Criteria update form ***************************************************.
-
 } else {
     $freecriteriaset = $DB->get_records_select('techproject_criterion', "projectid = {$project->id} AND isfree = 1");
     $criteriaset = $DB->get_records_select('techproject_criterion', "projectid = {$project->id} AND isfree = 0");
@@ -106,4 +105,3 @@ if ($work == 'dodelete') {
     echo '</table>';
     echo '</center>';
 }
-

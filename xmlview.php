@@ -83,7 +83,7 @@ if (!$groupmode = groups_get_activity_groupmode($cm)) {
     } else {
         // For normal users, change current group.
         $currentgroupid = 0 + groups_get_course_group($course, true);
-        if (!groups_is_member($currentgroupid , $USER->id) && !is_siteadmin()) {
+        if (!groups_is_member($currentgroupid, $USER->id) && !is_siteadmin()) {
             $USER->editmode = "off";
         }
     }

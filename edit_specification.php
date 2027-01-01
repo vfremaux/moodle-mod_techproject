@@ -55,10 +55,24 @@ if ($data = $mform->get_data()) {
 
     // Editors pre save processing.
     $draftideditor = file_get_submitted_draft_itemid('description_editor');
-    $data->description = file_save_draft_area_files($draftideditor, $context->id, 'mod_techproject', 'specificationdescription',
-                                                    $data->id, ['subdirs' => true], $data->description);
-    $data = file_postupdate_standard_editor($data, 'description', $mform->editoroptions, $context, 'mod_techproject',
-                                            'specificationdescription', $data->id);
+    $data->description = file_save_draft_area_files(
+        $draftideditor,
+        $context->id,
+        'mod_techproject',
+        'specificationdescription',
+        $data->id,
+        ['subdirs' => true],
+        $data->description
+    );
+    $data = file_postupdate_standard_editor(
+        $data,
+        'description',
+        $mform->editoroptions,
+        $context,
+        'mod_techproject',
+        'specificationdescription',
+        $data->id
+    );
 
     if ($data->specid) {
         $data->id = $data->specid; // Id is course module id.
@@ -77,7 +91,7 @@ if ($data = $mform->get_data()) {
             $DB->delete_records('techproject_spec_to_req', $params);
             // Stores new mapping.
             foreach ($data->spectoreq as $arequ) {
-                $amap = new StdClass;
+                $amap = new StdClass();
                 $amap->id = 0;
                 $amap->projectid = $project->id;
                 $amap->groupid = $currentgroupid;

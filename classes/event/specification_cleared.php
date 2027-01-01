@@ -94,5 +94,4 @@ class specification_cleared extends \core\event\base {
         $this->data['edulevel'] = self::LEVEL_PARTICIPATING;
         $this->data['objecttable'] = 'techproject_specification';
     }
-
 }

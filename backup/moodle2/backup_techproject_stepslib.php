@@ -33,7 +33,6 @@
  * @SuppressWarnings(PHPMD.LongClassName)
  */
 class backup_techproject_activity_structure_step extends backup_activity_structure_step {
-
     /**
      * Define structure.
      * @return mixed
@@ -207,7 +206,6 @@ class backup_techproject_activity_structure_step extends backup_activity_structu
                     projectid = 0
             ";
             $qualifier->set_source_sql($sql, ['projectid' => backup::VAR_ACTIVITYID]);
-
         } else {
             $qualifier->set_source_table('techproject_qualifier', ['projectid' => ['sqlparam' => 0]]);
         }

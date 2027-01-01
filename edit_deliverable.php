@@ -56,13 +56,33 @@ if ($data = $mform->get_data()) {
 
     // Editors pre save processing.
     $draftideditor = file_get_submitted_draft_itemid('description_editor');
-    $data->description = file_save_draft_area_files($draftideditor, $context->id, 'mod_techproject',
-                                                    'deliverabledescription', $data->id, ['subdirs' => true],
-                                                    $data->description);
-    $data = file_postupdate_standard_editor($data, 'description', $mform->editoroptions, $context, 'mod_techproject',
-                                            'deliverabledescription', $data->id);
-    $data = file_postupdate_standard_filemanager($data, 'localfile', $mform->attachmentoptions, $context, 'mod_techproject',
-                                                 'deliverablelocalfile', $data->id);
+    $data->description = file_save_draft_area_files(
+        $draftideditor,
+        $context->id,
+        'mod_techproject',
+        'deliverabledescription',
+        $data->id,
+        ['subdirs' => true],
+        $data->description
+    );
+    $data = file_postupdate_standard_editor(
+        $data,
+        'description',
+        $mform->editoroptions,
+        $context,
+        'mod_techproject',
+        'deliverabledescription',
+        $data->id
+    );
+    $data = file_postupdate_standard_filemanager(
+        $data,
+        'localfile',
+        $mform->attachmentoptions,
+        $context,
+        'mod_techproject',
+        'deliverablelocalfile',
+        $data->id
+    );
 
     if ($data->delivid) {
         $data->id = $data->delivid; // Id is course module id.
@@ -87,8 +107,13 @@ if ($data = $mform->get_data()) {
         }
     } else {
         $data->created = time();
-        $data->ordering = techproject_tree_get_max_ordering($project->id, $currentgroupid, 'techproject_deliverable',
-                                                            true, $data->fatherid) + 1;
+        $data->ordering = techproject_tree_get_max_ordering(
+            $project->id,
+            $currentgroupid,
+            'techproject_deliverable',
+            true,
+            $data->fatherid
+        ) + 1;
         unset($data->id); // Id is course module id.
         $data->id = $DB->insert_record('techproject_deliverable', $data);
         $event = \mod_techproject\event\deliverable_created::create_from_deliverable($project, $context, $data, $currentgroupid);

@@ -46,32 +46,28 @@ if ($work == 'dodelete') {
     $bindtable = '';
 
     switch ($to) {
-        case 'specs' : {
+        case 'specs':
             $table2 = 'techproject_specification';
             $redir = 'specification';
             $autobind = false;
             break;
-        }
 
-        case 'specswb': {
+        case 'specswb':
             $table2 = 'techproject_specification';
             $redir = 'specification';
             $autobind = true;
             $bindtable = 'techproject_spec_to_req';
             break;
-        }
 
-        case 'tasks': {
+        case 'tasks':
             $table2 = 'techproject_task';
             $redir = 'task';
             break;
-        }
 
-        case 'deliv': {
+        case 'deliv':
             $table2 = 'techproject_deliverable';
             $redir = 'deliverable';
             break;
-        }
 
         default:
             throw new moodle_exception(
@@ -105,7 +101,6 @@ if ($work == 'dodeleteitems') {
     $ids = required_param_array('ids', PARAM_INT);
 
     foreach ($ids as $anitem) {
-
         // Save record for further cleanups and propagation.
         $oldrecord = $DB->get_record('techproject_requirement', ['id' => $anitem]);
         $childs = $DB->get_records('techproject_requirement', ['fatherid' => $anitem]);
@@ -140,17 +135,13 @@ if ($work == 'dodeleteitems') {
         $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
-
 } else if ($work == 'doclearall') {
-
     // Delete all records. POWERFUL AND DANGEROUS COMMAND.
     $DB->delete_records('techproject_requirement', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
     $DB->delete_records('techproject_spec_to_req', ['projectid' => $project->id, 'groupid' => $currentgroupid]);
     $event = \mod_techproject\event\requirement_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
-
 } else if ($work == 'doexport') {
-
     $ids = required_param_array('ids', PARAM_INT);
     $idlist = implode("','", $ids);
     $select = "
@@ -171,25 +162,16 @@ if ($work == 'dodeleteitems') {
 
     echo $OUTPUT->continue_button(new moodle_url('/mod/techproject/view.php', ['view' => 'requirements', 'id' => $cm->id]));
     return;
-
 } else if ($work == 'up') {
-
     $requid = required_param('requid', PARAM_INT);
     techproject_tree_up($project, $currentgroupid, $requid, 'techproject_requirement');
-
 } else if ($work == 'down') {
-
     $requid = required_param('requid', PARAM_INT);
     techproject_tree_down($project, $currentgroupid, $requid, 'techproject_requirement');
-
 } else if ($work == 'left') {
-
     $requid = required_param('requid', PARAM_INT);
     techproject_tree_left($project, $currentgroupid, $requid, 'techproject_requirement');
-
 } else if ($work == 'right') {
-
     $requid = required_param('requid', PARAM_INT);
     techproject_tree_right($project, $currentgroupid, $requid, 'techproject_requirement');
-
 }

@@ -34,46 +34,44 @@ defined('MOODLE_INTERNAL') || die();
 // Controller.
 
 if ($work == 'dodelete') {
-
     $delivid = required_param('delivid', PARAM_INT);
     $oldrecord = $DB->get_record('techproject_deliverable', ['id' => $delivid]);
     techproject_tree_delete($delivid, 'techproject_deliverable');
     $event = \mod_techproject\event\deliverable_deleted::create_from_deliverable($project, $context, $oldrecord, $currentgroupid);
     $event->trigger();
-
 } else if ($work == 'domove' || $work == 'docopy') {
-
     $ids = required_param_array('ids', PARAM_INT);
     $to = required_param('to', PARAM_ALPHA);
 
     switch ($to) {
-        case 'requs': {
+        case 'requs':
             $table2 = 'techproject_requirement';
             $redir = 'requirement';
             break;
-        }
 
-        case 'specs': {
+        case 'specs':
             $table2 = 'techproject_specification';
             $redir = 'specification';
             break;
-        }
 
-        case 'tasks': {
+        case 'tasks':
             $table2 = 'techproject_task';
             $redir = 'task';
             break;
-        }
 
-        case 'deliv': {
+        case 'deliv':
             $table2 = 'techproject_deliverable';
             $redir = 'deliverable';
             break;
-        }
     }
     techproject_tree_copy_set($ids, 'techproject_deliverable', $table2);
-    $event = \mod_techproject\event\deliverable_mutated::create_from_deliverable($project, $context, $olddeliverable,
-                                                                                 $currentgroupid, $redir);
+    $event = \mod_techproject\event\deliverable_mutated::create_from_deliverable(
+        $project,
+        $context,
+        $olddeliverable,
+        $currentgroupid,
+        $redir
+    );
     $event->trigger();
 
     if ($work == 'domove') {
@@ -87,7 +85,6 @@ if ($work == 'dodelete') {
 }
 
 if ($work == 'dodeleteitems') {
-
     $ids = required_param_array('ids', PARAM_INT);
 
     foreach ($ids as $anitem) {
@@ -119,16 +116,12 @@ if ($work == 'dodeleteitems') {
         $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
-
 } else if ($work == 'doclearall') {
-
     // Delete all records. POWERFUL AND DANGEROUS COMMAND.
     $DB->delete_records('techproject_deliverable', ['projectid' => $project->id]);
     $event = \mod_techproject\event\deliverable_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
-
 } else if ($work == 'doexport') {
-
     $ids = required_param_array('ids', PARAM_INT);
     $idlist = implode("','", $ids);
 
@@ -150,7 +143,6 @@ if ($work == 'dodeleteitems') {
     $viewurl = new moodle_url('/mod/techproject/view.php', ['view' => 'deliverables', 'id' => $cm->id]);
     echo $OUTPUT->continue_button($viewurl);
     return;
-
 } else if ($work == 'up') {
     $delivid = required_param('delivid', PARAM_INT);
     techproject_tree_up($project, $currentgroupid, $delivid, 'techproject_deliverable');
@@ -164,4 +156,3 @@ if ($work == 'dodeleteitems') {
     $delivid = required_param('delivid', PARAM_INT);
     techproject_tree_right($project, $currentgroupid, $delivid, 'techproject_deliverable');
 }
-

@@ -37,7 +37,6 @@ require_once($CFG->dirroot.'/mod/techproject/renderer.php');
  * Summary renderer class.
  */
 class summary_renderer extends \mod_techproject_renderer {
-
     /**
      * Summary.
      * @param mixed $projectheading
@@ -53,7 +52,8 @@ class summary_renderer extends \mod_techproject_renderer {
         $str .= $this->output->help_icon('leaves', 'techproject', true);
         $str .= '</th>';
         $str .= '<th align="left" width="40%">';
-        $str .= $projectheading->title;;
+        $str .= $projectheading->title;
+        ;
         $str .= '</th>';
         $str .= '</tr>';
 

@@ -32,7 +32,6 @@ namespace mod_techproject\event;
  * Deliverable cleared class.
  */
 class deliverable_cleared extends \core\event\base {
-
     /**
      * Create instance of event.
      *
@@ -95,5 +94,4 @@ class deliverable_cleared extends \core\event\base {
         $this->data['edulevel'] = self::LEVEL_PARTICIPATING;
         $this->data['objecttable'] = 'techproject_deliverable';
     }
-
 }

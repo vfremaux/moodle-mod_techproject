@@ -36,7 +36,6 @@ require_once($CFG->libdir.'/formslib.php');
  * Milestone Form class.
  */
 class Milestone_Form extends moodleform {
-
     /** @var mixed Mode. */
     protected $mode;
     /** @var mixed Current. */
@@ -95,8 +94,13 @@ class Milestone_Form extends moodleform {
         $mform->addElement('text', 'abstract', get_string('milestonetitle', 'techproject'), ['size' => "100%"]);
         $mform->setType('abstract', PARAM_CLEANHTML);
 
-        $mform->addElement('editor', 'description_editor', get_string('description', 'techproject'), null,
-                           $this->editoroptions);
+        $mform->addElement(
+            'editor',
+            'description_editor',
+            get_string('description', 'techproject'),
+            null,
+            $this->editoroptions
+        );
 
         $startyear = date('Y', time());
         $attrs = ['optional' => true, 'startyear' => $startyear];
@@ -114,10 +118,24 @@ class Milestone_Form extends moodleform {
         $context = context_module::instance($this->project->cmid);
 
         $draftideditor = file_get_submitted_draft_itemid('description_editor');
-        $currenttext = file_prepare_draft_area($draftideditor, $context->id, 'mod_techproject', 'description_editor',
-                                               $defaults->id, ['subdirs' => true], $defaults->description);
-        $defaults = file_prepare_standard_editor($defaults, 'description', $this->editoroptions, $context, 'mod_techproject',
-                                                 'milestonedescription', $defaults->id);
+        $currenttext = file_prepare_draft_area(
+            $draftideditor,
+            $context->id,
+            'mod_techproject',
+            'description_editor',
+            $defaults->id,
+            ['subdirs' => true],
+            $defaults->description
+        );
+        $defaults = file_prepare_standard_editor(
+            $defaults,
+            'description',
+            $this->editoroptions,
+            $context,
+            'mod_techproject',
+            'milestonedescription',
+            $defaults->id
+        );
         $defaults->description = ['text' => $currenttext,
                                        'format' => $defaults->descriptionformat,
                                        'itemid' => $draftideditor];

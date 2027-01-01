@@ -125,14 +125,14 @@ if ($count) {
 
     $colors['blue'] = imagecolorallocate($image, 0, 0, 180);
 
-    imageellipse ($image , $projectposx , $projectposy , 19 , 19 , $colors['blue']);
-    imageellipse ($image , $projectposx , $projectposy , 18 , 18 , $colors['blue']);
-    imageellipse ($image , $projectposx , $projectposy , 13 , 13 , $colors['blue']);
-    imageellipse ($image , $projectposx , $projectposy , 12 , 12 , $colors['blue']);
-    imageellipse ($image , $projectposx , $projectposy , 11 , 11 , $colors['blue']);
-    imageellipse ($image , $projectposx , $projectposy , 10 , 10 , $colors['blue']);
-    imageellipse ($image , $projectposx , $projectposy , 9 , 9 , $colors['blue']);
-    imageellipse ($image , $projectposx , $projectposy , 8 , 8 , $colors['blue']);
+    imageellipse($image, $projectposx, $projectposy, 19, 19, $colors['blue']);
+    imageellipse($image, $projectposx, $projectposy, 18, 18, $colors['blue']);
+    imageellipse($image, $projectposx, $projectposy, 13, 13, $colors['blue']);
+    imageellipse($image, $projectposx, $projectposy, 12, 12, $colors['blue']);
+    imageellipse($image, $projectposx, $projectposy, 11, 11, $colors['blue']);
+    imageellipse($image, $projectposx, $projectposy, 10, 10, $colors['blue']);
+    imageellipse($image, $projectposx, $projectposy, 9, 9, $colors['blue']);
+    imageellipse($image, $projectposx, $projectposy, 8, 8, $colors['blue']);
 
     // Delivering image.
     imagepng($image);

@@ -26,7 +26,7 @@
  * @copyright  2013 Valery Fremaux
  */
 
-defined('MOODLE_INTERNAL') || die ();
+defined('MOODLE_INTERNAL') || die();
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore

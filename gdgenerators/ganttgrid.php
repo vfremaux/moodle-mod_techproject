@@ -62,7 +62,7 @@ $ttffont = "Arial";
 // Tracing output for debugging.
 $trace = fopen("outputgs.txt", "a");
 if ($trace) {
-    fwrite($trace, "GRAPH $r\n" );
+    fwrite($trace, "GRAPH $r\n");
 }
 
 // Get project info.
@@ -76,7 +76,7 @@ $pixperday = $w / $daysinrange;
  $jdstart = unixtojd($project->projectstart + $s);
 
 // Draw calendar grid for monthes.
-$cal = cal_from_jd( $jdstart, CAL_GREGORIAN);
+$cal = cal_from_jd($jdstart, CAL_GREGORIAN);
 $startmonth = $cal['month'];
 $startyear = $cal['year'];
 
@@ -101,7 +101,6 @@ if ($milestones) {
  * This is the HTML Table non graphic output generation
  */
 if (@$outputtype == 'HTML') {
-
     echo '<h2>Debugging only</h2>';
 
     echo $outputtype."<br>";
@@ -114,7 +113,7 @@ if (@$outputtype == 'HTML') {
     $color = 'white';
     $toggle = true;
     for ($i = 0; $i < $daysinrange;) {
-        $cal = cal_from_jd( $jdstart + $i, CAL_GREGORIAN);
+        $cal = cal_from_jd($jdstart + $i, CAL_GREGORIAN);
         $mdays = cal_days_in_month(CAL_GREGORIAN, $cal['month'], $cal['year']);
         $daystocomplete = ($i == 0) ? $mdays - $cal['day'] + 1 : $mdays;
         $range = min($startrange + $daystocomplete * $pixperday, $w);
@@ -125,7 +124,6 @@ if (@$outputtype == 'HTML') {
         $startrange = $range;
         $i += $daystocomplete;
     }
-
 } else {
     /*
      *
@@ -171,14 +169,14 @@ if (@$outputtype == 'HTML') {
         $color = $colors['white'];
         $toggle = true;
         for ($i = 0; $i < $daysinrange;) {
-            $cal = cal_from_jd( $jdstart + $i, CAL_GREGORIAN);
+            $cal = cal_from_jd($jdstart + $i, CAL_GREGORIAN);
             $mdays = cal_days_in_month(CAL_GREGORIAN, $cal['month'], $cal['year']);
             $daystocomplete = ($i == 0) ? $mdays - $cal['day'] + 1 : $mdays;
             $range = min($startrange + $daystocomplete * $pixperday, $w);
             imagefilledrectangle($im, $startrange, 0, $range, 22, $color);
             if ($range - $startrange > 40) {
                 $monthname = mb_convert_encoding(
-                    get_string(strtolower(jdmonthname( $jdstart + $i, 1)), 'techproject'),
+                    get_string(strtolower(jdmonthname($jdstart + $i, 1)), 'techproject'),
                     'auto',
                     'utf8'
                 );
@@ -203,7 +201,7 @@ if (@$outputtype == 'HTML') {
         $color = $colors['white'];
         $toggle = true;
         for ($i = 0; $i < $daysinrange;) {
-            $cal = cal_from_jd( $jdstart + $i, CAL_GREGORIAN);
+            $cal = cal_from_jd($jdstart + $i, CAL_GREGORIAN);
             $mdays = cal_days_in_month(CAL_GREGORIAN, $cal['month'], $cal['year']);
             $daystocomplete = ($i == 0) ? $mdays - $cal['day'] + 1 : $mdays;
             $range = min($startrange + $daystocomplete * $pixperday, $w);
@@ -215,22 +213,20 @@ if (@$outputtype == 'HTML') {
         }
         for ($i = 0; $i <= $daysinrange; $i++) {
             // Prints special marks on calendar.
-            if ( $jdstart + $i == $today) {
+            if ($jdstart + $i == $today) {
                 imagefilledrectangle($im, $i * $pixperday, 0, ($i + 1) * $pixperday - 1, 0, $colors['lightblue']);
             } else if (isset($milemarks[$jdstart + $i])) {
                 imagefilledrectangle($im, $i * $pixperday, 0, ($i + 1) * $pixperday - 1, 0, $colors['goldyellow']);
             }
             // Prints day line on calendar.
             switch (jddayofweek($jdstart + $i)) {
-                case 0: {
+                case 0:
                     $color = $colors['black'];
                     break;
-                }
 
-                case 6: {
+                case 6:
                     $color = $colors['quiteblack'];
                     break;
-                }
 
                 default:
                     $color = $colors['gray'];

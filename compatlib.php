@@ -35,7 +35,6 @@ namespace mod_techproject;
  * Compat class.
  */
 class compat {
-
     /**
      * Get fields for get cap.
      * @return mixed

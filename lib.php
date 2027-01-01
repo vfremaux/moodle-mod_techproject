@@ -47,46 +47,36 @@ require_once($CFG->dirroot.'/calendar/lib.php');
  * @SuppressWarnings(PHPMD.CyclomaticComplexity)
  */
 function techproject_supports($feature) {
-    switch($feature) {
-        case FEATURE_MOD_ARCHETYPE: {
+    switch ($feature) {
+        case FEATURE_MOD_ARCHETYPE:
             return MOD_ARCHETYPE_OTHER;
-        }
 
-        case FEATURE_GROUPS: {
+        case FEATURE_GROUPS:
             return true;
-        }
 
-        case FEATURE_GROUPINGS: {
+        case FEATURE_GROUPINGS:
             return true;
-        }
 
-        case FEATURE_GROUPMEMBERSONLY: {
+        case FEATURE_GROUPMEMBERSONLY:
             return true;
-        }
 
-        case FEATURE_MOD_INTRO: {
+        case FEATURE_MOD_INTRO:
             return true;
-        }
 
-        case FEATURE_COMPLETION_TRACKS_VIEWS: {
+        case FEATURE_COMPLETION_TRACKS_VIEWS:
             return true;
-        }
 
-        case FEATURE_GRADE_HAS_GRADE: {
+        case FEATURE_GRADE_HAS_GRADE:
             return true;
-        }
 
-        case FEATURE_GRADE_OUTCOMES: {
+        case FEATURE_GRADE_OUTCOMES:
             return false;
-        }
 
-        case FEATURE_BACKUP_MOODLE2: {
+        case FEATURE_BACKUP_MOODLE2:
             return true;
-        }
 
-        case FEATURE_SHOW_DESCRIPTION: {
+        case FEATURE_SHOW_DESCRIPTION:
             return true;
-        }
 
         default:
             return null;
@@ -108,8 +98,7 @@ function techproject_add_instance($project) {
     $project->timemodified = time();
 
     if ($returnid = $DB->insert_record('techproject', $project)) {
-
-        $event = new StdClass;
+        $event = new StdClass();
         $event->name        = get_string('projectstartevent', 'techproject', $project->name);
         $event->description = $project->intro;
         $event->courseid    = $project->course;
@@ -188,7 +177,7 @@ function techproject_update_instance($project) {
             $eventobj = calendar_event::load($event->id);
             $eventobj->update($event);
         } else if ($date) {
-            $event = new StdClass;
+            $event = new StdClass();
             $event->name = get_string($type.'event', 'techproject', $project->name);
             $event->description = $project->intro;
             $event->courseid = $project->course;
@@ -636,7 +625,7 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
             // Got some, see if any belong to a visible module.
             foreach ($logs as $log) {
                 // Create a temp valid module structure (only need courseid, moduleid).
-                $tempmod = new StdClass;
+                $tempmod = new StdClass();
                 $tempmod->course = $course->id;
                 $tempmod->id = $log->projectid;
                 // Obtain the visible property from the instance.
@@ -650,7 +639,7 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
                 print_headline(get_string('projectchangedrequ', 'techproject').':');
                 foreach ($logs as $log) {
                     // Create a temp valid module structure (only need courseid, moduleid).
-                    $tempmod = new StdClass;
+                    $tempmod = new StdClass();
                     $tempmod->course = $course->id;
                     $tempmod->id = $log->projectid;
                     // Obtain the visible property from the instance.
@@ -660,8 +649,13 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
                             $log->firstname = $course->student;
                             $log->lastname = '';
                         }
-                        print_recent_activity_note($log->time, $log, $isteacher, $log->name,
-                                                   $CFG->wwwroot.'/mod/techproject/'.$log->url);
+                        print_recent_activity_note(
+                            $log->time,
+                            $log,
+                            $isteacher,
+                            $log->name,
+                            $CFG->wwwroot.'/mod/techproject/'.$log->url
+                        );
                     }
                 }
             }
@@ -700,8 +694,13 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
                             $log->firstname = $course->student;
                             $log->lastname = '';
                         }
-                        print_recent_activity_note($log->time, $log, $isteacher, $log->name,
-                                                   $CFG->wwwroot.'/mod/techproject/'.$log->url);
+                        print_recent_activity_note(
+                            $log->time,
+                            $log,
+                            $isteacher,
+                            $log->name,
+                            $CFG->wwwroot.'/mod/techproject/'.$log->url
+                        );
                     }
                 }
             }
@@ -738,8 +737,13 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
                             $log->firstname = $course->student;
                             $log->lastname = '';
                         }
-                        print_recent_activity_note($log->time, $log, $isteacher, $log->name,
-                                                   $CFG->wwwroot.'/mod/techproject/'.$log->url);
+                        print_recent_activity_note(
+                            $log->time,
+                            $log,
+                            $isteacher,
+                            $log->name,
+                            $CFG->wwwroot.'/mod/techproject/'.$log->url
+                        );
                     }
                 }
             }
@@ -775,8 +779,13 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
                             $log->firstname = $course->student;
                             $log->lastname = '';
                         }
-                        print_recent_activity_note($log->time, $log, $isteacher, $log->name,
-                                                   $CFG->wwwroot.'/mod/techproject/'.$log->url);
+                        print_recent_activity_note(
+                            $log->time,
+                            $log,
+                            $isteacher,
+                            $log->name,
+                            $CFG->wwwroot.'/mod/techproject/'.$log->url
+                        );
                     }
                 }
             }
@@ -813,8 +822,13 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
                             $log->firstname = $course->student;
                             $log->lastname = '';
                         }
-                        print_recent_activity_note($log->time, $log, $isteacher, $log->name,
-                                                   $CFG->wwwroot.'/mod/techproject/'.$log->url);
+                        print_recent_activity_note(
+                            $log->time,
+                            $log,
+                            $isteacher,
+                            $log->name,
+                            $CFG->wwwroot.'/mod/techproject/'.$log->url
+                        );
                     }
                 }
             }
@@ -846,8 +860,13 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
                 if (instance_is_visible('techproject', $tempmod)) {
                     $log->firstname = $course->teacher;    // Keep anonymous.
                     $log->lastname = '';
-                    print_recent_activity_note($log->time, $log, $isteacher, $log->name,
-                                               $CFG->wwwroot.'/mod/techproject/'.$log->url);
+                    print_recent_activity_note(
+                        $log->time,
+                        $log,
+                        $isteacher,
+                        $log->name,
+                        $CFG->wwwroot.'/mod/techproject/'.$log->url
+                    );
                 }
             }
         }
@@ -877,8 +896,13 @@ function techproject_print_recent_activity($course, $isteacher, $timestart) {
                     $tempmod->id = $log->projectid;
                     // Obtain the visible property from the instance.
                     if (instance_is_visible('techproject', $tempmod)) {
-                        print_recent_activity_note($log->time, $log, $isteacher, $log->name,
-                                                   $CFG->wwwroot.'/mod/techproject/'.$log->url);
+                        print_recent_activity_note(
+                            $log->time,
+                            $log,
+                            $isteacher,
+                            $log->name,
+                            $CFG->wwwroot.'/mod/techproject/'.$log->url
+                        );
                     }
                 }
             }
@@ -934,7 +958,7 @@ function techproject_grades($cmid) {
 
     $grades = $DB->get_records_sql($query);
     if ($grades) {
-        if ($project->grade > 0 ) {
+        if ($project->grade > 0) {
             // Grading numerically.
             $finalgrades = [];
             foreach ($grades as $agrade) {

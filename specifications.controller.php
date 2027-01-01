@@ -44,54 +44,45 @@ if ($work == 'dodelete') {
         $currentgroupid
     );
     $event->trigger();
-
 } else if ($work == 'domove' || $work == 'docopy') {
-
     $ids = required_param_array('ids', PARAM_INT);
     $to = required_param('to', PARAM_ALPHA);
     $autobind = false;
     $bindtable = '';
     switch ($to) {
-
-        case 'requs': {
+        case 'requs':
             $table2 = 'techproject_requirement';
             $redir = 'requirement';
             break;
-        }
 
-        case 'requswb': {
+        case 'requswb':
             $table2 = 'techproject_requirement';
             $redir = 'requirement';
             $autobind = true;
             $bindtable = 'techproject_spec_to_req';
             break;
-        }
 
-        case 'specs': {
+        case 'specs':
             $table2 = 'techproject_specification';
             $redir = 'specification';
             break;
-        }
 
-        case 'tasks': {
+        case 'tasks':
             $table2 = 'techproject_task';
             $redir = 'task';
             break;
-        }
 
-        case 'taskswb': {
+        case 'taskswb':
             $table2 = 'techproject_task';
             $redir = 'task';
             $autobind = true;
             $bindtable = 'techproject_task_to_spec';
             break;
-        }
 
-        case 'deliv': {
+        case 'deliv':
             $table2 = 'techproject_deliverable';
             $redir = 'deliverable';
             break;
-        }
     }
     $fields = 'description,format,abstract,projectid,groupid,ordering';
     techproject_tree_copy_set($ids, 'techproject_specification', $table2, $fields, $autobind, $bindtable);
@@ -112,14 +103,10 @@ if ($work == 'dodelete') {
         $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
-
 } else if ($work == 'domarkastemplate') {
-
     $specid = required_param('specid', PARAM_INT);
     $SESSION->techproject->spectemplateid = $specid;
-
 } else if ($work == 'doapplytemplate') {
-
     $specids = required_param_array('ids', PARAM_INT);
     $templateid = $SESSION->techproject->spectemplateid;
     $ignoreroot = !optional_param('applyroot', false, PARAM_BOOL);
@@ -130,7 +117,6 @@ if ($work == 'dodelete') {
 }
 
 if ($work == 'dodeleteitems') {
-
     $ids = required_param_array('ids', PARAM_INT);
     foreach ($ids as $anitem) {
         // Save record for further cleanups and propagation.
@@ -173,18 +159,14 @@ if ($work == 'dodeleteitems') {
         $redirecturl = new moodle_url('/mod/techproject/view.php', ['id' => $cm->id, 'view' => $redir.'s']);
         redirect($redirecturl, get_string('redirectingtoview', 'techproject').' : '.get_string($redir, 'techproject'));
     }
-
 } else if ($work == 'doclearall') {
-
     // Delete all records. POWERFUL AND DANGEROUS COMMAND.
     $DB->delete_records('techproject_specification', ['projectid' => $project->id]);
     $DB->delete_records('techproject_task_to_spec', ['projectid' => $project->id]);
     $DB->delete_records('techproject_spec_to_req', ['projectid' => $project->id]);
     $event = \mod_techproject\event\specification_cleared::create_for_group($project, $context, $currentgroupid);
     $event->trigger();
-
 } else if ($work == 'doexport') {
-
     $ids = required_param_array('ids', PARAM_INT);
     $idlist = implode("','", $ids);
     $select = "
@@ -214,25 +196,16 @@ if ($work == 'dodeleteitems') {
     echo $OUTPUT->simple_box("<pre>$escaped</pre>");
     echo $OUTPUT->continue_button("view.php?view=specifications&amp;id=$cm->id");
     return;
-
 } else if ($work == 'up') {
-
     $specid = required_param('specid', PARAM_INT);
     techproject_tree_up($project, $currentgroupid, $specid, 'techproject_specification');
-
 } else if ($work == 'down') {
-
     $specid = required_param('specid', PARAM_INT);
     techproject_tree_down($project, $currentgroupid, $specid, 'techproject_specification');
-
 } else if ($work == 'left') {
-
     $specid = required_param('specid', PARAM_INT);
     techproject_tree_left($project, $currentgroupid, $specid, 'techproject_specification');
-
 } else if ($work == 'right') {
-
     $specid = required_param('specid', PARAM_INT);
     techproject_tree_right($project, $currentgroupid, $specid, 'techproject_specification');
-
 }

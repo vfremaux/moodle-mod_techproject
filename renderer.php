@@ -34,7 +34,6 @@
  * Mod techproject renderer class.
  */
 class mod_techproject_renderer extends plugin_renderer_base {
-
     /**
      * prints a "block-like" widget
      *

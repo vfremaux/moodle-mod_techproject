@@ -32,7 +32,6 @@ namespace mod_techproject\event;
  * Specification updated class.
  */
 class specification_updated extends \core\event\base {
-
     /**
      * Create instance of event.
      *

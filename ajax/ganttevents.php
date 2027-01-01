@@ -71,13 +71,12 @@ if (!$groupmode = groups_get_activity_groupmode($cm, $course)) {
 
 // We insert by renovating the reserved task record.
 if ($event == 'taskinsert') {
-
-    $task = new StdClass;
+    $task = new StdClass();
     $task->abstract = $arg1;
     $task->description = '';
     $task->format = FORMAT_MOODLE;
 
-    list($y, $m, $d) = explode(',', $arg2);
+    [$y, $m, $d] = explode(',', $arg2);
     $m++;
     $task->taskstart = mktime(12, 00, 00, $m, $d, $y);
     $task->taskstartenable = 1;
@@ -116,8 +115,7 @@ $task = $DB->get_record('techproject_task', ['id' => $taskid, 'projectid' => $pr
 $taskduration = $task->taskend - $task->taskstart; // Task duration in seconds.
 
 if ($event == 'taskchangebounds') {
-
-    list($y, $m, $d) = explode(',', $arg1);
+    [$y, $m, $d] = explode(',', $arg1);
     $m++;
 
     $taskstartdate = getdate($task->taskstart);
@@ -132,7 +130,7 @@ if ($event == 'taskchangebounds') {
     $task->taskstart = $newstart;
     $task->taskstartenable = 1;
 
-    list($y, $m, $d) = explode(',', $arg2);
+    [$y, $m, $d] = explode(',', $arg2);
     $m++;
 
     $taskenddate = getdate($task->taskend);

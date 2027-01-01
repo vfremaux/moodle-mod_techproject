@@ -36,7 +36,6 @@ $pagebuffer .= '<script type="text/javascript" src="'.$CFG->wwwroot.'/mod/techpr
 
 if ($work == 'add' || $work == 'update') {
     include($CFG->dirroot.'/mod/techproject/edit_task.php');
-
 } else if ($work == 'groupcmd') {
     // Group operation form *********************************************************.
     echo $pagebuffer;
@@ -89,7 +88,6 @@ if ($work == 'add' || $work == 'update') {
     echo '<input type="button" name="cancel_btn" value="'.get_string('cancel').'" onclick="cancel()" />';
     echo '</form>';
     echo '</center>';
-
 } else {
     if ($work) {
         include($CFG->dirroot.'/mod/techproject/tasks.controller.php');
@@ -123,5 +121,4 @@ if ($work == 'add' || $work == 'update') {
     }
 
     echo '</form>';
-
 }

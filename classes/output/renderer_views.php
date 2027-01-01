@@ -37,7 +37,6 @@ require_once($CFG->dirroot.'/mod/techproject/renderer.php');
  * Views renderer class.
  */
 class views_renderer extends \mod_techproject_renderer {
-
     /**
      * Assignee.
      * @param mixed $project
@@ -111,13 +110,11 @@ class views_renderer extends \mod_techproject_renderer {
 
         // Get assigned tasks.
         if (!isset($tasks) || count($tasks) == 0 || empty($tasks)) {
-
             $str .= '<tr>';
             $str .= '<td>';
             $str .= $this->output->notification(get_string('notaskassigned', 'techproject'));
             $str .= '</td>';
             $str .= '</tr>';
-
         } else {
             foreach ($tasks as $tsk) {
                 $haveassignedtasks = true;
@@ -139,7 +136,6 @@ class views_renderer extends \mod_techproject_renderer {
                 );
                 $str .= '</td>';
                 $str .= '</tr>';
-
             }
         }
 
@@ -159,16 +155,13 @@ class views_renderer extends \mod_techproject_renderer {
         $str = '<table width="100%">';
 
         if (!isset($unassignedtasks) || count($unassignedtasks) == 0 || empty($unassignedtasks)) {
-
             $str .= '<tr>';
             $str .= '<td>';
             $str .= get_string('notaskunassigned', 'techproject');
             $str .= '</td>';
             $str .= '</tr>';
-
         } else {
             foreach ($unassignedtasks as $atask) {
-
                 $str .= '<tr>';
                 $str .= '<td class="level2">';
                 $branch = techproject_tree_get_upper_branch('techproject_task', $atask->id, true, true);

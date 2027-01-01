@@ -73,7 +73,6 @@ if ($work == 'add' || $work == 'update') {
     echo '<input type="button" name="cancel_btn" value="'.get_string('cancel').'" onclick="cancel()" />';
     echo '</form>';
     echo '</center>';
-
 } else {
     if ($work) {
         include($CFG->dirroot.'/mod/techproject/requirements.controller.php');
@@ -97,7 +96,6 @@ if ($work == 'add' || $work == 'update') {
     }
     techproject_print_requirements($project, $currentgroupid, 0, $cm->id);
     if ($USER->editmode == 'on' && has_capability('mod/techproject:changerequs', $context)) {
-
         $jshandler = 'javascript:selectall(document.forms[\'groupopform\'])';
         echo '<br/><a href="'.$jshandler.'">'.get_string('selectall', 'techproject').'</a>&nbsp;';
 

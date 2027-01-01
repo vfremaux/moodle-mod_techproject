@@ -37,7 +37,6 @@ require_once($CFG->libdir.'/formslib.php');
  * Task Form class.
  */
 class Task_Form extends moodleform {
-
     /** @var mixed Mode. */
     protected $mode;
 
@@ -65,7 +64,7 @@ class Task_Form extends moodleform {
         if ($taskid) {
             $this->current = $DB->get_record('techproject_task', ['id' => $taskid]);
         } else {
-            $this->current = new StdClass;
+            $this->current = new StdClass();
             $this->current->id = 0;
         }
 
@@ -274,10 +273,24 @@ class Task_Form extends moodleform {
         $context = context_module::instance($this->project->cmid);
 
         $draftideditor = file_get_submitted_draft_itemid('description_editor');
-        $currenttext = file_prepare_draft_area($draftideditor, $context->id, 'mod_techproject', 'description_editor', $defaults->id,
-                                               ['subdirs' => true], $defaults->description);
-        $defaults = file_prepare_standard_editor($defaults, 'description', $this->editoroptions, $context, 'mod_techproject',
-                                                 'taskdescription', $defaults->id);
+        $currenttext = file_prepare_draft_area(
+            $draftideditor,
+            $context->id,
+            'mod_techproject',
+            'description_editor',
+            $defaults->id,
+            ['subdirs' => true],
+            $defaults->description
+        );
+        $defaults = file_prepare_standard_editor(
+            $defaults,
+            'description',
+            $this->editoroptions,
+            $context,
+            'mod_techproject',
+            'taskdescription',
+            $defaults->id
+        );
         $defaults->description = ['text' => $currenttext,
                                        'format' => $defaults->descriptionformat,
                                        'itemid' => $draftideditor];

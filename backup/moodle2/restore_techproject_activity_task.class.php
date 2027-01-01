@@ -36,7 +36,6 @@ require_once($CFG->dirroot.'/mod/techproject/backup/moodle2/restore_techproject_
  * complete restore of the activity
  */
 class restore_techproject_activity_task extends restore_activity_task {
-
     /**
      * Define (add) particular settings this activity can have
      */

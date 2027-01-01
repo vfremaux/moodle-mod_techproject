@@ -34,8 +34,10 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot.'/mod/techproject/importlib.php');
 require_once($CFG->dirroot.'/mod/techproject/forms/form_import.class.php');
 
-if (!has_capability('mod/techproject:viewprojectcontrols', $context)
-        && !has_capability('mod/techproject:manage', $context)) {
+if (
+    !has_capability('mod/techproject:viewprojectcontrols', $context)
+        && !has_capability('mod/techproject:manage', $context)
+) {
     throw new moodle_exception(get_string('notateacher', 'techproject'));
     return;
 }
@@ -49,7 +51,6 @@ echo $pagebuffer;
 $mform = new Import_Form($url, ['context' => $context]);
 
 if ($data = $mform->get_data()) {
-
     $options = ['subdirs' => false, 'maxfiles' => 1];
 
     if (!empty($data->doexportall)) {

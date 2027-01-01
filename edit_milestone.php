@@ -59,17 +59,30 @@ if ($data = $mform->get_data()) {
 
     // Editors pre save processing.
     $draftideditor = file_get_submitted_draft_itemid('description_editor');
-    $data->description = file_save_draft_area_files($draftideditor, $context->id, 'mod_techproject', 'milestonedescription',
-                                                    $data->id, ['subdirs' => true], $data->description);
-    $data = file_postupdate_standard_editor($data, 'description', $mform->editoroptions, $context, 'mod_techproject',
-                                            'milestonedescription', $data->id);
+    $data->description = file_save_draft_area_files(
+        $draftideditor,
+        $context->id,
+        'mod_techproject',
+        'milestonedescription',
+        $data->id,
+        ['subdirs' => true],
+        $data->description
+    );
+    $data = file_postupdate_standard_editor(
+        $data,
+        'description',
+        $mform->editoroptions,
+        $context,
+        'mod_techproject',
+        'milestonedescription',
+        $data->id
+    );
 
     if ($data->milestoneid) {
         $data->id = $data->milestoneid; // Id is course module id.
         $DB->update_record('techproject_milestone', $data);
         $event = \mod_techproject\event\milestone_updated::create_from_milestone($project, $context, $data, $currentgroupid);
         $event->trigger();
-
     } else {
         $data->created = time();
         $data->ordering = techproject_tree_get_max_ordering($project->id, $currentgroupid, 'techproject_milestone', false) + 1;
@@ -105,4 +118,3 @@ if ($mode == 'add') {
 
 $mform->set_data($milestone);
 $mform->display();
-

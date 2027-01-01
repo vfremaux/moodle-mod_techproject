@@ -105,7 +105,7 @@ if (!$groupmode = groups_get_activity_groupmode($cm, $course)) {
     } else {
         // For normal users, change current group.
         $currentgroupid = 0 + groups_get_course_group($course, true);
-        if (!groups_is_member($currentgroupid , $USER->id) && !is_siteadmin($USER->id)) {
+        if (!groups_is_member($currentgroupid, $USER->id) && !is_siteadmin($USER->id)) {
             $USER->editmode = "off";
         }
     }
@@ -156,7 +156,7 @@ if (has_capability('mod/techproject:gradeproject', $context)) {
 
 // Pass useful values to javasctript.
 
-$moodlevars = new StdClass;
+$moodlevars = new StdClass();
 $moodlevars->view = $view;
 $moodlevars->userid = $USER->id;
 $moodlevars->cmid = $cm->id;
@@ -167,14 +167,13 @@ $pagebuffer .= "</script>";
 
 
 // Display final grade (for students) ************************************.
-if ($action == 'displayfinalgrade' ) {
+if ($action == 'displayfinalgrade') {
     echo $pagebuffer;
     echo get_string('endofproject', 'techproject');
 } else if ($action == 'notavailable') {
     // Assignment not available (for students) ***********************.
     echo $pagebuffer;
     echo $OUTPUT->heading(get_string('notavailable', 'techproject'));
-
 } else if ($action == 'studentsview') {
     // Student's view  ***************************************.
 
@@ -219,7 +218,6 @@ if ($action == 'displayfinalgrade' ) {
         }
     }
     include($CFG->dirroot.'/mod/techproject/techproject.php');
-
 } else if ($action == 'guestview') {
     // Guest's view - display projects without editing capabilities  ************.
 
@@ -227,9 +225,11 @@ if ($action == 'displayfinalgrade' ) {
     if (!$project->guestscanuse || $currentgroupid != 0) {
         // Guest can sometimes edit group 0.
         $USER->editmode = 'off';
-    } else if ($project->guestscanuse &&
+    } else if (
+        $project->guestscanuse &&
             !$currentgroupid &&
-                    $timenow < $project->projectend) {
+                    $timenow < $project->projectend
+    ) {
         // Guest could have edited but project is closed.
         $demostr = '('.get_string('demomodeclosedproject', 'techproject').') '.$OUTPUT->help_icon('demomode', 'techproject', false);
         $USER->editmode = 'off';
@@ -254,7 +254,6 @@ if ($action == 'displayfinalgrade' ) {
     }
     $pagebuffer .= '</table>';
     include($CFG->dirroot.'/mod/techproject/techproject.php');
-
 } else if ($action == 'teachersview') {
     // Teacher's view - display admin page  ************.
     /*
@@ -283,20 +282,17 @@ if ($action == 'displayfinalgrade' ) {
         $currentgroupid = 0;
     }
     include($CFG->dirroot.'/mod/techproject/techproject.php');
-
 } else if ($action == 'showdescription') {
     // Show description  **********************************************.
     echo $pagebuffer;
     techproject_print_assignement_info($project);
     echo $OUTPUT->box(format_text($project->description, $project->format), 'center', '70%', '', 5, 'generalbox', 'intro');
     echo $OUTPUT->continue_button($_SERVER["HTTP_REFERER"]);
-
 } else if ($action == 'notingroup') {
     // Student is not in a group *******************************************.
     echo $pagebuffer;
     echo $OUTPUT->box(format_text(get_string('notingroup', 'techproject'), 'HTML'), 'center', '70%', '', 5, 'generalbox', 'intro');
     echo $OUTPUT->continue_button($_SERVER["HTTP_REFERER"]);
-
 } else {
     // No man's land *********************************************************************.
     echo $pagebuffer;
